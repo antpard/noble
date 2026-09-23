@@ -1,6 +1,26 @@
 require "application_system_test_case"
 
 class WinePurchaseTest < ApplicationSystemTestCase
+  test "mobile visitor can review the cart without horizontal overflow" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit wine_path(wines(:rioja))
+    click_button "Add to cart"
+
+    assert_text "Nearly time to pour."
+    assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
+  end
+
+  test "mobile visitor can start checkout without horizontal overflow" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit wine_path(wines(:rioja))
+    click_button "Add to cart"
+    click_link "Continue to checkout"
+
+    assert_text "Almost at the table."
+    assert_selector "label", text: "Full name"
+    assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
+  end
+
   test "guest can look up an order on mobile" do
     order = Order.create!(
       reference: "NBL-MOBILE", name: "Ana García", email: "ana@example.com",
