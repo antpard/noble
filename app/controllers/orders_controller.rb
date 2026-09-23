@@ -12,6 +12,6 @@ class OrdersController < ApplicationController
 
   def confirmation
     @order = Order.includes(:items).find_by(reference: params[:id])
-    redirect_to wines_path unless @order
+    redirect_to order_lookup_path, alert: "We could not find that order." unless @order
   end
 end

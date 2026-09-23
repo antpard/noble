@@ -5,6 +5,7 @@
   <p class="eyebrow">Thank you for choosing well</p>
   <h1>Order confirmed.</h1>
   <p class="confirmation__intro">Your bottles are being gathered with care. This is a simulated order for the Noble mockup.</p>
+  <p class="confirmation__intro" data-order-status-message><%= @order.status_message %></p>
   <div class="confirmation__card">
     <div class="confirmation__header"><span>Order reference</span><strong><%= @order.reference %></strong></div>
     <div class="confirmation__status" data-order-status><span>Current status</span><strong><%= @order.status_label %></strong></div>

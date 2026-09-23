@@ -6,6 +6,7 @@
     <h1>Find your order.</h1>
     <p>Enter the reference from your Noble confirmation.</p>
   </div>
+  <p class="muted" data-order-reference-help>References look like NBL-ABC123.</p>
 
   <%= form_with url: order_lookup_path, method: :get, class: "checkout-form", local: true do |form| %>
     <% if @lookup_error %>

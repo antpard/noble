@@ -25,6 +25,13 @@ class OrderTest < ActiveSupport::TestCase
 
     assert_equal "received", order.status
     assert_equal "Received", order.status_label
+    assert_equal "We’ll begin preparing your order shortly.", order.status_message
+  end
+
+  test "describes the next step for each simulated status" do
+    order = Order.new(status: "shipped")
+
+    assert_equal "Your order is on its way.", order.status_message
   end
 
   test "advances a simulated order through its lifecycle" do

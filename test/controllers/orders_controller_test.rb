@@ -7,6 +7,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "form[action='#{order_lookup_path}']"
     assert_select "input[name='reference']"
+    assert_select "[data-order-reference-help]", /NBL-ABC123/
   end
 
   test "order lookup redirects to a confirmation by reference" do
@@ -67,11 +68,14 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-order-status]", /Shipped/
     assert_select "[data-order-status-timeline] li.is-current", /Shipped/
     assert_select "[data-order-status-timeline] li.is-current", count: 1
+    assert_select "[data-order-status-message]", /on its way/
   end
 
-  test "missing confirmation redirects to the catalog" do
+  test "missing confirmation redirects to order lookup with recovery guidance" do
     get order_confirmation_path("NOBODY")
 
-    assert_redirected_to wines_path
+    assert_redirected_to order_lookup_path
+    follow_redirect!
+    assert_select "[role='alert']", /could not find that order/
   end
 end

@@ -11,6 +11,11 @@ class Order < ApplicationRecord
     "preparing" => "Preparing",
     "shipped" => "Shipped"
   }.freeze
+  STATUS_MESSAGES = {
+    "received" => "We’ll begin preparing your order shortly.",
+    "preparing" => "Your bottles are being prepared.",
+    "shipped" => "Your order is on its way."
+  }.freeze
 
   validates :name, :email, :phone, :address, :city, :postal_code, :delivery_method, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
@@ -25,6 +30,10 @@ class Order < ApplicationRecord
 
   def status_label
     STATUS_LABELS.fetch(status, status)
+  end
+
+  def status_message
+    STATUS_MESSAGES.fetch(status, STATUS_MESSAGES.fetch(STATUSES.first))
   end
 
   def advance!
