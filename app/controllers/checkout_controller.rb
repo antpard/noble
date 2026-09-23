@@ -2,37 +2,50 @@ class CheckoutController < ApplicationController
   before_action :load_cart
 
   def show
-    return redirect_to wines_path if @cart.empty?
+    return redirect_to wines_path unless cart_has_lines?
 
     @order = Order.new
   end
 
   def create
-    return redirect_to cart_path if @cart.empty?
+    return redirect_to cart_path unless cart_has_lines?
 
     @order = Order.new(order_params)
     unless @order.valid?
       return render :show, status: :unprocessable_entity
     end
 
+    checkout_lines = requested_items
+    return redirect_to cart_path if checkout_lines.empty?
+
     order = Order.transaction do
+      locked_lines = checkout_lines.map { |wine, quantity| [Wine.lock.find(wine.id), quantity] }
+      if locked_lines.any? { |wine, quantity| wine.stock < quantity }
+        @order.errors.add(:base, "One or more bottles are no longer available in the requested quantity.")
+        raise ActiveRecord::Rollback
+      end
+
+      subtotal_cents = locked_lines.sum { |wine, quantity| wine.price_cents * quantity }
       persisted_order = Order.create!(
         reference: "NBL-#{SecureRandom.hex(3).upcase}",
         **order_attributes.to_h.symbolize_keys,
-        subtotal_cents: @cart.subtotal_cents
+        subtotal_cents: subtotal_cents
       )
-      @cart.items.each do |item|
+      locked_lines.each do |wine, quantity|
         persisted_order.items.create!(
-          wine: item.wine,
-          name: item.wine.name,
-          producer: item.wine.producer,
-          quantity: item.quantity,
-          unit_price_cents: item.wine.price_cents,
-          line_total_cents: item.line_total_cents
+          wine: wine,
+          name: wine.name,
+          producer: wine.producer,
+          quantity: quantity,
+          unit_price_cents: wine.price_cents,
+          line_total_cents: wine.price_cents * quantity
         )
+        wine.update!(stock: wine.stock - quantity)
       end
       persisted_order
     end
+    return render :show, status: :unprocessable_entity unless order
+
     session.delete("cart")
     redirect_to order_confirmation_path(order.reference)
   end
@@ -40,8 +53,23 @@ class CheckoutController < ApplicationController
   private
 
   def load_cart
-    state = { "cart" => (session["cart"] || {}).dup }
+    @cart_state = (session["cart"] || {}).dup
+    state = { "cart" => @cart_state.dup }
     @cart = Cart.new(state)
+  end
+
+  def cart_has_lines?
+    @cart_state.present?
+  end
+
+  def requested_items
+    @cart_state.filter_map do |wine_id, quantity|
+      wine = Wine.find_by(id: wine_id)
+      parsed_quantity = Integer(quantity, exception: false).to_i
+      next unless wine && parsed_quantity.positive?
+
+      [wine, parsed_quantity]
+    end
   end
 
   def order_params

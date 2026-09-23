@@ -30,6 +30,25 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-order-confirmation]"
   end
 
+  test "valid checkout decrements the purchased wine stock" do
+    post checkout_path, params: { order: valid_order_attributes }
+
+    assert_redirected_to order_confirmation_path(Order.order(:created_at).last.reference)
+    assert_equal 2, wines(:rioja).reload.stock
+  end
+
+  test "checkout rejects a cart when stock changed and preserves it" do
+    wines(:rioja).update!(stock: 0)
+
+    assert_no_difference "Order.count" do
+      post checkout_path, params: { order: valid_order_attributes }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "[data-checkout-error]", /no longer available/
+    assert_equal 1, session["cart"][wines(:rioja).id.to_s]
+  end
+
   test "valid checkout redirects to confirmation" do
     post checkout_path, params: { order: valid_order_attributes }
 
