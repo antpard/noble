@@ -50,6 +50,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "body", /Subtotal/
     assert_select "body", /18.50 €/
     assert_select "[data-order-status]", /Received/
+    assert_select ".confirmation__status-message", /preparing your order/
     assert_select "[data-order-status-timeline] li.is-current", /Received/
     assert_select "a[href='#{order_lookup_path}']", "Find another order"
   end
@@ -66,9 +67,11 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-order-status]", /Shipped/
+    assert_select ".confirmation__mark[aria-hidden='true']"
     assert_select "[data-order-status-timeline] li.is-current", /Shipped/
     assert_select "[data-order-status-timeline] li.is-current", count: 1
-    assert_select "[data-order-status-message]", /on its way/
+    assert_select "[data-order-status-message][role='status']", /on its way/
+    assert_select ".confirmation__status-message", count: 1
   end
 
   test "missing confirmation redirects to order lookup with recovery guidance" do

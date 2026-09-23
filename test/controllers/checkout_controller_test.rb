@@ -11,6 +11,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
+    assert_select "[aria-label='Checkout progress'] [aria-current='step']", count: 1
   end
 
   test "invalid checkout preserves form values and renders errors" do
@@ -18,7 +19,8 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_select "input[name='order[name]'][value='Ana']"
-    assert_select "[data-checkout-error]"
+    assert_select "[data-checkout-error]#checkout-errors"
+    assert_select "form[aria-describedby='checkout-errors']"
   end
 
   test "checkout shows a clear selection summary" do

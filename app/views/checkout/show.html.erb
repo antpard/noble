@@ -8,9 +8,9 @@
   </div>
   <%= render "shared/checkout_steps" %>
   <div class="checkout__layout">
-    <%= form_with model: @order, url: checkout_path, method: :post, class: "checkout-form", local: true do |form| %>
+    <%= form_with model: @order, url: checkout_path, method: :post, class: "checkout-form", html: { aria: (@order.errors.any? ? { describedby: "checkout-errors" } : {}) }, local: true do |form| %>
       <% if @order.errors.any? %>
-        <div class="form-errors" data-checkout-error role="alert">
+        <div id="checkout-errors" class="form-errors" data-checkout-error role="alert">
           <strong>Take another look</strong>
           <ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
           <%= link_to "Review your cart", cart_path, class: "text-link" %>
