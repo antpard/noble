@@ -5,14 +5,31 @@ class Order < ApplicationRecord
     "standard" => "Standard delivery · 2–4 days",
     "express" => "Express delivery · Next working day"
   }.freeze
+  STATUSES = %w[received preparing shipped].freeze
+  STATUS_LABELS = {
+    "received" => "Received",
+    "preparing" => "Preparing",
+    "shipped" => "Shipped"
+  }.freeze
 
   validates :name, :email, :phone, :address, :city, :postal_code, :delivery_method, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates :delivery_method, inclusion: { in: DELIVERY_METHODS.keys }, allow_blank: true
+  validates :status, inclusion: { in: STATUSES }, allow_blank: true
   validates :reference, uniqueness: true, allow_blank: true
   validates :subtotal_cents, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
 
   def delivery_label
     DELIVERY_METHODS.fetch(delivery_method, delivery_method)
+  end
+
+  def status_label
+    STATUS_LABELS.fetch(status, status)
+  end
+
+  def advance!
+    next_status = STATUSES.fetch(STATUSES.index(status || STATUSES.first) + 1, STATUSES.last)
+    update!(status: next_status)
+    self
   end
 end

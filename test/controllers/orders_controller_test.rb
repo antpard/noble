@@ -48,7 +48,25 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "body", /Standard delivery · 2–4 days/
     assert_select "body", /Subtotal/
     assert_select "body", /18.50 €/
+    assert_select "[data-order-status]", /Received/
+    assert_select "[data-order-status-timeline] li.is-current", /Received/
     assert_select "a[href='#{order_lookup_path}']", "Find another order"
+  end
+
+  test "confirmation highlights the current simulated order status" do
+    order = Order.create!(
+      reference: "NBL-SHIPPED", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850,
+      status: "shipped"
+    )
+
+    get order_confirmation_path(order.reference)
+
+    assert_response :success
+    assert_select "[data-order-status]", /Shipped/
+    assert_select "[data-order-status-timeline] li.is-current", /Shipped/
+    assert_select "[data-order-status-timeline] li.is-current", count: 1
   end
 
   test "missing confirmation redirects to the catalog" do

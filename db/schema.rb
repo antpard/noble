@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_223000) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_23_234500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,9 +41,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_223000) do
     t.string "phone", null: false
     t.string "postal_code", null: false
     t.string "reference", null: false
+    t.string "status", default: "received", null: false
     t.integer "subtotal_cents", null: false
     t.datetime "updated_at", null: false
     t.index ["reference"], name: "index_orders_on_reference", unique: true
+    t.check_constraint "status::text = ANY (ARRAY['received'::character varying, 'preparing'::character varying, 'shipped'::character varying]::text[])", name: "orders_status_valid"
     t.check_constraint "subtotal_cents >= 0", name: "orders_subtotal_cents_non_negative"
   end
 

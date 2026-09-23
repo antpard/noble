@@ -15,4 +15,27 @@ class OrderTest < ActiveSupport::TestCase
     assert_not order.valid?
     assert_includes order.errors[:email], "is invalid"
   end
+
+  test "starts with a received status" do
+    order = Order.create!(
+      reference: "NBL-STATUS", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850
+    )
+
+    assert_equal "received", order.status
+    assert_equal "Received", order.status_label
+  end
+
+  test "advances a simulated order through its lifecycle" do
+    order = Order.create!(
+      reference: "NBL-ADVANCE", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850
+    )
+
+    assert_equal "preparing", order.advance!.status
+    assert_equal "shipped", order.advance!.status
+    assert_equal "shipped", order.advance!.status
+  end
 end
