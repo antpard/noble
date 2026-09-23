@@ -45,4 +45,12 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "[data-cart-warning]", count: 0
   end
+
+  test "missing wine feedback uses an alert region" do
+    post cart_items_path, params: { wine_id: 999_999, quantity: 1 }
+
+    assert_redirected_to wines_path
+    follow_redirect!
+    assert_select "[role='alert']", /no longer available/
+  end
 end
