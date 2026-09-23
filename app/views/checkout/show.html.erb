@@ -13,6 +13,7 @@
         <div class="form-errors" data-checkout-error role="alert">
           <strong>Take another look</strong>
           <ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+          <%= link_to "Review your cart", cart_path, class: "text-link" %>
         </div>
       <% end %>
       <fieldset>
@@ -41,12 +42,12 @@
       </fieldset>
       <%= form.submit "Confirm order", class: "button button--primary" %>
     <% end %>
-    <aside class="cart-summary checkout-summary">
+    <aside class="cart-summary checkout-summary" data-checkout-summary>
       <p class="eyebrow">Your selection</p>
       <h2>A good little lineup.</h2>
       <dl>
-        <% @cart.items.each do |item| %><div><dt><%= item.quantity %> × <%= item.wine.name %></dt><dd><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div><% end %>
-        <div><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
+        <% @cart.items.each do |item| %><div data-checkout-line><dt><%= item.quantity %> × <%= item.wine.name %></dt><dd><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div><% end %>
+        <div data-checkout-total><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
       </dl>
     </aside>
   </div>

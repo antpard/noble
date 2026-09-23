@@ -21,6 +21,15 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-checkout-error]"
   end
 
+  test "checkout shows a clear selection summary" do
+    get checkout_path
+
+    assert_response :success
+    assert_select "[data-checkout-summary] [data-checkout-line]", count: 1
+    assert_select "[data-checkout-line]", /1 × Crianza de la Tierra/
+    assert_select "[data-checkout-total]", /18.50 €/
+  end
+
   test "valid checkout persists the order and clears cart" do
     assert_difference [ "Order.count", "OrderItem.count", -> { FunnelEvent.where(event_name: "order_completed").count } ], 1 do
       post checkout_path, params: { order: valid_order_attributes }
@@ -54,6 +63,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_select "[data-checkout-error]", /no longer available/
+    assert_select "[data-checkout-error] a[href='#{cart_path}']", "Review your cart"
     assert_equal 1, session["cart"][wines(:rioja).id.to_s]
   end
 
