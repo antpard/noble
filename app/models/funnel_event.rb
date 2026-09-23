@@ -1,5 +1,5 @@
 class FunnelEvent < ApplicationRecord
-  EVENT_NAMES = %w[catalog_viewed cart_viewed checkout_viewed order_completed].freeze
+  EVENT_NAMES = %w[catalog_viewed product_viewed cart_item_added cart_viewed checkout_viewed order_completed].freeze
 
   validates :event_name, inclusion: { in: EVENT_NAMES }
 

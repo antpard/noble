@@ -2,7 +2,9 @@ require "test_helper"
 
 class CartControllerTest < ActionDispatch::IntegrationTest
   test "adding a wine redirects to cart with selected quantity" do
-    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 2 }
+    assert_difference -> { FunnelEvent.where(event_name: "cart_item_added").count }, 1 do
+      post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 2 }
+    end
 
     assert_redirected_to cart_path
     follow_redirect!

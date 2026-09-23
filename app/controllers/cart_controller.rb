@@ -15,6 +15,7 @@ class CartController < ApplicationController
 
     @cart.add(wine, quantity)
     persist_cart
+    FunnelEvent.track("cart_item_added")
     redirect_to cart_path, notice: "Bottle added to your table."
   end
 

@@ -2,7 +2,9 @@ require "test_helper"
 
 class WinesControllerTest < ActionDispatch::IntegrationTest
   test "product detail renders wine information" do
-    get wine_path(wines(:rioja))
+    assert_difference -> { FunnelEvent.where(event_name: "product_viewed").count }, 1 do
+      get wine_path(wines(:rioja))
+    end
 
     assert_response :success
     assert_select "meta[name='description'][content*='Cherry, cedar']"
