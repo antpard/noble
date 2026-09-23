@@ -14,7 +14,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "valid checkout persists the order and clears cart" do
-    assert_difference ["Order.count", "OrderItem.count"], 1 do
+    assert_difference [ "Order.count", "OrderItem.count" ], 1 do
       post checkout_path, params: { order: valid_order_attributes }
     end
 

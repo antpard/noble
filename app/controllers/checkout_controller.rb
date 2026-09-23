@@ -19,7 +19,7 @@ class CheckoutController < ApplicationController
     return redirect_to cart_path if checkout_lines.empty?
 
     order = Order.transaction do
-      locked_lines = checkout_lines.map { |wine, quantity| [Wine.lock.find(wine.id), quantity] }
+      locked_lines = checkout_lines.map { |wine, quantity| [ Wine.lock.find(wine.id), quantity ] }
       if locked_lines.any? { |wine, quantity| wine.stock < quantity }
         @order.errors.add(:base, "One or more bottles are no longer available in the requested quantity.")
         raise ActiveRecord::Rollback
@@ -68,7 +68,7 @@ class CheckoutController < ApplicationController
       parsed_quantity = Integer(quantity, exception: false).to_i
       next unless wine && parsed_quantity.positive?
 
-      [wine, parsed_quantity]
+      [ wine, parsed_quantity ]
     end
   end
 
@@ -79,5 +79,4 @@ class CheckoutController < ApplicationController
   def order_attributes
     order_params.to_h
   end
-
 end
