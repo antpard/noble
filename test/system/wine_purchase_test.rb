@@ -1,6 +1,19 @@
 require "application_system_test_case"
 
 class WinePurchaseTest < ApplicationSystemTestCase
+  test "mobile visitor can open the primary navigation" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit root_path
+
+    assert_selector "[data-mobile-nav-toggle][aria-expanded='false']"
+    assert_no_selector "#primary-navigation.is-open"
+
+    find("[data-mobile-nav-toggle]").click
+
+    assert_selector "[data-mobile-nav-toggle][aria-expanded='true']"
+    assert_selector "#primary-navigation.is-open a", text: "Shop wines"
+  end
+
   test "guest can purchase a wine through confirmation" do
     visit wine_path(wines(:rioja))
     click_button "Add to cart"
