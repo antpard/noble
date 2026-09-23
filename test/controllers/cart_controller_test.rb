@@ -8,6 +8,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "[data-cart-line]", count: 1
     assert_select "[data-cart-quantity='2']"
+    assert_select "a[aria-label='Cart, 2 items']"
   end
 
   test "empty cart renders a catalog link" do
@@ -15,6 +16,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-empty-cart] a[href='#{wines_path}']"
+    assert_select "a[aria-label='Cart, 0 items']"
   end
 
   test "updating a cart line changes the quantity" do
