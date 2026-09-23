@@ -1,6 +1,16 @@
 require "application_system_test_case"
 
 class WinePurchaseTest < ApplicationSystemTestCase
+  test "mobile visitor can use the catalog filters without overflow" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit wines_path
+
+    assert_equal 1, page.evaluate_script("getComputedStyle(document.querySelector('.filter-bar')).gridTemplateColumns.split(' ').length")
+    assert_selector "form[aria-label='Filter wines'] select[aria-label='Wine type']"
+    assert_selector "[data-catalog-results] a", text: "Clear filters", count: 0
+    assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
+  end
+
   test "mobile visitor can review the cart without horizontal overflow" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit wine_path(wines(:rioja))
