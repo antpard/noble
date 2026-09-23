@@ -10,6 +10,7 @@ rioja:
   stock: 3
   tasting_notes: "Cherry, cedar, and a gentle mineral finish."
   pairing: "Mushroom rice and grilled vegetables"
+  occasion: "Weeknight table"
   visual_tone: "clay"
 
 out_of_stock:
@@ -24,4 +25,5 @@ out_of_stock:
   stock: 0
   tasting_notes: "Apricot skin, tea, and a dry herbal edge."
   pairing: "Roasted squash and aged cheese"
+  occasion: "Slow Sunday cooking"
   visual_tone: "apricot"

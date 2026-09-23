@@ -33,6 +33,7 @@
     <dl class="product__details">
       <div><dt>Style</dt><dd><%= @wine.wine_type %></dd></div>
       <div><dt>Pairs with</dt><dd><%= @wine.pairing %></dd></div>
+      <div data-product-occasion><dt>Good for</dt><dd><%= @wine.occasion %></dd></div>
       <div><dt>Availability</dt><dd><span data-product-availability><%= @wine.availability_label %></span></dd></div>
     </dl>
     <div class="product__purchase">

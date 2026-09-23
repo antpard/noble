@@ -13,6 +13,7 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", /Crianza de la Tierra/
     assert_select "script[type='application/ld+json']", /InStock/
     assert_select "h1", "Crianza de la Tierra"
+    assert_select "[data-product-occasion]", /Weeknight table/
     assert_select "[data-add-to-cart]"
     assert_select "[data-product-availability]", /Only 3 left|In stock/
     assert_select "input[name='quantity'][max='3']"

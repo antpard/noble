@@ -34,4 +34,12 @@ class WineTest < ActiveSupport::TestCase
 
     assert_equal [ related ], wines(:rioja).related.to_a
   end
+
+  test "requires commercial content for the product page" do
+    wine = wines(:rioja).dup
+    wine.occasion = nil
+
+    assert_not wine.valid?
+    assert_includes wine.errors[:occasion], "can't be blank"
+  end
 end
