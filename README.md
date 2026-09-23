@@ -1,5 +1,7 @@
 # Noble
 
+[![CI](https://github.com/antpard/noble/actions/workflows/ci.yml/badge.svg)](https://github.com/antpard/noble/actions/workflows/ci.yml)
+
 Noble is a Rails wine-store mockup with a local catalog, a session-backed guest cart, and a simulated checkout flow.
 
 ## Requirements
