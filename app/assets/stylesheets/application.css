@@ -49,3 +49,4 @@ body { line-height: 1.5; }.button, .text-link, .wine-card__visual { transition: 
 @media (max-width: 800px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .filter-bar { grid-template-columns: 1fr; }.catalog__meta { align-items: flex-start; flex-wrap: wrap; gap: .75rem; } }
 .confirmation__header span { display: grid; gap: .25rem; }.confirmation__header span small { color: var(--muted); font-size: .75rem; }.confirmation [data-order-follow-up] { display: grid; gap: .8rem; justify-items: center; }
+@media (min-width: 801px) { .cart-summary, .checkout-summary { position: sticky; top: 1.5rem; } }

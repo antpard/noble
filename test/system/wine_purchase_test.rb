@@ -32,6 +32,16 @@ class WinePurchaseTest < ApplicationSystemTestCase
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
   end
 
+  test "desktop checkout keeps the order summary visible" do
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+    visit wine_path(wines(:rioja))
+    click_button "Add to cart"
+    click_link "Continue to checkout"
+
+    assert_text "Almost at the table."
+    assert_equal "sticky", page.evaluate_script("getComputedStyle(document.querySelector('[data-checkout-summary]')).position")
+  end
+
   test "mobile visitor can complete the purchase journey without horizontal overflow" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit wines_path
