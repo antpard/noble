@@ -9,12 +9,12 @@ class FunnelEvent < ApplicationRecord
     create!(event_name:)
   end
 
-  def self.counts(since: 30.days.ago)
-    where("created_at >= ?", since).group(:event_name).count
+  def self.counts(since: 30.days.ago, until_time: Time.current)
+    where(created_at: since...until_time).group(:event_name).count
   end
 
-  def self.funnel_report(since: 30.days.ago)
-    counts = self.counts(since:)
+  def self.funnel_report(since: 30.days.ago, until_time: Time.current)
+    counts = self.counts(since:, until_time:)
 
     EVENT_NAMES.each_with_index.to_h do |event_name, index|
       previous_count = index.zero? ? nil : counts.fetch(EVENT_NAMES[index - 1], 0)
@@ -23,8 +23,9 @@ class FunnelEvent < ApplicationRecord
       else
         (counts.fetch(event_name, 0).fdiv(previous_count) * 100).round(1)
       end
+      inconsistent = index.positive? && counts.fetch(event_name, 0) > previous_count
 
-      [ event_name, { count: counts.fetch(event_name, 0), conversion_rate: } ]
+      [ event_name, { count: counts.fetch(event_name, 0), conversion_rate:, inconsistent: } ]
     end
   end
 end
