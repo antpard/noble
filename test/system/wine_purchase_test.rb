@@ -71,6 +71,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
     assert_text "Order confirmed."
     assert_text "NBL-MOBILE"
+    assert_text "Keep this reference"
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
   end
 

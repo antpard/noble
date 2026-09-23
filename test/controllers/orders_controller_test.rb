@@ -29,6 +29,14 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-order-lookup-error]", /could not find/
   end
 
+  test "order lookup explains an invalid reference format" do
+    get order_lookup_path, params: { reference: "not-a-reference" }
+
+    assert_response :unprocessable_entity
+    assert_select "[data-order-lookup-error]", /reference like NBL-ABC123/
+    assert_select "input[name='reference'][value='NOT-A-REFERENCE']"
+  end
+
   test "confirmation loads a persisted order by reference" do
     order = Order.create!(
       reference: "NBL-ABC123", name: "Ana García", email: "ana@example.com",
@@ -46,6 +54,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-order-confirmation]"
     assert_select "h1", /Order confirmed/
     assert_select "body", /NBL-ABC123/
+    assert_select "[data-order-reference]", /Keep this reference/
     assert_select "body", /Standard delivery · 2–4 days/
     assert_select "body", /Subtotal/
     assert_select "body", /18.50 €/
@@ -53,6 +62,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select ".confirmation__status-message", /preparing your order/
     assert_select "[data-order-status-timeline] li.is-current", /Received/
     assert_select "a[href='#{order_lookup_path}']", "Find another order"
+    assert_select "[data-order-follow-up] a[href='#{order_lookup_path}']", "Check your order later"
   end
 
   test "confirmation highlights the current simulated order status" do

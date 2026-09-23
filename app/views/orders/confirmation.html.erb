@@ -7,7 +7,7 @@
   <p class="confirmation__intro">Your bottles are being gathered with care. This is a simulated order for the Noble mockup.</p>
   <p class="confirmation__intro confirmation__status-message" data-order-status-message role="status"><%= @order.status_message %></p>
   <div class="confirmation__card">
-    <div class="confirmation__header"><span>Order reference</span><strong><%= @order.reference %></strong></div>
+    <div class="confirmation__header" data-order-reference><span>Order reference<small>Keep this reference to check your order later.</small></span><strong><%= @order.reference %></strong></div>
     <div class="confirmation__status" data-order-status><span>Current status</span><strong><%= @order.status_label %></strong></div>
     <ol class="order-status-timeline" data-order-status-timeline aria-label="Order status">
       <% current_index = Order::STATUSES.index(@order.status) || 0 %>
@@ -24,5 +24,8 @@
     <div class="confirmation__header"><span>Delivery for</span><strong><%= @order.name %><br><%= @order.city %></strong></div>
   </div>
   <%= link_to "Return to the collection", wines_path, class: "button button--primary" %>
-  <%= link_to "Find another order", order_lookup_path, class: "text-link" %>
+  <div data-order-follow-up>
+    <%= link_to "Check your order later", order_lookup_path, class: "button button--secondary" %>
+    <%= link_to "Find another order", order_lookup_path, class: "text-link" %>
+  </div>
 </section>
