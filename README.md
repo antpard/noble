@@ -69,7 +69,7 @@ Rails allows only that configured hostname in development.
 
 ## Tests
 
-Run the integration and model tests:
+Run the complete Rails test suite:
 
 ```bash
 bin/rails test
@@ -81,14 +81,30 @@ Run the browser-based purchase flow:
 bin/rails test:system
 ```
 
+Run all checks used by CI, including style and security audits:
+
+```bash
+bin/ci
+```
+
 ## Funnel report
 
-The local first-party funnel records aggregate events without customer data. To inspect the last 30 days, run:
+The local first-party funnel records aggregate events without customer data. Its stages are tracked in this order:
+
+```text
+catalog_viewed → product_viewed → cart_item_added → cart_viewed → checkout_viewed → order_completed
+```
+
+To inspect the last 30 days from the command line, run:
 
 ```bash
 bin/rails 'funnel:report[30]'
 ```
 
-The report shows catalog, cart, checkout, and completed-order counts plus conversion between consecutive steps. The data is intended for development review; no analytics provider or admin dashboard is included.
+For a read-only browser report during local development, open:
+
+<http://localhost:3000/internal/funnel>
+
+The browser report accepts a `days` query parameter between 1 and 90, for example `/internal/funnel?days=7`. This route returns `404` outside development and test. The report shows raw event counts, conversion between consecutive steps, and consistency warnings; it does not silently deduplicate events.
 
 The current scope is a simulated guest purchase. Accounts, real payments, shipping integrations, email delivery, inventory synchronization, and back-office tooling are intentionally out of scope.
