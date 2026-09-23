@@ -2,6 +2,7 @@ class CartController < ApplicationController
   before_action :load_cart
 
   def show
+    @unavailable_items = @cart.unavailable_items
   end
 
   def add

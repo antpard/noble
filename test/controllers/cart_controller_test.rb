@@ -27,4 +27,14 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "[data-cart-quantity='3']"
   end
+
+  test "cart explains when a saved line is no longer available" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
+    wines(:rioja).update!(stock: 0)
+
+    get cart_path
+
+    assert_response :success
+    assert_select "[data-cart-warning]", /no longer available/
+  end
 end

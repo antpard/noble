@@ -6,6 +6,12 @@
     <h1>Nearly time to pour.</h1>
   </div>
 
+  <% if @unavailable_items.any? %>
+    <div class="form-errors" data-cart-warning role="alert">
+      Some bottles in your cart are no longer available. Remove them before continuing to checkout.
+    </div>
+  <% end %>
+
   <% if @cart.empty? %>
     <div class="empty-cart" data-empty-cart>
       <h2>Your cart is waiting.</h2>

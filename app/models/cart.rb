@@ -28,6 +28,15 @@ class Cart
     end
   end
 
+  def unavailable_items
+    @session["cart"].filter_map do |wine_id, quantity|
+      wine = Wine.find_by(id: wine_id)
+      next if wine.nil? || wine.stock.to_i.positive?
+
+      Item.new(wine, positive_quantity(quantity), 0)
+    end
+  end
+
   def subtotal_cents
     items.sum(&:line_total_cents)
   end
