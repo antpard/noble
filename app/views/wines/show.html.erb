@@ -1,0 +1,32 @@
+<% content_for :title, "#{@wine.name} — Noble" %>
+
+<section class="product shell">
+  <div class="product__visual wine-card__visual--<%= @wine.visual_tone %>">
+    <span class="wine-card__type"><%= @wine.wine_type %></span>
+    <span class="bottle-placeholder bottle-placeholder--large" aria-hidden="true"></span>
+  </div>
+  <div class="product__copy">
+    <%= link_to "← Back to collection", wines_path, class: "back-link" %>
+    <p class="eyebrow"><%= @wine.region %>, <%= @wine.country %> · <%= @wine.vintage %></p>
+    <h1><%= @wine.name %></h1>
+    <p class="product__producer"><%= @wine.producer %></p>
+    <p class="product__notes"><%= @wine.tasting_notes %></p>
+    <dl class="product__details">
+      <div><dt>Style</dt><dd><%= @wine.wine_type %></dd></div>
+      <div><dt>Pairs with</dt><dd><%= @wine.pairing %></dd></div>
+      <div><dt>Availability</dt><dd><%= @wine.stock %> bottles in the cellar</dd></div>
+    </dl>
+    <div class="product__purchase">
+      <strong class="price price--large"><%= number_to_currency(@wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
+      <% if @wine.stock.positive? %>
+        <%= form_with url: cart_items_path, method: :post, class: "add-form", local: true do |form| %>
+          <%= form.hidden_field :wine_id, value: @wine.id %>
+          <%= form.number_field :quantity, value: 1, min: 1, max: @wine.stock, class: "input input--quantity", aria: { label: "Quantity" } %>
+          <%= form.submit "Add to cart", class: "button button--primary", data: { add_to_cart: true } %>
+        <% end %>
+      <% else %>
+        <span class="badge badge--muted">Currently resting</span>
+      <% end %>
+    </div>
+  </div>
+</section>

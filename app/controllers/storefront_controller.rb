@@ -1,0 +1,14 @@
+class StorefrontController < ApplicationController
+  def home
+    @featured_wines = Wine.available.limit(4)
+  end
+
+  def index
+    @query = params[:q].to_s.strip
+    @selected_type = params[:type].to_s
+    @selected_region = params[:region].to_s
+    @selected_price_max = params[:price_max].to_s
+    @wines = Wine.filter(type: @selected_type, region: @selected_region, price_max: @selected_price_max).search(@query)
+    @regions = Wine.where("stock > 0").distinct.order(:region).pluck(:region)
+  end
+end

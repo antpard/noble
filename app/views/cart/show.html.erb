@@ -1,0 +1,49 @@
+<% content_for :title, "Your cart — Noble" %>
+
+<section class="cart-page shell">
+  <div class="page-heading">
+    <p class="eyebrow">Your table</p>
+    <h1>Nearly time to pour.</h1>
+  </div>
+
+  <% if @cart.empty? %>
+    <div class="empty-cart" data-empty-cart>
+      <h2>Your cart is waiting.</h2>
+      <p class="muted">Take a look around and find a bottle with a story.</p>
+      <%= link_to "Browse the collection", wines_path, class: "button button--primary" %>
+    </div>
+  <% else %>
+    <div class="cart-page__layout">
+      <div>
+        <% @cart.items.each do |item| %>
+          <% wine = item.wine %>
+          <article class="cart-line" data-cart-line>
+            <div class="cart-line__visual wine-card__visual--<%= wine.visual_tone %>"><span class="bottle-placeholder" aria-hidden="true"></span></div>
+            <div class="cart-line__info">
+              <p class="eyebrow"><%= wine.wine_type %> · <%= wine.region %></p>
+              <h3><%= wine.name %></h3>
+              <p class="muted"><%= wine.producer %></p>
+              <div class="cart-line__controls">
+                <%= form_with url: cart_item_path(wine), method: :patch, local: true do |form| %>
+                  <%= form.number_field :quantity, value: item.quantity, min: 1, max: wine.stock, class: "input input--quantity", data: { cart_quantity: item.quantity }, aria: { label: "Quantity for #{wine.name}" } %>
+                  <%= form.submit "Update", class: "button button--secondary" %>
+                <% end %>
+                <%= button_to "Remove", cart_item_path(wine), method: :delete, class: "text-link" %>
+              </div>
+            </div>
+            <strong class="price cart-line__price"><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong>
+          </article>
+        <% end %>
+      </div>
+      <aside class="cart-summary">
+        <p class="eyebrow">Order summary</p>
+        <h2>Make room at the table.</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
+          <div><dt>Delivery</dt><dd>Calculated next</dd></div>
+        </dl>
+        <%= link_to "Continue to checkout", checkout_path, class: "button button--primary" %>
+      </aside>
+    </div>
+  <% end %>
+</section>

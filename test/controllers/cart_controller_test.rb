@@ -1,0 +1,28 @@
+require "test_helper"
+
+class CartControllerTest < ActionDispatch::IntegrationTest
+  test "adding a wine redirects to cart with selected quantity" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 2 }
+
+    assert_redirected_to cart_path
+    follow_redirect!
+    assert_select "[data-cart-line]", count: 1
+    assert_select "[data-cart-quantity='2']"
+  end
+
+  test "empty cart renders a catalog link" do
+    get cart_path
+
+    assert_response :success
+    assert_select "[data-empty-cart] a[href='#{wines_path}']"
+  end
+
+  test "updating a cart line changes the quantity" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
+    patch cart_item_path(wines(:rioja)), params: { quantity: 3 }
+
+    assert_redirected_to cart_path
+    follow_redirect!
+    assert_select "[data-cart-quantity='3']"
+  end
+end

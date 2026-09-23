@@ -1,0 +1,14 @@
+<% content_for :title, "Order confirmed — Noble" %>
+
+<section class="confirmation shell" data-order-confirmation>
+  <div class="confirmation__mark">✓</div>
+  <p class="eyebrow">Thank you for choosing well</p>
+  <h1>Order confirmed.</h1>
+  <p class="confirmation__intro">Your bottles are being gathered with care. This is a simulated order for the Noble mockup.</p>
+  <div class="confirmation__card">
+    <div class="confirmation__header"><span>Order reference</span><strong><%= @confirmation["reference"] %></strong></div>
+    <div class="confirmation__items"><% @confirmation["items"].each do |item| %><div><span><%= item["quantity"] %> × <%= item["name"] %><small><%= item["producer"] %></small></span><strong><%= number_to_currency(item["line_total_cents"] / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div><% end %></div>
+    <div class="confirmation__header"><span>Delivery for</span><strong><%= @confirmation["order"]["name"] %><br><%= @confirmation["order"]["city"] %></strong></div>
+  </div>
+  <%= link_to "Return to the collection", wines_path, class: "button button--primary" %>
+</section>

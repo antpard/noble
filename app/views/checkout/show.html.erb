@@ -1,0 +1,53 @@
+<% content_for :title, "Checkout — Noble" %>
+
+<section class="checkout shell">
+  <div class="page-heading">
+    <p class="eyebrow">Checkout</p>
+    <h1>Almost at the table.</h1>
+    <p>Your details are only used to prepare this demo order.</p>
+  </div>
+  <%= render "shared/checkout_steps" %>
+  <div class="checkout__layout">
+    <%= form_with model: @order, url: checkout_path, method: :post, class: "checkout-form", local: true do |form| %>
+      <% if @order.errors.any? %>
+        <div class="form-errors" data-checkout-error role="alert">
+          <strong>Take another look</strong>
+          <ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+        </div>
+      <% end %>
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="form-grid">
+          <%= form.label :name, "Full name" %><%= form.text_field :name, class: "input", autocomplete: "name" %>
+          <%= form.label :email, "Email" %><%= form.email_field :email, class: "input", autocomplete: "email" %>
+          <%= form.label :phone, "Phone" %><%= form.telephone_field :phone, class: "input", autocomplete: "tel" %>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Where should we send it?</legend>
+        <div class="form-grid">
+          <%= form.label :address, "Address" %><%= form.text_field :address, class: "input", autocomplete: "street-address" %>
+          <%= form.label :city, "City" %><%= form.text_field :city, class: "input", autocomplete: "address-level2" %>
+          <%= form.label :postal_code, "Postal code" %><%= form.text_field :postal_code, class: "input", autocomplete: "postal-code" %>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Delivery</legend>
+        <div class="delivery-options">
+          <% Order::DELIVERY_METHODS.each do |value, label| %>
+            <label class="delivery-option"><%= form.radio_button :delivery_method, value %><span><strong><%= label.split(" · ").first %></strong><small><%= label.split(" · ").last %></small></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+      <%= form.submit "Confirm order", class: "button button--primary" %>
+    <% end %>
+    <aside class="cart-summary checkout-summary">
+      <p class="eyebrow">Your selection</p>
+      <h2>A good little lineup.</h2>
+      <dl>
+        <% @cart.items.each do |item| %><div><dt><%= item.quantity %> × <%= item.wine.name %></dt><dd><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div><% end %>
+        <div><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>

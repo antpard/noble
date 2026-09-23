@@ -1,0 +1,30 @@
+<% content_for :title, "Shop wines — Noble" %>
+
+<section class="catalog shell">
+  <div class="page-heading">
+    <p class="eyebrow">The collection</p>
+    <h1>Good bottles, no guesswork.</h1>
+    <p>Find something bright, grounding, or quietly surprising.</p>
+  </div>
+
+  <%= form_with url: wines_path, method: :get, class: "filter-bar", local: true do |form| %>
+    <%= form.search_field :q, value: @query, placeholder: "Search bottles, places, people", aria: { label: "Search wines" }, class: "input input--search" %>
+    <%= form.select :type, options_for_select([["All types", ""]] + Wine::TYPES.map { |type| [type, type] }, @selected_type), {}, class: "input" %>
+    <%= form.select :region, options_for_select([["All regions", ""]] + @regions.map { |region| [region, region] }, @selected_region), {}, class: "input" %>
+    <%= form.select :price_max, options_for_select([["Any price", ""], ["Under €20", "2000"], ["Under €30", "3000"], ["Under €40", "4000"]], @selected_price_max), {}, class: "input" %>
+    <%= form.submit "Filter", class: "button button--dark" %>
+  <% end %>
+
+  <div class="catalog__meta">
+    <p><strong><%= @wines.size %></strong> bottles to explore</p>
+    <%= link_to "Clear filters", wines_path, class: "text-link" if @query.present? || @selected_type.present? || @selected_region.present? || @selected_price_max.present? %>
+  </div>
+
+  <% if @wines.any? %>
+    <div class="wine-grid wine-grid--catalog">
+      <%= render partial: "shared/wine_card", collection: @wines, as: :wine %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state" %>
+  <% end %>
+</section>

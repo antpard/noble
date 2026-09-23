@@ -1,0 +1,27 @@
+rioja:
+  name: "Crianza de la Tierra"
+  producer: "Bodega Norte"
+  slug: "crianza-de-la-tierra"
+  wine_type: "Red"
+  region: "Rioja"
+  country: "Spain"
+  vintage: 2021
+  price_cents: 1850
+  stock: 3
+  tasting_notes: "Cherry, cedar, and a gentle mineral finish."
+  pairing: "Mushroom rice and grilled vegetables"
+  visual_tone: "clay"
+
+out_of_stock:
+  name: "Nocturne Orange"
+  producer: "Luna Cellars"
+  slug: "nocturne-orange"
+  wine_type: "Orange"
+  region: "Catalonia"
+  country: "Spain"
+  vintage: 2022
+  price_cents: 2400
+  stock: 0
+  tasting_notes: "Apricot skin, tea, and a dry herbal edge."
+  pairing: "Roasted squash and aged cheese"
+  visual_tone: "apricot"

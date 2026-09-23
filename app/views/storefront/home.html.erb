@@ -1,0 +1,37 @@
+<% content_for :title, "Noble — wines for the table" %>
+
+<section class="hero shell">
+  <div class="hero__copy">
+    <p class="eyebrow">Small producers · Good company</p>
+    <h1>Wine with a little more <em>character.</em></h1>
+    <p class="hero__intro">A considered collection of bottles for long lunches, late dinners, and the stories in between.</p>
+    <%= link_to "Explore the collection", wines_path, class: "button button--primary" %>
+  </div>
+  <div class="hero__art" aria-label="A warm-toned wine bottle illustration" role="img">
+    <span class="hero__sun"></span>
+    <span class="hero__bottle"></span>
+    <span class="hero__leaf hero__leaf--one"></span>
+    <span class="hero__leaf hero__leaf--two"></span>
+  </div>
+</section>
+
+<section class="section shell" id="our-table">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The edit</p>
+      <h2>For tonight, or whenever it arrives.</h2>
+    </div>
+    <%= link_to "View all wines", wines_path, class: "text-link" %>
+  </div>
+  <div class="wine-grid">
+    <%= render partial: "shared/wine_card", collection: @featured_wines, as: :wine %>
+  </div>
+</section>
+
+<section class="story-band">
+  <div class="shell story-band__inner">
+    <p class="eyebrow">How we choose</p>
+    <h2>Honest bottles, made by people who care about the soil.</h2>
+    <p>We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p>
+  </div>
+</section>
