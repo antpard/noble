@@ -109,6 +109,8 @@ The browser report accepts a `days` query parameter between 1 and 90, for exampl
 
 The current scope is a simulated guest purchase. Accounts, real payments, shipping integrations, email delivery, inventory synchronization, and back-office tooling are intentionally out of scope.
 
+The current MVP status and prioritized backlog are documented in [`docs/mvp-status.md`](docs/mvp-status.md).
+
 ## Demo order scenarios
 
 After loading the catalog, create reproducible order states for local review with:
