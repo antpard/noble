@@ -12,6 +12,10 @@ Rails.application.configure do
   # Show full error reports.
   config.consider_all_requests_local = true
 
+  # Allow the current Cloudflare Tunnel hostname when it is provided.
+  cloudflare_tunnel_host = ENV["CLOUDFLARE_TUNNEL_HOST"]
+  config.hosts << cloudflare_tunnel_host if cloudflare_tunnel_host.present?
+
   # Enable server timing.
   config.server_timing = true
 
