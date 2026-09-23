@@ -15,15 +15,26 @@ class CheckoutController < ApplicationController
       return render :show, status: :unprocessable_entity
     end
 
-    reference = "NBL-#{SecureRandom.hex(3).upcase}"
-    session["order_confirmation"] = {
-      "reference" => reference,
-      "order" => order_attributes,
-      "items" => @cart.items.map { |item| confirmation_item(item) },
-      "subtotal_cents" => @cart.subtotal_cents
-    }
+    order = Order.transaction do
+      persisted_order = Order.create!(
+        reference: "NBL-#{SecureRandom.hex(3).upcase}",
+        **order_attributes.to_h.symbolize_keys,
+        subtotal_cents: @cart.subtotal_cents
+      )
+      @cart.items.each do |item|
+        persisted_order.items.create!(
+          wine: item.wine,
+          name: item.wine.name,
+          producer: item.wine.producer,
+          quantity: item.quantity,
+          unit_price_cents: item.wine.price_cents,
+          line_total_cents: item.line_total_cents
+        )
+      end
+      persisted_order
+    end
     session.delete("cart")
-    redirect_to order_confirmation_path(reference)
+    redirect_to order_confirmation_path(order.reference)
   end
 
   private
@@ -41,7 +52,4 @@ class CheckoutController < ApplicationController
     order_params.to_h
   end
 
-  def confirmation_item(item)
-    { "name" => item.wine.name, "producer" => item.wine.producer, "quantity" => item.quantity, "line_total_cents" => item.line_total_cents }
-  end
 end

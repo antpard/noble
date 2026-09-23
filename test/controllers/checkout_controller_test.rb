@@ -13,7 +13,24 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-checkout-error]"
   end
 
-  test "valid checkout redirects to confirmation and clears cart" do
+  test "valid checkout persists the order and clears cart" do
+    assert_difference ["Order.count", "OrderItem.count"], 1 do
+      post checkout_path, params: { order: valid_order_attributes }
+    end
+
+    order = Order.order(:created_at).last
+    assert_equal order.reference, response.location.split("/").last(2).first
+    assert_equal "Ana García", order.name
+    assert_equal 1, order.items.first.quantity
+    assert_equal wines(:rioja).price_cents, order.items.first.unit_price_cents
+    assert_nil session["cart"]
+
+    follow_redirect!
+    assert_response :success
+    assert_select "[data-order-confirmation]"
+  end
+
+  test "valid checkout redirects to confirmation" do
     post checkout_path, params: { order: valid_order_attributes }
 
     assert_response :redirect

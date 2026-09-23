@@ -1,8 +1,7 @@
 class OrdersController < ApplicationController
   def confirmation
-    confirmation = session["order_confirmation"]
-    return redirect_to wines_path unless confirmation && confirmation["reference"] == params[:id]
+    @order = Order.includes(:items).find_by(reference: params[:id])
+    return redirect_to wines_path unless @order
 
-    @confirmation = confirmation
   end
 end

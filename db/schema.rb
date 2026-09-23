@@ -10,9 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_21_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_23_221500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "order_items", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "line_total_cents", null: false
+    t.string "name", null: false
+    t.bigint "order_id", null: false
+    t.string "producer", null: false
+    t.integer "quantity", null: false
+    t.integer "unit_price_cents", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "wine_id", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["wine_id"], name: "index_order_items_on_wine_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.string "address", null: false
+    t.string "city", null: false
+    t.datetime "created_at", null: false
+    t.string "delivery_method", null: false
+    t.string "email", null: false
+    t.string "name", null: false
+    t.string "phone", null: false
+    t.string "postal_code", null: false
+    t.string "reference", null: false
+    t.integer "subtotal_cents", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reference"], name: "index_orders_on_reference", unique: true
+  end
 
   create_table "wines", force: :cascade do |t|
     t.string "country", null: false
@@ -33,4 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_21_000000) do
     t.index ["slug"], name: "index_wines_on_slug", unique: true
     t.index ["wine_type"], name: "index_wines_on_wine_type"
   end
+
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "order_items", "wines"
 end
