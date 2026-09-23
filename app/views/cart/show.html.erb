@@ -10,6 +10,10 @@
     <div class="form-errors" data-cart-warning role="alert">
       Some bottles in your cart are no longer available. Remove them before continuing to checkout.
     </div>
+    <div class="cart-recovery" data-cart-recovery>
+      <p class="muted">Choose another bottle while you update your table.</p>
+      <%= link_to "Browse available bottles", wines_path, class: "button button--secondary" %>
+    </div>
     <div class="cart-line" data-unavailable-line>
       <div>
         <% @unavailable_items.each do |item| %>
@@ -56,7 +60,11 @@
           <div><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
           <div><dt>Delivery</dt><dd>Calculated next</dd></div>
         </dl>
-        <%= link_to "Continue to checkout", checkout_path, class: "button button--primary" %>
+        <% if @unavailable_items.any? %>
+          <p class="form-errors" data-checkout-blocked role="status">Remove unavailable bottles before continuing to checkout.</p>
+        <% else %>
+          <%= link_to "Continue to checkout", checkout_path, class: "button button--primary" %>
+        <% end %>
       </aside>
     </div>
   <% end %>

@@ -49,6 +49,20 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-cart-warning]", count: 0
   end
 
+  test "blocks checkout and offers recovery when a cart has an unavailable line" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
+    wines(:out_of_stock).update!(stock: 1)
+    post cart_items_path, params: { wine_id: wines(:out_of_stock).id, quantity: 1 }
+    wines(:rioja).update!(stock: 0)
+
+    get cart_path
+
+    assert_response :success
+    assert_select "[data-checkout-blocked]", /Remove unavailable bottles/
+    assert_select "a[href='#{checkout_path}']", count: 0
+    assert_select "[data-cart-recovery] a[href='#{wines_path}']"
+  end
+
   test "missing wine feedback uses an alert region" do
     post cart_items_path, params: { wine_id: 999_999, quantity: 1 }
 
