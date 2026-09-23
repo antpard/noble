@@ -12,4 +12,19 @@ class FunnelEvent < ApplicationRecord
   def self.counts(since: 30.days.ago)
     where("created_at >= ?", since).group(:event_name).count
   end
+
+  def self.funnel_report(since: 30.days.ago)
+    counts = self.counts(since:)
+
+    EVENT_NAMES.each_with_index.to_h do |event_name, index|
+      previous_count = index.zero? ? nil : counts.fetch(EVENT_NAMES[index - 1], 0)
+      conversion_rate = if previous_count.nil? || previous_count.zero?
+        nil
+      else
+        (counts.fetch(event_name, 0).fdiv(previous_count) * 100).round(1)
+      end
+
+      [ event_name, { count: counts.fetch(event_name, 0), conversion_rate: } ]
+    end
+  end
 end

@@ -81,4 +81,14 @@ Run the browser-based purchase flow:
 bin/rails test:system
 ```
 
+## Funnel report
+
+The local first-party funnel records aggregate events without customer data. To inspect the last 30 days, run:
+
+```bash
+bin/rails 'funnel:report[30]'
+```
+
+The report shows catalog, cart, checkout, and completed-order counts plus conversion between consecutive steps. The data is intended for development review; no analytics provider or admin dashboard is included.
+
 The current scope is a simulated guest purchase. Accounts, real payments, shipping integrations, email delivery, inventory synchronization, and back-office tooling are intentionally out of scope.

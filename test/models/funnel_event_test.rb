@@ -14,4 +14,19 @@ class FunnelEventTest < ActiveSupport::TestCase
     assert_equal 2, FunnelEvent.counts.fetch("catalog_viewed")
     assert_equal 1, FunnelEvent.counts.fetch("cart_viewed")
   end
+
+  test "builds a funnel report with step conversion rates" do
+    4.times { FunnelEvent.track("catalog_viewed") }
+    2.times { FunnelEvent.track("cart_viewed") }
+    FunnelEvent.track("checkout_viewed")
+    FunnelEvent.track("order_completed")
+
+    report = FunnelEvent.funnel_report
+
+    assert_equal 4, report.fetch("catalog_viewed").fetch(:count)
+    assert_nil report.fetch("catalog_viewed").fetch(:conversion_rate)
+    assert_equal 50.0, report.fetch("cart_viewed").fetch(:conversion_rate)
+    assert_equal 50.0, report.fetch("checkout_viewed").fetch(:conversion_rate)
+    assert_equal 100.0, report.fetch("order_completed").fetch(:conversion_rate)
+  end
 end
