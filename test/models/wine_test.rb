@@ -12,4 +12,14 @@ class WineTest < ActiveSupport::TestCase
   test "filter combines type, region, and maximum price" do
     assert_equal [ wines(:rioja) ], Wine.filter(type: "Red", region: "Rioja", price_max: 2500).to_a
   end
+
+  test "rejects negative stock and non-positive prices" do
+    wine = wines(:rioja).dup
+    wine.stock = -1
+    wine.price_cents = 0
+
+    assert_not wine.valid?
+    assert_includes wine.errors[:stock], "must be greater than or equal to 0"
+    assert_includes wine.errors[:price_cents], "must be greater than 0"
+  end
 end

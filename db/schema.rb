@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_221500) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_23_223000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,6 +26,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_221500) do
     t.bigint "wine_id", null: false
     t.index ["order_id"], name: "index_order_items_on_order_id"
     t.index ["wine_id"], name: "index_order_items_on_wine_id"
+    t.check_constraint "line_total_cents >= 0", name: "order_items_line_total_cents_non_negative"
+    t.check_constraint "quantity > 0", name: "order_items_quantity_positive"
+    t.check_constraint "unit_price_cents >= 0", name: "order_items_unit_price_cents_non_negative"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -41,6 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_221500) do
     t.integer "subtotal_cents", null: false
     t.datetime "updated_at", null: false
     t.index ["reference"], name: "index_orders_on_reference", unique: true
+    t.check_constraint "subtotal_cents >= 0", name: "orders_subtotal_cents_non_negative"
   end
 
   create_table "wines", force: :cascade do |t|
@@ -61,6 +65,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_221500) do
     t.index ["region"], name: "index_wines_on_region"
     t.index ["slug"], name: "index_wines_on_slug", unique: true
     t.index ["wine_type"], name: "index_wines_on_wine_type"
+    t.check_constraint "price_cents > 0", name: "wines_price_cents_positive"
+    t.check_constraint "stock >= 0", name: "wines_stock_non_negative"
   end
 
   add_foreign_key "order_items", "orders"
