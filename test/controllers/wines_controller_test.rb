@@ -7,6 +7,17 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", "Crianza de la Tierra"
     assert_select "[data-add-to-cart]"
+    assert_select "[data-product-availability]", /Only 3 left|In stock/
+    assert_select "input[name='quantity'][max='3']"
+  end
+
+  test "product detail explains when a wine is unavailable" do
+    get wine_path(wines(:out_of_stock))
+
+    assert_response :success
+    assert_select "[data-product-unavailable]", /Unavailable/
+    assert_select "[data-add-to-cart]", count: 0
+    assert_select "form[action='#{cart_items_path}']", count: 0
   end
 
   test "unknown wine renders not found" do

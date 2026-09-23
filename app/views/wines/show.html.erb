@@ -14,7 +14,7 @@
     <dl class="product__details">
       <div><dt>Style</dt><dd><%= @wine.wine_type %></dd></div>
       <div><dt>Pairs with</dt><dd><%= @wine.pairing %></dd></div>
-      <div><dt>Availability</dt><dd><%= @wine.stock %> bottles in the cellar</dd></div>
+      <div><dt>Availability</dt><dd><span data-product-availability><%= @wine.availability_label %></span></dd></div>
     </dl>
     <div class="product__purchase">
       <strong class="price price--large"><%= number_to_currency(@wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
@@ -25,7 +25,7 @@
           <%= form.submit "Add to cart", class: "button button--primary", data: { add_to_cart: true } %>
         <% end %>
       <% else %>
-        <span class="badge badge--muted">Currently resting</span>
+        <span class="badge badge--muted" data-product-unavailable><%= @wine.availability_label %></span>
       <% end %>
     </div>
   </div>
