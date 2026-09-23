@@ -1,8 +1,8 @@
 <article class="wine-card" data-wine-card data-availability="<%= wine.stock.positive? ? "available" : "unavailable" %>">
-  <%= link_to wine_path(wine), class: "wine-card__visual wine-card__visual--#{wine.visual_tone}" do %>
+  <div class="wine-card__visual wine-card__visual--<%= wine.visual_tone %>">
     <span class="wine-card__type"><%= wine.wine_type %></span>
     <span class="bottle-placeholder" aria-hidden="true"></span>
-  <% end %>
+  </div>
   <div class="wine-card__body">
     <div>
       <p class="eyebrow"><%= wine.region %> · <%= wine.vintage %></p>

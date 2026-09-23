@@ -7,7 +7,15 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
+    assert_select "form[aria-label='Filter wines']"
+    assert_select "select[aria-label='Wine type']"
+    assert_select "select[aria-label='Region']"
+    assert_select "select[aria-label='Maximum price']"
+    assert_select "select[aria-label='Availability']"
+    assert_select "select[aria-label='Sort wines']"
+    assert_select "[data-catalog-results][aria-live='polite']"
     assert_select "[data-wine-card]", count: 1
+    assert_select "[data-wine-card] a.wine-card__visual", count: 0
     assert_select "[data-empty-catalog]", count: 0
   end
 

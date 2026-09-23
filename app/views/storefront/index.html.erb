@@ -7,17 +7,17 @@
     <p>Find something bright, grounding, or quietly surprising.</p>
   </div>
 
-  <%= form_with url: wines_path, method: :get, class: "filter-bar", local: true do |form| %>
+  <%= form_with url: wines_path, method: :get, class: "filter-bar", html: { aria: { label: "Filter wines" } }, local: true do |form| %>
     <%= form.search_field :q, value: @query, placeholder: "Search bottles, places, people", aria: { label: "Search wines" }, class: "input input--search" %>
-    <%= form.select :type, options_for_select([["All types", ""]] + Wine::TYPES.map { |type| [type, type] }, @selected_type), {}, class: "input" %>
-    <%= form.select :region, options_for_select([["All regions", ""]] + @regions.map { |region| [region, region] }, @selected_region), {}, class: "input" %>
-    <%= form.select :price_max, options_for_select([["Any price", ""], ["Under €20", "2000"], ["Under €30", "3000"], ["Under €40", "4000"]], @selected_price_max), {}, class: "input" %>
-    <%= form.select :availability, options_for_select([["Available now", "available"], ["Show all bottles", "all"]], @selected_availability), {}, class: "input" %>
-    <%= form.select :sort, options_for_select([["Sort: name", "name"], ["Price: low to high", "price_low"], ["Price: high to low", "price_high"]], @selected_sort), {}, class: "input" %>
+    <%= form.select :type, options_for_select([["All types", ""]] + Wine::TYPES.map { |type| [type, type] }, @selected_type), {}, class: "input", aria: { label: "Wine type" } %>
+    <%= form.select :region, options_for_select([["All regions", ""]] + @regions.map { |region| [region, region] }, @selected_region), {}, class: "input", aria: { label: "Region" } %>
+    <%= form.select :price_max, options_for_select([["Any price", ""], ["Under €20", "2000"], ["Under €30", "3000"], ["Under €40", "4000"]], @selected_price_max), {}, class: "input", aria: { label: "Maximum price" } %>
+    <%= form.select :availability, options_for_select([["Available now", "available"], ["Show all bottles", "all"]], @selected_availability), {}, class: "input", aria: { label: "Availability" } %>
+    <%= form.select :sort, options_for_select([["Sort: name", "name"], ["Price: low to high", "price_low"], ["Price: high to low", "price_high"]], @selected_sort), {}, class: "input", aria: { label: "Sort wines" } %>
     <%= form.submit "Filter", class: "button button--dark" %>
   <% end %>
 
-  <div class="catalog__meta">
+  <div class="catalog__meta" data-catalog-results aria-live="polite">
     <p><strong><%= @wines.size %></strong> bottles to explore</p>
     <%= link_to "Clear filters", wines_path, class: "text-link" if @query.present? || @selected_type.present? || @selected_region.present? || @selected_price_max.present? || @selected_availability != "available" || @selected_sort != "name" %>
   </div>
