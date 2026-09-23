@@ -36,5 +36,13 @@ class CartControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-cart-warning]", /no longer available/
+    assert_select "[data-unavailable-line]", count: 1
+    assert_select "[data-unavailable-line] form[action='#{cart_item_path(wines(:rioja))}']"
+
+    delete cart_item_path(wines(:rioja))
+
+    assert_redirected_to cart_path
+    follow_redirect!
+    assert_select "[data-cart-warning]", count: 0
   end
 end

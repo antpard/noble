@@ -10,6 +10,14 @@
     <div class="form-errors" data-cart-warning role="alert">
       Some bottles in your cart are no longer available. Remove them before continuing to checkout.
     </div>
+    <div class="cart-line" data-unavailable-line>
+      <div>
+        <% @unavailable_items.each do |item| %>
+          <p><strong><%= item.wine.name %></strong> <span class="muted">is no longer available.</span></p>
+          <%= button_to "Remove", cart_item_path(item.wine), method: :delete, class: "text-link" %>
+        <% end %>
+      </div>
+    </div>
   <% end %>
 
   <% if @cart.empty? %>
