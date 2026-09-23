@@ -18,6 +18,9 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-order-confirmation]"
     assert_select "h1", /Order confirmed/
     assert_select "body", /NBL-ABC123/
+    assert_select "body", /Standard delivery · 2–4 days/
+    assert_select "body", /Subtotal/
+    assert_select "body", /18.50 €/
   end
 
   test "missing confirmation redirects to the catalog" do
