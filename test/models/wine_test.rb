@@ -26,4 +26,12 @@ class WineTest < ActiveSupport::TestCase
     assert_includes wine.errors[:stock], "must be greater than or equal to 0"
     assert_includes wine.errors[:price_cents], "must be greater than 0"
   end
+
+  test "finds available wines related by region or type" do
+    related = wines(:rioja).dup
+    related.assign_attributes(name: "Rioja Companion", slug: "rioja-companion", price_cents: 1900)
+    related.save!
+
+    assert_equal [ related ], wines(:rioja).related.to_a
+  end
 end

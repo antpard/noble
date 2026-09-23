@@ -20,6 +20,18 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[action='#{cart_items_path}']", count: 0
   end
 
+  test "product detail shows related wines" do
+    related = wines(:rioja).dup
+    related.assign_attributes(name: "Rioja Companion", slug: "rioja-companion", price_cents: 1900)
+    related.save!
+
+    get wine_path(wines(:rioja))
+
+    assert_response :success
+    assert_select "[data-related-wines] [data-wine-card]", count: 1
+    assert_select "[data-related-wines]", /Rioja Companion/
+  end
+
   test "unknown wine renders not found" do
     get wine_path("missing-wine")
 

@@ -38,4 +38,11 @@ class Wine < ApplicationRecord
 
     "In stock"
   end
+
+  def related
+    self.class.available
+      .where.not(id:)
+      .where("region = :region OR wine_type = :wine_type", region:, wine_type:)
+      .limit(3)
+  end
 end

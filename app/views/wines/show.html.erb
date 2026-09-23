@@ -30,3 +30,18 @@
     </div>
   </div>
 </section>
+
+<% if @related_wines.any? %>
+  <section class="section shell related-wines" data-related-wines>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">You may also like</p>
+        <h2>More bottles to explore.</h2>
+      </div>
+      <%= link_to "View all wines", wines_path, class: "text-link" %>
+    </div>
+    <div class="wine-grid">
+      <%= render partial: "shared/wine_card", collection: @related_wines, as: :wine %>
+    </div>
+  </section>
+<% end %>
