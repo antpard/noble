@@ -13,6 +13,10 @@ class WineTest < ActiveSupport::TestCase
     assert_equal [ wines(:rioja) ], Wine.filter(type: "Red", region: "Rioja", price_max: 2500).to_a
   end
 
+  test "filter can include unavailable wines and sort by highest price" do
+    assert_equal [ wines(:out_of_stock), wines(:rioja) ], Wine.filter(availability: "all", sort: "price_high").to_a
+  end
+
   test "rejects negative stock and non-positive prices" do
     wine = wines(:rioja).dup
     wine.stock = -1

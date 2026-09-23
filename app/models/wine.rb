@@ -1,5 +1,6 @@
 class Wine < ApplicationRecord
   TYPES = %w[Red White Rosé Sparkling Orange].freeze
+  SORTS = %w[name price_low price_high].freeze
 
   scope :available, -> { where("stock > 0").order(:name) }
 
@@ -13,11 +14,13 @@ class Wine < ApplicationRecord
     where("name ILIKE :pattern OR producer ILIKE :pattern OR region ILIKE :pattern", pattern:)
   end
 
-  def self.filter(type: nil, region: nil, price_max: nil)
-    relation = available
+  def self.filter(type: nil, region: nil, price_max: nil, availability: "available", sort: "name")
+    relation = availability == "all" ? all : available
     relation = relation.where(wine_type: type) if TYPES.include?(type)
     relation = relation.where(region:) if region.present?
     relation = relation.where("price_cents <= ?", price_max.to_i) if price_max.present? && price_max.to_i.positive?
+    relation = relation.order(price_cents: :asc, name: :asc) if sort == "price_low"
+    relation = relation.order(price_cents: :desc, name: :asc) if sort == "price_high"
     relation
   end
 
@@ -27,5 +30,12 @@ class Wine < ApplicationRecord
 
   def to_param
     slug
+  end
+
+  def availability_label
+    return "Unavailable" if stock.zero?
+    return "Only #{stock} left" if stock <= 2
+
+    "In stock"
   end
 end

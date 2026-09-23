@@ -12,12 +12,14 @@
     <%= form.select :type, options_for_select([["All types", ""]] + Wine::TYPES.map { |type| [type, type] }, @selected_type), {}, class: "input" %>
     <%= form.select :region, options_for_select([["All regions", ""]] + @regions.map { |region| [region, region] }, @selected_region), {}, class: "input" %>
     <%= form.select :price_max, options_for_select([["Any price", ""], ["Under €20", "2000"], ["Under €30", "3000"], ["Under €40", "4000"]], @selected_price_max), {}, class: "input" %>
+    <%= form.select :availability, options_for_select([["Available now", "available"], ["Show all bottles", "all"]], @selected_availability), {}, class: "input" %>
+    <%= form.select :sort, options_for_select([["Sort: name", "name"], ["Price: low to high", "price_low"], ["Price: high to low", "price_high"]], @selected_sort), {}, class: "input" %>
     <%= form.submit "Filter", class: "button button--dark" %>
   <% end %>
 
   <div class="catalog__meta">
     <p><strong><%= @wines.size %></strong> bottles to explore</p>
-    <%= link_to "Clear filters", wines_path, class: "text-link" if @query.present? || @selected_type.present? || @selected_region.present? || @selected_price_max.present? %>
+    <%= link_to "Clear filters", wines_path, class: "text-link" if @query.present? || @selected_type.present? || @selected_region.present? || @selected_price_max.present? || @selected_availability != "available" || @selected_sort != "name" %>
   </div>
 
   <% if @wines.any? %>

@@ -1,4 +1,4 @@
-<article class="wine-card" data-wine-card>
+<article class="wine-card" data-wine-card data-availability="<%= wine.stock.positive? ? "available" : "unavailable" %>">
   <%= link_to wine_path(wine), class: "wine-card__visual wine-card__visual--#{wine.visual_tone}" do %>
     <span class="wine-card__type"><%= wine.wine_type %></span>
     <span class="bottle-placeholder" aria-hidden="true"></span>
@@ -8,6 +8,7 @@
       <p class="eyebrow"><%= wine.region %> · <%= wine.vintage %></p>
       <h3><%= link_to wine.name, wine_path(wine) %></h3>
       <p class="muted"><%= wine.producer %></p>
+      <small class="wine-card__availability wine-card__availability--<%= wine.stock.positive? ? "available" : "unavailable" %>"><%= wine.availability_label %></small>
     </div>
     <strong class="price"><%= number_to_currency(wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
   </div>

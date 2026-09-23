@@ -8,7 +8,13 @@ class StorefrontController < ApplicationController
     @selected_type = params[:type].to_s
     @selected_region = params[:region].to_s
     @selected_price_max = params[:price_max].to_s
-    @wines = Wine.filter(type: @selected_type, region: @selected_region, price_max: @selected_price_max).search(@query)
-    @regions = Wine.where("stock > 0").distinct.order(:region).pluck(:region)
+    @selected_availability = params[:availability].to_s.presence || "available"
+    @selected_sort = params[:sort].to_s.presence || "name"
+    @wines = Wine.filter(
+      type: @selected_type, region: @selected_region, price_max: @selected_price_max,
+      availability: @selected_availability, sort: @selected_sort
+    ).search(@query)
+    region_scope = @selected_availability == "all" ? Wine.all : Wine.where("stock > 0")
+    @regions = region_scope.distinct.order(:region).pluck(:region)
   end
 end
