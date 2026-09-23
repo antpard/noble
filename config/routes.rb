@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   get "orders/:id/confirmation", to: "orders#confirmation", as: :order_confirmation
   get "robots.txt", to: "seo#robots", as: :robots, defaults: { format: :text }
   get "sitemap.xml", to: "seo#sitemap", as: :sitemap, defaults: { format: :xml }
+  get "internal/funnel", to: "internal/funnel#show", as: :internal_funnel
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

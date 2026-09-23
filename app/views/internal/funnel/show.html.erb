@@ -1,0 +1,25 @@
+<% content_for :title, "Funnel report — Noble" %>
+
+<section class="section shell" data-funnel-report>
+  <div class="page-heading">
+    <p class="eyebrow">Development only</p>
+    <h1>Funnel report.</h1>
+    <p data-funnel-window>Last <%= @days %> days. Raw event counts, with consistency checks.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th scope="col">Step</th><th scope="col">Events</th><th scope="col">Conversion</th><th scope="col">Data quality</th></tr>
+    </thead>
+    <tbody>
+      <% @report.each do |event_name, details| %>
+        <tr data-funnel-step="<%= event_name %>">
+          <th scope="row"><%= event_name.humanize %></th>
+          <td><%= details.fetch(:count) %></td>
+          <td><%= details[:conversion_rate] ? "#{details[:conversion_rate]}%" : "—" %></td>
+          <td><%= details[:inconsistent] ? "Check data" : "OK" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
