@@ -9,6 +9,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to cart_path
     follow_redirect!
     assert_select "[data-cart-line]", count: 1
+    assert_select "[data-cart-total]", /37.00 €/
     assert_select "[data-cart-quantity='2']"
     assert_select "a[aria-label='Cart, 2 items']"
   end

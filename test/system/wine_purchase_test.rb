@@ -5,6 +5,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(390, 844)
     visit wines_path
 
+    assert_selector "[data-wine-card] a.wine-card__cta", text: "View bottle"
     assert_equal 1, page.evaluate_script("getComputedStyle(document.querySelector('.filter-bar')).gridTemplateColumns.split(' ').length")
     assert_selector "form[aria-label='Filter wines'] select[aria-label='Wine type']"
     assert_selector "[data-catalog-results] a", text: "Clear filters", count: 0

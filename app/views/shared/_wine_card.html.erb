@@ -10,6 +10,7 @@
       <p class="muted"><%= wine.producer %></p>
       <small class="wine-card__occasion"><%= wine.occasion %></small>
       <small class="wine-card__availability wine-card__availability--<%= wine.stock.positive? ? "available" : "unavailable" %>"><%= wine.availability_label %></small>
+      <%= link_to "View bottle", wine_path(wine), class: "button button--secondary wine-card__cta", aria: { label: "View #{wine.name}" } %>
     </div>
     <strong class="price"><%= number_to_currency(wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
   </div>

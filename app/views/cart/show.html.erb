@@ -57,7 +57,7 @@
         <p class="eyebrow">Order summary</p>
         <h2>Make room at the table.</h2>
         <dl>
-          <div><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
+          <div data-cart-total><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div>
           <div><dt>Delivery</dt><dd>Calculated next</dd></div>
         </dl>
         <% if @unavailable_items.any? %>

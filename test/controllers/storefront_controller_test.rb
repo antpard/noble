@@ -27,6 +27,7 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[aria-label='Sort wines']"
     assert_select "[data-catalog-results][aria-live='polite']"
     assert_select "[data-wine-card]", count: 1
+    assert_select "[data-wine-card] a.wine-card__cta[aria-label='View Crianza de la Tierra']"
     assert_select "[data-wine-card] a.wine-card__visual", count: 0
     assert_select "[data-empty-catalog]", count: 0
   end
