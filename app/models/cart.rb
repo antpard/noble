@@ -41,6 +41,13 @@ class Cart
     items.sum(&:line_total_cents)
   end
 
+  def total_quantity
+    @session["cart"].sum do |wine_id, quantity|
+      wine = Wine.find_by(id: wine_id)
+      wine ? positive_quantity(quantity) : 0
+    end
+  end
+
   def empty?
     items.empty?
   end
