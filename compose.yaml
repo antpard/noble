@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: noble
+      POSTGRES_PASSWORD: noble
+      POSTGRES_DB: noble_development
+    ports:
+      - "5433:5432"
+    volumes:
+      - noble_postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noble -d noble_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  noble_postgres_data:
