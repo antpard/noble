@@ -38,6 +38,7 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-empty-catalog]"
     assert_select "[data-empty-catalog] a[href='#{wines_path}']"
+    assert_select "[data-empty-catalog] .empty-state__glyph[aria-hidden='true']"
   end
 
   test "catalog can show unavailable wines with their stock state" do

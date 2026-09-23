@@ -35,6 +35,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_select "[data-order-lookup-error]", /reference like NBL-ABC123/
     assert_select "input[name='reference'][value='NOT-A-REFERENCE']"
+    assert_select "form[aria-describedby='order-lookup-error']"
   end
 
   test "confirmation loads a persisted order by reference" do
