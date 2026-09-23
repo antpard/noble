@@ -1,6 +1,33 @@
 require "test_helper"
 
 class OrdersControllerTest < ActionDispatch::IntegrationTest
+  test "order lookup renders a search form" do
+    get order_lookup_path
+
+    assert_response :success
+    assert_select "form[action='#{order_lookup_path}']"
+    assert_select "input[name='reference']"
+  end
+
+  test "order lookup redirects to a confirmation by reference" do
+    order = Order.create!(
+      reference: "NBL-LOOKUP", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850
+    )
+
+    get order_lookup_path, params: { reference: order.reference.downcase }
+
+    assert_redirected_to order_confirmation_path(order.reference)
+  end
+
+  test "order lookup explains an unknown reference" do
+    get order_lookup_path, params: { reference: "NBL-NOTHERE" }
+
+    assert_response :unprocessable_entity
+    assert_select "[data-order-lookup-error]", /could not find/
+  end
+
   test "confirmation loads a persisted order by reference" do
     order = Order.create!(
       reference: "NBL-ABC123", name: "Ana García", email: "ana@example.com",
@@ -21,6 +48,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "body", /Standard delivery · 2–4 days/
     assert_select "body", /Subtotal/
     assert_select "body", /18.50 €/
+    assert_select "a[href='#{order_lookup_path}']", "Find another order"
   end
 
   test "missing confirmation redirects to the catalog" do

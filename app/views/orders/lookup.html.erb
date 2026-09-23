@@ -1,0 +1,18 @@
+<% content_for :title, "Find your order — Noble" %>
+
+<section class="checkout shell">
+  <div class="page-heading">
+    <p class="eyebrow">Order lookup</p>
+    <h1>Find your order.</h1>
+    <p>Enter the reference from your Noble confirmation.</p>
+  </div>
+
+  <%= form_with url: order_lookup_path, method: :get, class: "checkout-form", local: true do |form| %>
+    <% if @lookup_error %>
+      <div class="form-errors" data-order-lookup-error role="alert"><%= @lookup_error %></div>
+    <% end %>
+    <%= form.label :reference, "Order reference" %>
+    <%= form.text_field :reference, value: @reference, class: "input", placeholder: "NBL-ABC123", autocomplete: "off" %>
+    <%= form.submit "Find order", class: "button button--primary" %>
+  <% end %>
+</section>

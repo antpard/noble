@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   delete "cart/items/:id", to: "cart#remove"
   get "checkout", to: "checkout#show", as: :checkout
   post "checkout", to: "checkout#create"
+  get "orders/lookup", to: "orders#lookup", as: :order_lookup
   get "orders/:id/confirmation", to: "orders#confirmation", as: :order_confirmation
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

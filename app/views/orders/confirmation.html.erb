@@ -13,4 +13,5 @@
     <div class="confirmation__header"><span>Delivery for</span><strong><%= @order.name %><br><%= @order.city %></strong></div>
   </div>
   <%= link_to "Return to the collection", wines_path, class: "button button--primary" %>
+  <%= link_to "Find another order", order_lookup_path, class: "text-link" %>
 </section>
