@@ -49,6 +49,15 @@ class FunnelEventTest < ActiveSupport::TestCase
     assert_equal 100.0, report.fetch("order_completed").fetch(:conversion_rate)
   end
 
+  test "builds an empty report with every stage and no conversion rates" do
+    report = FunnelEvent.funnel_report(since: 1.hour.ago)
+
+    assert_equal FunnelEvent::EVENT_NAMES, report.keys
+    assert report.values.all? { |stage| stage.fetch(:count).zero? }
+    assert report.values.all? { |stage| stage.fetch(:conversion_rate).nil? }
+    assert report.values.none? { |stage| stage.fetch(:inconsistent) }
+  end
+
   test "flags a funnel stage that exceeds its previous stage" do
     2.times { FunnelEvent.track("catalog_viewed") }
     3.times { FunnelEvent.track("product_viewed") }

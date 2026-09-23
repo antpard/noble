@@ -20,6 +20,15 @@ class CartTest < ActiveSupport::TestCase
     assert_equal 1, cart.items.first.quantity
   end
 
+  test "unknown session lines never become cart items or quantities" do
+    cart = Cart.new({ "cart" => { "999999" => 4 } })
+
+    assert_empty cart.items
+    assert_empty cart.unavailable_items
+    assert_equal 0, cart.total_quantity
+    assert_predicate cart, :empty?
+  end
+
   test "subtotal and removal reflect the current items" do
     cart = Cart.new({})
     cart.add(wines(:rioja), 2)
