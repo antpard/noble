@@ -1,6 +1,36 @@
 require "application_system_test_case"
 
 class WinePurchaseTest < ApplicationSystemTestCase
+  test "guest can look up an order on mobile" do
+    order = Order.create!(
+      reference: "NBL-MOBILE", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850
+    )
+    order.items.create!(
+      wine: wines(:rioja), name: wines(:rioja).name, producer: wines(:rioja).producer,
+      quantity: 1, unit_price_cents: 1850, line_total_cents: 1850
+    )
+
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit order_lookup_path
+    fill_in "Order reference", with: "nbl-mobile"
+    click_button "Find order"
+
+    assert_text "Order confirmed."
+    assert_text "NBL-MOBILE"
+    assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
+  end
+
+  test "guest sees an error for an unknown order reference" do
+    visit order_lookup_path
+    fill_in "Order reference", with: "NBL-NOTHERE"
+    click_button "Find order"
+
+    assert_selector "[data-order-lookup-error][role='alert']"
+    assert_text "could not find"
+  end
+
   test "mobile visitor can open the primary navigation" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit root_path
