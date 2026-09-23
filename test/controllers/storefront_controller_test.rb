@@ -54,4 +54,12 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "select[name='sort'] option[selected][value='price_high']"
   end
+
+  test "catalog normalizes unsupported filter parameters" do
+    get wines_path, params: { availability: "retired", sort: "random" }
+
+    assert_response :success
+    assert_select "select[name='availability'] option[selected][value='available']"
+    assert_select "select[name='sort'] option[selected][value='name']"
+  end
 end

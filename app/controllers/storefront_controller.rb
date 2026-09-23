@@ -6,11 +6,14 @@ class StorefrontController < ApplicationController
   def index
     FunnelEvent.track("catalog_viewed")
     @query = params[:q].to_s.strip
-    @selected_type = params[:type].to_s
+    requested_type = params[:type].to_s
+    @selected_type = Wine::TYPES.include?(requested_type) ? requested_type : ""
     @selected_region = params[:region].to_s
     @selected_price_max = params[:price_max].to_s
-    @selected_availability = params[:availability].to_s.presence || "available"
-    @selected_sort = params[:sort].to_s.presence || "name"
+    requested_availability = params[:availability].to_s
+    @selected_availability = %w[available all].include?(requested_availability) ? requested_availability : "available"
+    requested_sort = params[:sort].to_s
+    @selected_sort = Wine::SORTS.include?(requested_sort) ? requested_sort : "name"
     @wines = Wine.filter(
       type: @selected_type, region: @selected_region, price_max: @selected_price_max,
       availability: @selected_availability, sort: @selected_sort
