@@ -1,12 +1,24 @@
 require "test_helper"
 
 class StorefrontControllerTest < ActionDispatch::IntegrationTest
+  test "home exposes shareable SEO metadata" do
+    get root_path
+
+    assert_response :success
+    assert_select "meta[name='description'][content*='expressive wines']"
+    assert_select "link[rel='canonical'][href='http://www.example.com/']"
+    assert_select "meta[property='og:title'][content='Noble — wines for the table']"
+    assert_select "meta[property='og:description'][content*='expressive wines']"
+  end
+
   test "catalog filters by type and renders matching wines" do
     assert_difference -> { FunnelEvent.where(event_name: "catalog_viewed").count }, 1 do
       get wines_path, params: { type: "Red" }
     end
 
     assert_response :success
+    assert_select "meta[name='description'][content*='collection']"
+    assert_select "link[rel='canonical'][href='http://www.example.com/wines']"
     assert_select "form[aria-label='Filter wines']"
     assert_select "select[aria-label='Wine type']"
     assert_select "select[aria-label='Region']"

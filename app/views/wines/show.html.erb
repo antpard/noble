@@ -1,4 +1,23 @@
 <% content_for :title, "#{@wine.name} — Noble" %>
+<% content_for :meta_description, "#{@wine.tasting_notes} #{@wine.producer}, #{@wine.region}." %>
+<% content_for :head do %>
+  <%= tag.script type: "application/ld+json" do %>
+    <%= raw json_escape({
+      "@context" => "https://schema.org",
+      "@type" => "Product",
+      "name" => @wine.name,
+      "description" => @wine.tasting_notes,
+      "brand" => { "@type" => "Brand", "name" => @wine.producer },
+      "offers" => {
+        "@type" => "Offer",
+        "priceCurrency" => "EUR",
+        "price" => format("%.2f", @wine.price),
+        "availability" => "https://schema.org/#{@wine.stock.positive? ? "InStock" : "OutOfStock"}",
+        "url" => wine_url(@wine)
+      }
+    }.to_json) %>
+  <% end %>
+<% end %>
 
 <section class="product shell">
   <div class="product__visual wine-card__visual--<%= @wine.visual_tone %>">

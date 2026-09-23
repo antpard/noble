@@ -5,6 +5,11 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     get wine_path(wines(:rioja))
 
     assert_response :success
+    assert_select "meta[name='description'][content*='Cherry, cedar']"
+    assert_select "link[rel='canonical'][href='http://www.example.com/wines/crianza-de-la-tierra']"
+    assert_select "meta[property='og:title'][content='Crianza de la Tierra — Noble']"
+    assert_select "script[type='application/ld+json']", /Crianza de la Tierra/
+    assert_select "script[type='application/ld+json']", /InStock/
     assert_select "h1", "Crianza de la Tierra"
     assert_select "[data-add-to-cart]"
     assert_select "[data-product-availability]", /Only 3 left|In stock/
