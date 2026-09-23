@@ -10,7 +10,10 @@ class CartController < ApplicationController
     wine = Wine.find_by(id: params[:wine_id])
     return redirect_to wines_path, alert: "That bottle is no longer available." unless wine
 
-    @cart.add(wine, params[:quantity])
+    quantity = parse_quantity(params[:quantity])
+    return redirect_to wines_path, alert: "Quantity must be at least 1." unless quantity
+
+    @cart.add(wine, quantity)
     persist_cart
     redirect_to cart_path, notice: "Bottle added to your table."
   end
@@ -19,9 +22,13 @@ class CartController < ApplicationController
     wine = find_wine
     return redirect_to cart_path unless wine
 
-    @cart.update(wine, params[:quantity])
+    quantity = parse_quantity(params[:quantity])
+    return redirect_to cart_path, alert: "Quantity must be at least 1." unless quantity
+
+    @cart.update(wine, quantity)
     persist_cart
-    redirect_to cart_path, notice: "Your table has been updated."
+    notice = quantity > wine.stock ? "Only #{wine.stock} available; quantity adjusted." : "Your table has been updated."
+    redirect_to cart_path, notice: notice
   end
 
   def remove
@@ -47,5 +54,10 @@ class CartController < ApplicationController
 
   def find_wine
     Wine.find_by(id: params[:id]) || Wine.find_by(slug: params[:id])
+  end
+
+  def parse_quantity(quantity)
+    parsed = Integer(quantity, exception: false)
+    parsed if parsed&.positive?
   end
 end

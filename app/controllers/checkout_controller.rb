@@ -2,7 +2,7 @@ class CheckoutController < ApplicationController
   before_action :load_cart
 
   def show
-    return redirect_to wines_path unless cart_has_lines?
+    return redirect_to(@cart_state.present? ? cart_path : wines_path) unless checkout_ready?
 
     FunnelEvent.track("checkout_viewed")
     @order = Order.new
@@ -62,6 +62,10 @@ class CheckoutController < ApplicationController
 
   def cart_has_lines?
     @cart_state.present?
+  end
+
+  def checkout_ready?
+    @cart_state.present? && @cart.items.length == @cart_state.length && @cart.unavailable_items.empty?
   end
 
   def requested_items

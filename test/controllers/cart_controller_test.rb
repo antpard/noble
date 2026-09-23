@@ -11,6 +11,15 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[aria-label='Cart, 2 items']"
   end
 
+  test "invalid add quantity explains the error without changing the cart" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: "not-a-number" }
+
+    assert_redirected_to wines_path
+    follow_redirect!
+    assert_select "[role='alert']", /Quantity must be at least 1/
+    assert_select "a[aria-label='Cart, 0 items']"
+  end
+
   test "empty cart renders a catalog link" do
     assert_difference -> { FunnelEvent.where(event_name: "cart_viewed").count }, 1 do
       get cart_path
@@ -27,6 +36,28 @@ class CartControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to cart_path
     follow_redirect!
+    assert_select "[data-cart-quantity='3']"
+  end
+
+  test "invalid cart quantity preserves the current line and explains the error" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 2 }
+
+    patch cart_item_path(wines(:rioja)), params: { quantity: 0 }
+
+    assert_redirected_to cart_path
+    follow_redirect!
+    assert_select "[role='alert']", /Quantity must be at least 1/
+    assert_select "[data-cart-quantity='2']"
+  end
+
+  test "cart explains when a requested quantity is capped by stock" do
+    post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
+
+    patch cart_item_path(wines(:rioja)), params: { quantity: 99 }
+
+    assert_redirected_to cart_path
+    follow_redirect!
+    assert_select "[role='status']", /Only 3 available/
     assert_select "[data-cart-quantity='3']"
   end
 

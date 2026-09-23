@@ -67,6 +67,14 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_equal 1, session["cart"][wines(:rioja).id.to_s]
   end
 
+  test "checkout returns to the cart when a saved wine is no longer available" do
+    wines(:rioja).update!(stock: 0)
+
+    get checkout_path
+
+    assert_redirected_to cart_path
+  end
+
   test "valid checkout redirects to confirmation" do
     post checkout_path, params: { order: valid_order_attributes }
 
