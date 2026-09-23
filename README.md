@@ -108,3 +108,13 @@ For a read-only browser report during local development, open:
 The browser report accepts a `days` query parameter between 1 and 90, for example `/internal/funnel?days=7`. This route returns `404` outside development and test. The report shows raw event counts, conversion between consecutive steps, and consistency warnings; it does not silently deduplicate events.
 
 The current scope is a simulated guest purchase. Accounts, real payments, shipping integrations, email delivery, inventory synchronization, and back-office tooling are intentionally out of scope.
+
+## Demo order scenarios
+
+After loading the catalog, create reproducible order states for local review with:
+
+```bash
+RAILS_ENV=development bin/rails demo:reset
+```
+
+This creates or refreshes only `NBL-DEMO-RECEIVED`, `NBL-DEMO-PREPARING`, and `NBL-DEMO-SHIPPED`. Look them up at <http://localhost:3000/orders/lookup> to review the confirmation and status timeline. The task is development-only and does not modify the catalog or stock.
