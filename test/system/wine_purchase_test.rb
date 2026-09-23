@@ -21,6 +21,27 @@ class WinePurchaseTest < ApplicationSystemTestCase
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
   end
 
+  test "mobile visitor can complete the purchase journey without horizontal overflow" do
+    page.driver.browser.manage.window.resize_to(390, 844)
+    visit wines_path
+    click_link "Crianza de la Tierra"
+    assert_text "In stock"
+    click_button "Add to cart"
+    click_link "Continue to checkout"
+    fill_in "Full name", with: "Ana García"
+    fill_in "Email", with: "ana@example.com"
+    fill_in "Phone", with: "+34 600 000 000"
+    fill_in "Address", with: "Calle del Vino 7"
+    fill_in "City", with: "Madrid"
+    fill_in "Postal code", with: "28001"
+    choose "Standard delivery"
+    click_button "Confirm order"
+
+    assert_text "Order confirmed."
+    assert_selector "[data-order-status-timeline] li.is-current", text: "Received"
+    assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
+  end
+
   test "guest can look up an order on mobile" do
     order = Order.create!(
       reference: "NBL-MOBILE", name: "Ana García", email: "ana@example.com",
