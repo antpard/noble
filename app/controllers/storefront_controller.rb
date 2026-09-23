@@ -4,6 +4,7 @@ class StorefrontController < ApplicationController
   end
 
   def index
+    FunnelEvent.track("catalog_viewed")
     @query = params[:q].to_s.strip
     @selected_type = params[:type].to_s
     @selected_region = params[:region].to_s

@@ -2,6 +2,7 @@ class CartController < ApplicationController
   before_action :load_cart
 
   def show
+    FunnelEvent.track("cart_viewed")
     @unavailable_items = @cart.unavailable_items
   end
 

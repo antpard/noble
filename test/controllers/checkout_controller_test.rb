@@ -5,6 +5,14 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
   end
 
+  test "checkout view records a funnel event" do
+    assert_difference -> { FunnelEvent.where(event_name: "checkout_viewed").count }, 1 do
+      get checkout_path
+    end
+
+    assert_response :success
+  end
+
   test "invalid checkout preserves form values and renders errors" do
     post checkout_path, params: { order: { name: "Ana", email: "bad" } }
 
@@ -14,7 +22,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "valid checkout persists the order and clears cart" do
-    assert_difference [ "Order.count", "OrderItem.count" ], 1 do
+    assert_difference [ "Order.count", "OrderItem.count", -> { FunnelEvent.where(event_name: "order_completed").count } ], 1 do
       post checkout_path, params: { order: valid_order_attributes }
     end
 

@@ -4,6 +4,7 @@ class CheckoutController < ApplicationController
   def show
     return redirect_to wines_path unless cart_has_lines?
 
+    FunnelEvent.track("checkout_viewed")
     @order = Order.new
   end
 
@@ -46,6 +47,7 @@ class CheckoutController < ApplicationController
     end
     return render :show, status: :unprocessable_entity unless order
 
+    FunnelEvent.track("order_completed")
     session.delete("cart")
     redirect_to order_confirmation_path(order.reference)
   end

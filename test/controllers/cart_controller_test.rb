@@ -12,7 +12,9 @@ class CartControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "empty cart renders a catalog link" do
-    get cart_path
+    assert_difference -> { FunnelEvent.where(event_name: "cart_viewed").count }, 1 do
+      get cart_path
+    end
 
     assert_response :success
     assert_select "[data-empty-cart] a[href='#{wines_path}']"

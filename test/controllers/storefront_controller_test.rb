@@ -2,7 +2,9 @@ require "test_helper"
 
 class StorefrontControllerTest < ActionDispatch::IntegrationTest
   test "catalog filters by type and renders matching wines" do
-    get wines_path, params: { type: "Red" }
+    assert_difference -> { FunnelEvent.where(event_name: "catalog_viewed").count }, 1 do
+      get wines_path, params: { type: "Red" }
+    end
 
     assert_response :success
     assert_select "[data-wine-card]", count: 1
