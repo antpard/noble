@@ -1,4 +1,5 @@
 class Order < ApplicationRecord
+  belongs_to :user, optional: true
   has_many :items, class_name: "OrderItem", dependent: :restrict_with_exception
 
   DELIVERY_METHODS = {

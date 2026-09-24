@@ -1,4 +1,6 @@
 class SeoController < ApplicationController
+  allow_unauthenticated_access
+
   def robots
     render plain: <<~ROBOTS, content_type: "text/plain"
       User-agent: *

@@ -1,0 +1,28 @@
+<div class="auth-shell">
+  <section class="auth-card auth-card--wide" aria-labelledby="sessions-heading">
+    <p class="auth-card__eyebrow">Account security</p>
+    <h1 id="sessions-heading">Active sessions</h1>
+    <p class="auth-card__intro">Review where your account is signed in and revoke anything you do not recognize.</p>
+
+    <div class="session-list">
+      <% @sessions.each do |session| %>
+        <article class="session-card">
+          <div>
+            <h2><%= session == Current.session ? "This device" : session.device_label %></h2>
+            <p><%= session == Current.session ? session.device_label : "Signed in session" %></p>
+            <p><%= session.ip_address.presence || "Unknown IP address" %> · Last active <%= l(session.last_seen_at || session.updated_at, format: :long) %></p>
+          </div>
+          <% unless session == Current.session %>
+            <%= button_to "Revoke", account_session_path(session), method: :delete, class: "button button--secondary" %>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+
+    <% if @sessions.any? { |session| session != Current.session } %>
+      <%= button_to "Sign out other sessions", account_other_sessions_path, method: :delete, class: "button button--dark session-list__revoke-all" %>
+    <% end %>
+
+    <p class="auth-card__footer"><%= link_to "Back to account", account_path, class: "text-link" %></p>
+  </section>
+</div>

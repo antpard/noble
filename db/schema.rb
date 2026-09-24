@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_24_005000) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_24_174500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,9 +51,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_24_005000) do
     t.string "status", default: "received", null: false
     t.integer "subtotal_cents", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
-    t.check_constraint "status::text = ANY (ARRAY['received'::character varying::text, 'preparing'::character varying::text, 'shipped'::character varying::text])", name: "orders_status_valid"
+    t.index ["user_id"], name: "index_orders_on_user_id"
+    t.check_constraint "status::text = ANY (ARRAY['received'::character varying, 'preparing'::character varying, 'shipped'::character varying]::text[])", name: "orders_status_valid"
     t.check_constraint "subtotal_cents >= 0", name: "orders_subtotal_cents_non_negative"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "ip_address"
+    t.datetime "last_seen_at"
+    t.datetime "updated_at", null: false
+    t.string "user_agent"
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email_address", null: false
+    t.string "name", default: "", null: false
+    t.string "password_digest", null: false
+    t.string "phone"
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   create_table "wines", force: :cascade do |t|
@@ -81,4 +103,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_24_005000) do
 
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "wines"
+  add_foreign_key "orders", "users"
+  add_foreign_key "sessions", "users"
 end

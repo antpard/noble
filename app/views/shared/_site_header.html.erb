@@ -5,15 +5,28 @@
       <span>Noble</span>
     <% end %>
     <button type="button" class="mobile-nav-toggle" data-mobile-nav-target="toggle" data-mobile-nav-toggle data-action="click->mobile-nav#toggle" aria-expanded="false" aria-controls="primary-navigation">
-      <span>Menu</span>
+      <span data-mobile-nav-target="label">Menu</span>
     </button>
     <nav id="primary-navigation" class="site-nav" data-mobile-nav-target="menu" aria-label="Primary navigation">
-      <%= link_to "Shop wines", wines_path, class: "site-nav__link" %>
-      <%= link_to "Our table", "#our-table", class: "site-nav__link site-nav__link--muted" %>
-      <% cart_count = Cart.new({ "cart" => (session["cart"] || {}).dup }).total_quantity %>
-      <%= link_to cart_path, class: "cart-link", aria: { label: "Cart, #{cart_count} #{cart_count == 1 ? "item" : "items"}" } do %>
-        Cart <span class="cart-link__count" aria-hidden="true"><%= cart_count %></span>
-      <% end %>
+      <div class="site-nav__links">
+        <%= link_to "Shop wines", wines_path, class: "site-nav__link #{"site-nav__link--active" if current_page?(wines_path)}", aria: ({ current: "page" } if current_page?(wines_path)) %>
+        <%= link_to "Our table", "#our-table", class: "site-nav__link site-nav__link--muted" %>
+      </div>
+
+      <div class="site-nav__actions">
+        <% if authenticated? %>
+          <span class="site-nav__welcome">Hi, <%= Current.user.name.to_s.split.first %></span>
+          <%= link_to "Account", account_path, class: "site-nav__link site-nav__account" %>
+          <%= button_to "Sign out", session_path, method: :delete, class: "site-nav__link site-nav__link--button" %>
+        <% else %>
+          <%= link_to "Sign in", new_session_path, class: "site-nav__link" %>
+          <%= link_to "Create account", new_user_path, class: "site-nav__link site-nav__account" %>
+        <% end %>
+        <% cart_count = Cart.new({ "cart" => (session["cart"] || {}).dup }).total_quantity %>
+        <%= link_to cart_path, class: "cart-link", aria: { label: "Cart, #{cart_count} #{cart_count == 1 ? "item" : "items"}" } do %>
+          Cart <span class="cart-link__count" aria-hidden="true"><%= cart_count %></span>
+        <% end %>
+      </div>
     </nav>
   </div>
 </header>

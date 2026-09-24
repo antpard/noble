@@ -1,4 +1,6 @@
 class StorefrontController < ApplicationController
+  allow_unauthenticated_access
+
   def home
     @featured_wines = Wine.available.limit(4)
   end

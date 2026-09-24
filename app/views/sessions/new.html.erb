@@ -1,0 +1,26 @@
+<section class="auth-shell shell">
+  <div class="auth-card">
+    <p class="auth-card__eyebrow">Welcome back</p>
+    <h1>Come back to the table</h1>
+    <p class="auth-card__intro">Sign in to keep your orders close and pick up where you left off.</p>
+
+    <%= form_with url: session_url, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :email_address, "Email address" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input" %>
+      </div>
+
+      <div class="auth-form__field">
+        <div class="auth-form__label-row">
+          <%= form.label :password, "Password" %>
+          <%= link_to "Forgot password?", new_password_path, class: "auth-form__help" %>
+        </div>
+        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Your password", maxlength: 72, class: "input" %>
+      </div>
+
+      <%= form.submit "Sign in", class: "button button--primary auth-form__submit" %>
+    <% end %>
+
+    <p class="auth-card__footer">New to Noble? <%= link_to "Create an account", new_user_path, class: "text-link" %>.</p>
+  </div>
+</section>

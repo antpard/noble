@@ -6,6 +6,9 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "form[action='#{order_lookup_path}']"
+    assert_select "main .form-panel"
+    assert_select "main form.checkout-form .input"
+    assert_select "main form.checkout-form .button.button--primary"
     assert_select "input[name='reference']"
     assert_select "[data-order-reference-help]", /NBL-ABC123/
   end

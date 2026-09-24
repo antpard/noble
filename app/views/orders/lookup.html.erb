@@ -8,12 +8,16 @@
   </div>
   <p class="muted" data-order-reference-help>References look like NBL-ABC123.</p>
 
-  <%= form_with url: order_lookup_path, method: :get, class: "checkout-form", html: (@lookup_error ? { aria: { describedby: "order-lookup-error" } } : {}), local: true do |form| %>
-    <% if @lookup_error %>
-      <div id="order-lookup-error" class="form-errors" data-order-lookup-error role="alert"><%= @lookup_error %></div>
+  <div class="form-panel">
+    <%= form_with url: order_lookup_path, method: :get, class: "checkout-form", html: (@lookup_error ? { aria: { describedby: "order-lookup-error" } } : {}), local: true do |form| %>
+      <% if @lookup_error %>
+        <div id="order-lookup-error" class="form-errors" data-order-lookup-error role="alert"><%= @lookup_error %></div>
+      <% end %>
+      <div class="form-field">
+        <%= form.label :reference, "Order reference" %>
+        <%= form.text_field :reference, value: @reference, class: "input", placeholder: "NBL-ABC123", autocomplete: "off" %>
+      </div>
+      <%= form.submit "Find order", class: "button button--primary" %>
     <% end %>
-    <%= form.label :reference, "Order reference" %>
-    <%= form.text_field :reference, value: @reference, class: "input", placeholder: "NBL-ABC123", autocomplete: "off" %>
-    <%= form.submit "Find order", class: "button button--primary" %>
-  <% end %>
+  </div>
 </section>

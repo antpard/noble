@@ -1,0 +1,19 @@
+<section class="auth-shell shell">
+  <div class="auth-card">
+    <p class="auth-card__eyebrow">A fresh start</p>
+    <h1>Choose a new password</h1>
+    <p class="auth-card__intro">Make it memorable, and keep it just for you.</p>
+
+    <%= form_with url: password_path(params[:token]), method: :put, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :password, "New password" %>
+        <%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", placeholder: "At least 8 characters", maxlength: 72, class: "input" %>
+      </div>
+      <div class="auth-form__field">
+        <%= form.label :password_confirmation, "Confirm password" %>
+        <%= form.password_field :password_confirmation, required: true, minlength: 8, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "input" %>
+      </div>
+      <%= form.submit "Save password", class: "button button--primary auth-form__submit" %>
+    <% end %>
+  </div>
+</section>

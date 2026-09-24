@@ -27,8 +27,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     click_button "Add to cart"
     click_link "Continue to checkout"
 
-    assert_text "Almost at the table."
-    assert_selector "label", text: "Full name"
+    assert_text "Sign in"
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
   end
 
@@ -37,6 +36,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     visit wine_path(wines(:rioja))
     click_button "Add to cart"
     click_link "Continue to checkout"
+    register_for_purchase
 
     assert_text "Almost at the table."
     assert_equal "sticky", page.evaluate_script("getComputedStyle(document.querySelector('[data-checkout-summary]')).position")
@@ -49,6 +49,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     assert_text "In stock"
     click_button "Add to cart"
     click_link "Continue to checkout"
+    register_for_purchase
     fill_in "Full name", with: "Ana García"
     fill_in "Email", with: "ana@example.com"
     fill_in "Phone", with: "+34 600 000 000"
@@ -107,10 +108,11 @@ class WinePurchaseTest < ApplicationSystemTestCase
     assert_selector "#primary-navigation.is-open a", text: "Shop wines"
   end
 
-  test "guest can purchase a wine through confirmation" do
+  test "a registered customer can purchase a wine through confirmation" do
     visit wine_path(wines(:rioja))
     click_button "Add to cart"
     click_link "Continue to checkout"
+    register_for_purchase
     fill_in "Full name", with: "Ana García"
     fill_in "Email", with: "ana@example.com"
     fill_in "Phone", with: "+34 600 000 000"
@@ -122,5 +124,16 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
     assert_text "Order confirmed."
     assert_text "Ana García"
+  end
+
+  private
+
+  def register_for_purchase
+    click_link "Create an account"
+    fill_in "Name", with: "Ana García"
+    fill_in "Email address", with: "ana-#{SecureRandom.hex(4)}@example.com"
+    fill_in "Password", with: "secret123"
+    fill_in "Confirm password", with: "secret123"
+    click_button "Create account"
   end
 end
