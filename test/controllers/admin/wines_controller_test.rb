@@ -1,0 +1,84 @@
+require "test_helper"
+
+class AdminWinesControllerTest < ActionDispatch::IntegrationTest
+  test "admin lists wines with search and status filters" do
+    sign_in_as(users(:admin))
+
+    get admin_wines_path, params: { q: "Crianza", status: "active" }
+
+    assert_response :success
+    assert_select "[data-admin-wine-row]", count: 1
+    assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
+  end
+
+  test "admin can create a wine" do
+    sign_in_as(users(:admin))
+
+    assert_difference "Wine.count", 1 do
+      post admin_wines_path, params: { wine: valid_wine_params }
+    end
+
+    assert_redirected_to admin_wines_path
+    assert_equal true, Wine.find_by!(slug: "new-admin-wine").active
+  end
+
+  test "invalid create renders 422 and preserves input" do
+    sign_in_as(users(:admin))
+
+    post admin_wines_path, params: { wine: valid_wine_params.merge(price_cents: 0) }
+
+    assert_response :unprocessable_entity
+    assert_select "input[name='wine[slug]'][value='new-admin-wine']"
+  end
+
+  test "active and role parameters cannot bypass their boundaries" do
+    sign_in_as(users(:admin))
+    wine = wines(:rioja)
+
+    patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(active: false, role: "admin") }
+
+    assert_equal true, wine.reload.active
+    assert_nil wine.attributes["role"]
+  end
+
+  test "admin toggles visibility without deleting the wine" do
+    sign_in_as(users(:admin))
+    wine = wines(:rioja)
+
+    patch toggle_visibility_admin_wine_path(wine.id)
+
+    assert_redirected_to admin_wines_path
+    assert_not wine.reload.active
+    assert Wine.exists?(wine.id)
+  end
+
+  test "customer cannot access admin mutations" do
+    sign_in_as(users(:one))
+
+    get admin_wines_path
+    assert_response :forbidden
+    post admin_wines_path, params: { wine: valid_wine_params }
+    assert_response :forbidden
+    patch toggle_visibility_admin_wine_path(wines(:rioja).id)
+    assert_response :forbidden
+  end
+
+  test "missing wine returns not found" do
+    sign_in_as(users(:admin))
+
+    get edit_admin_wine_path(id: -1)
+
+    assert_response :not_found
+  end
+
+  private
+
+  def valid_wine_params
+    {
+      name: "New Admin Wine", producer: "Noble Cellars", slug: "new-admin-wine",
+      wine_type: "Red", region: "Rioja", country: "Spain", vintage: 2022,
+      price_cents: 2500, stock: 4, tasting_notes: "Plum and cedar.",
+      pairing: "Lentils", occasion: "Weeknight table", visual_tone: "clay"
+    }
+  end
+end

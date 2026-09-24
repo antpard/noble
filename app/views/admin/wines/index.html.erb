@@ -1,0 +1,10 @@
+<main data-admin-wines>
+  <h1>Wine catalog</h1>
+  <% @wines.each do |wine| %>
+    <article data-admin-wine-row>
+      <%= wine.name %> · <%= wine.active? ? "Active" : "Hidden" %>
+      <%= link_to "Edit", edit_admin_wine_path(wine) %>
+      <%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine), method: :patch) %>
+    </article>
+  <% end %>
+</main>

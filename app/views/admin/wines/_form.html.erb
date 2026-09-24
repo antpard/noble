@@ -1,0 +1,7 @@
+<%= form_with model: [:admin, wine] do |form| %>
+  <% if wine.errors.any? %><div role="alert"><%= wine.errors.full_messages.to_sentence %></div><% end %>
+  <% %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone].each do |field| %>
+    <%= form.label field, field.to_s.humanize %><%= form.text_field field %>
+  <% end %>
+  <%= form.submit %>
+<% end %>

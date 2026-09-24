@@ -11,7 +11,11 @@ Rails.application.routes.draw do
   delete "account/sessions/others", to: "account#destroy_other_sessions", as: :account_other_sessions
   delete "account/sessions/:id", to: "account#destroy_session", as: :account_session
   namespace :admin do
-    resources :wines, only: :index
+    resources :wines, except: :destroy do
+      member do
+        patch :toggle_visibility
+      end
+    end
   end
   root "storefront#home"
   get "wines", to: "storefront#index", as: :wines
