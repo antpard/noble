@@ -1,4 +1,6 @@
 class OrdersController < ApplicationController
+  allow_unauthenticated_access
+
   def lookup
     return if params[:reference].blank?
 

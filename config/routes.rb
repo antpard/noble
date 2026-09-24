@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
+  resources :users, only: %i[new create]
+  get "account", to: "account#show", as: :account
+  get "account/edit", to: "account#edit", as: :edit_account
+  patch "account", to: "account#update"
+  get "account/password/edit", to: "passwords#edit_authenticated", as: :edit_account_password
+  patch "account/password", to: "passwords#update_authenticated", as: :account_password
+  get "account/sessions", to: "account#sessions", as: :account_sessions
+  delete "account/sessions/others", to: "account#destroy_other_sessions", as: :account_other_sessions
+  delete "account/sessions/:id", to: "account#destroy_session", as: :account_session
   root "storefront#home"
   get "wines", to: "storefront#index", as: :wines
   get "wines/:id", to: "wines#show", as: :wine

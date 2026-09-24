@@ -1,5 +1,6 @@
 module Internal
   class FunnelController < ApplicationController
+    allow_unauthenticated_access
     before_action :ensure_internal_access
 
     def show

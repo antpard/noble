@@ -1,0 +1,39 @@
+<div class="auth-shell">
+  <section class="auth-card" aria-labelledby="account-edit-heading">
+    <p class="auth-card__eyebrow">Your table</p>
+    <h1 id="account-edit-heading">Edit your details</h1>
+    <p class="auth-card__intro">Keep your contact details ready for your next order.</p>
+
+    <% if Current.user.errors.any? %>
+      <div class="form-errors" role="alert">
+        <h2>Please check the details below.</h2>
+        <ul>
+          <% Current.user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: Current.user, url: account_path, method: :patch, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :name, "Name" %>
+        <%= form.text_field :name, autocomplete: "name", required: true, class: "input" %>
+      </div>
+
+      <div class="auth-form__field">
+        <%= form.label :email_address, "Email address" %>
+        <%= form.email_field :email_address, autocomplete: "email", required: true, class: "input" %>
+      </div>
+
+      <div class="auth-form__field">
+        <%= form.label :phone, "Phone" %>
+        <%= form.telephone_field :phone, autocomplete: "tel", class: "input" %>
+      </div>
+
+      <%= form.submit "Save changes", class: "button button--primary auth-form__submit" %>
+    <% end %>
+
+    <p class="auth-card__footer"><%= link_to "Back to account", account_path, class: "text-link" %></p>
+  </section>
+</div>

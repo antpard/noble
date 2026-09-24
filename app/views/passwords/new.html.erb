@@ -1,0 +1,17 @@
+<section class="auth-shell shell">
+  <div class="auth-card">
+    <p class="auth-card__eyebrow">A little help</p>
+    <h1>Find your way back</h1>
+    <p class="auth-card__intro">Enter your email and we’ll send reset instructions if we find an account.</p>
+
+    <%= form_with url: passwords_path, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :email_address, "Email address" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input" %>
+      </div>
+      <%= form.submit "Email reset instructions", class: "button button--primary auth-form__submit" %>
+    <% end %>
+
+    <p class="auth-card__footer"><%= link_to "Back to sign in", new_session_path, class: "text-link" %>.</p>
+  </div>
+</section>

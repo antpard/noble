@@ -5,7 +5,11 @@ class CheckoutController < ApplicationController
     return redirect_to(@cart_state.present? ? cart_path : wines_path) unless checkout_ready?
 
     FunnelEvent.track("checkout_viewed")
-    @order = Order.new
+    @order = Order.new(
+      name: Current.user.name,
+      email: Current.user.email_address,
+      phone: Current.user.phone
+    )
   end
 
   def create
@@ -27,10 +31,21 @@ class CheckoutController < ApplicationController
       end
 
       subtotal_cents = locked_lines.sum { |wine, quantity| wine.price_cents * quantity }
+      customer_details = {
+        name: order_attributes["name"],
+        email_address: order_attributes["email"],
+        phone: order_attributes["phone"]
+      }
+      unless Current.user.update(customer_details)
+        @order.errors.add(:base, "Please check your contact details before placing the order.")
+        raise ActiveRecord::Rollback
+      end
+
       persisted_order = Order.create!(
         reference: "NBL-#{SecureRandom.hex(3).upcase}",
         **order_attributes.to_h.symbolize_keys,
-        subtotal_cents: subtotal_cents
+        subtotal_cents: subtotal_cents,
+        user: Current.user
       )
       locked_lines.each do |wine, quantity|
         persisted_order.items.create!(

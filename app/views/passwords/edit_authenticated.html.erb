@@ -1,0 +1,39 @@
+<div class="auth-shell">
+  <section class="auth-card" aria-labelledby="password-edit-heading">
+    <p class="auth-card__eyebrow">Account security</p>
+    <h1 id="password-edit-heading">Change your password</h1>
+    <p class="auth-card__intro">Choose a new password of at least eight characters. Other signed-in devices will be signed out.</p>
+
+    <% if Current.user.errors.any? %>
+      <div class="form-errors" role="alert">
+        <h2>Please check the details below.</h2>
+        <ul>
+          <% Current.user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with url: account_password_path, method: :patch, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :current_password, "Current password" %>
+        <%= form.password_field :current_password, autocomplete: "current-password", required: true, class: "input" %>
+      </div>
+
+      <div class="auth-form__field">
+        <%= form.label :password, "New password" %>
+        <%= form.password_field :password, autocomplete: "new-password", required: true, class: "input" %>
+      </div>
+
+      <div class="auth-form__field">
+        <%= form.label :password_confirmation, "Confirm new password" %>
+        <%= form.password_field :password_confirmation, autocomplete: "new-password", required: true, class: "input" %>
+      </div>
+
+      <%= form.submit "Update password", class: "button button--primary auth-form__submit" %>
+    <% end %>
+
+    <p class="auth-card__footer"><%= link_to "Back to account", account_path, class: "text-link" %></p>
+  </section>
+</div>

@@ -1,4 +1,6 @@
 class WinesController < ApplicationController
+  allow_unauthenticated_access
+
   def show
     @wine = Wine.find_by(slug: params[:id])
     head :not_found unless @wine
