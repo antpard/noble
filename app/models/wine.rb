@@ -19,7 +19,7 @@ class Wine < ApplicationRecord
     return all if term.blank?
 
     pattern = "%#{sanitize_sql_like(term.to_s.strip)}%"
-    where("name ILIKE :pattern OR producer ILIKE :pattern OR region ILIKE :pattern", pattern:)
+    where("name ILIKE :pattern OR producer ILIKE :pattern OR slug ILIKE :pattern OR wine_type ILIKE :pattern OR region ILIKE :pattern OR country ILIKE :pattern", pattern:)
   end
 
   def self.filter(type: nil, region: nil, price_max: nil, availability: "available", sort: "name")

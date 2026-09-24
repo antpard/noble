@@ -11,6 +11,17 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
   end
 
+  test "admin search matches slug, type, country, and producer" do
+    sign_in_as(users(:admin))
+
+    get admin_wines_path, params: { q: "spain" }
+
+    assert_response :success
+    assert_select "[data-admin-wine-row]", count: 3
+    assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
+    assert_select "[data-admin-wine-row]", text: /Hidden Reserve/
+  end
+
   test "admin can create a wine" do
     sign_in_as(users(:admin))
 
