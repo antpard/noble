@@ -27,3 +27,19 @@ out_of_stock:
   pairing: "Roasted squash and aged cheese"
   occasion: "Slow Sunday cooking"
   visual_tone: "apricot"
+
+hidden:
+  name: "Hidden Reserve"
+  producer: "Private Cellars"
+  slug: "hidden-reserve"
+  wine_type: "Red"
+  region: "Rioja"
+  country: "Spain"
+  vintage: 2020
+  price_cents: 4200
+  stock: 4
+  tasting_notes: "Black cherry and spice."
+  pairing: "Braised vegetables"
+  occasion: "Quiet supper"
+  visual_tone: "ink"
+  active: false

@@ -9,6 +9,14 @@ class WineTest < ActiveSupport::TestCase
     assert_equal [ wines(:rioja) ], Wine.available.to_a
   end
 
+  test "published and inactive scopes separate hidden wines" do
+    assert wines(:rioja).active?
+    assert_includes Wine.published, wines(:rioja)
+    assert_includes Wine.published, wines(:out_of_stock)
+    assert_equal [ wines(:hidden) ], Wine.inactive.to_a
+    assert Wine.unscoped.exists?(wines(:hidden).id)
+  end
+
   test "filter combines type, region, and maximum price" do
     assert_equal [ wines(:rioja) ], Wine.filter(type: "Red", region: "Rioja", price_max: 2500).to_a
   end

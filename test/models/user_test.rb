@@ -26,4 +26,21 @@ class UserTest < ActiveSupport::TestCase
 
     assert_equal "+34 600 000 000", user.phone
   end
+
+  test "users default to customer and only admins satisfy admin?" do
+    user = User.new(name: "New user", email_address: "new@example.com", password: "password")
+
+    assert_equal "customer", user.role
+    assert_not user.admin?
+    user.role = "admin"
+    assert user.admin?
+  end
+
+  test "user rejects unknown roles" do
+    user = users(:one)
+    user.role = "owner"
+
+    assert_not user.valid?
+    assert_includes user.errors[:role], "is not included in the list"
+  end
 end
