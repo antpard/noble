@@ -50,6 +50,15 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='availability'] option[selected][value='all']"
   end
 
+  test "public catalog excludes hidden wines even when showing all stock states" do
+    get wines_path, params: { availability: "all" }
+
+    assert_response :success
+    assert_select "[data-wine-card]", count: 2
+    assert_select "[data-wine-card]", text: /Crianza de la Tierra/
+    assert_select "[data-wine-card]", text: /Hidden Reserve/, count: 0
+  end
+
   test "catalog exposes sorting controls" do
     get wines_path, params: { sort: "price_high" }
 

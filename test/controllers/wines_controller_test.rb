@@ -45,4 +45,20 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+  test "hidden wine detail is not public" do
+    get wine_path(wines(:hidden))
+
+    assert_response :not_found
+  end
+
+  test "related wines exclude hidden records" do
+    hidden_related = wines(:hidden).dup
+    hidden_related.assign_attributes(name: "Hidden Companion", slug: "hidden-companion", active: false)
+    hidden_related.save!
+
+    get wine_path(wines(:rioja))
+
+    assert_select "[data-related-wines]", text: /Hidden Companion/, count: 0
+  end
 end
