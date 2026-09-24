@@ -19,4 +19,18 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :forbidden
   end
+
+  test "admin dashboard shows operational metrics and alerts" do
+    Order.create!(reference: "NBL-DASH", name: "Ana García", email: "ana@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
+    wines(:rioja).update!(stock: 1)
+    sign_in_as(users(:admin))
+
+    get admin_path
+
+    assert_response :success
+    assert_select ".admin-metric", text: /Pending orders.*1/m
+    assert_select ".admin-metric", text: /Low stock.*1/m
+    assert_select "[data-admin-dashboard]", text: /NBL-DASH/
+    assert_select "[data-admin-dashboard]", text: /Crianza de la Tierra/
+  end
 end

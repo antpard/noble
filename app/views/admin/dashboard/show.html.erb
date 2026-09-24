@@ -1,6 +1,39 @@
 <main class="admin-shell" data-admin-dashboard>
   <p class="eyebrow">Back office</p>
   <h1>Admin</h1>
+  <section class="admin-metrics" aria-label="Operational summary">
+    <article class="admin-metric"><span>Pending orders</span><strong><%= @pending_orders %></strong><%= link_to "Review orders", admin_orders_path(status: "received"), class: "text-link" %></article>
+    <article class="admin-metric"><span>Low stock</span><strong><%= @low_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "text-link" %></article>
+    <article class="admin-metric"><span>Out of stock</span><strong><%= @out_of_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "out_of_stock"), class: "text-link" %></article>
+  </section>
+  <div class="admin-dashboard-columns">
+    <section class="admin-dashboard-panel">
+      <div class="section-heading"><h2>Order pipeline</h2><%= link_to "All orders", admin_orders_path, class: "text-link" %></div>
+      <% Order::STATUSES.each do |status| %>
+        <div class="admin-dashboard-stat"><span><%= Order::STATUS_LABELS.fetch(status) %></span><strong><%= @order_counts.fetch(status, 0) %></strong></div>
+      <% end %>
+    </section>
+    <section class="admin-dashboard-panel">
+      <div class="section-heading"><h2>Stock alerts</h2><%= link_to "All wines", admin_wines_path, class: "text-link" %></div>
+      <% if @stock_alert_wines.any? %>
+        <% @stock_alert_wines.each do |wine| %>
+          <div class="admin-dashboard-stat"><span><%= wine.name %></span><strong><%= wine.stock.zero? ? "Out" : wine.stock %></strong></div>
+        <% end %>
+      <% else %>
+        <p class="muted">No stock alerts.</p>
+      <% end %>
+    </section>
+  </div>
+  <section class="admin-dashboard-panel admin-dashboard-panel--recent">
+    <div class="section-heading"><h2>Recent orders</h2><%= link_to "All orders", admin_orders_path, class: "text-link" %></div>
+    <% if @recent_orders.any? %>
+      <% @recent_orders.each do |order| %>
+        <div class="admin-dashboard-stat"><span><%= link_to order.reference, admin_order_path(order.id) %> · <%= order.name %></span><strong><%= order.status_label %></strong></div>
+      <% end %>
+    <% else %>
+      <p class="muted">No orders yet.</p>
+    <% end %>
+  </section>
   <div class="admin-dashboard-links">
     <%= link_to admin_wines_path, class: "admin-dashboard-card" do %>
       <h2>Wine catalog</h2>
