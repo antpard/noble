@@ -17,6 +17,7 @@
         <% if authenticated? %>
           <span class="site-nav__welcome">Hi, <%= Current.user.name.to_s.split.first %></span>
           <%= link_to "Account", account_path, class: "site-nav__link site-nav__account" %>
+          <% if Current.user&.admin? %><%= link_to "Admin", admin_wines_path, class: "site-nav__link site-nav__account" %><% end %>
           <%= button_to "Sign out", session_path, method: :delete, class: "site-nav__link site-nav__link--button" %>
         <% else %>
           <%= link_to "Sign in", new_session_path, class: "site-nav__link" %>

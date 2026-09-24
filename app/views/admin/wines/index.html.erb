@@ -1,10 +1,15 @@
-<main data-admin-wines>
-  <h1>Wine catalog</h1>
+<main class="admin-shell" data-admin-wines>
+  <div class="section-heading"><div><p class="eyebrow">Back office</p><h1>Wine catalog</h1></div><%= link_to "Add wine", new_admin_wine_path, class: "button button--primary" %></div>
+  <%= form_with url: admin_wines_path, method: :get, class: "admin-filters" do |form| %>
+    <%= form.label :q, "Search wines" %><%= form.search_field :q, value: params[:q], class: "input" %>
+    <%= form.label :status, "Status" %><%= form.select :status, [["All", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "input" %>
+    <%= form.submit "Filter", class: "button button--secondary" %>
+  <% end %>
   <% @wines.each do |wine| %>
-    <article data-admin-wine-row>
-      <%= wine.name %> · <%= wine.active? ? "Active" : "Hidden" %>
-      <%= link_to "Edit", edit_admin_wine_path(wine) %>
-      <%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine), method: :patch) %>
+    <article class="admin-wine-row" data-admin-wine-row>
+      <div><h2><%= wine.name %></h2><p><%= wine.producer %> · <%= wine.region %> · <%= number_to_currency(wine.price, unit: "€") %> · <%= wine.stock %> in stock</p></div>
+      <span class="admin-status"><%= wine.active? ? "Active" : "Hidden" %></span>
+      <div class="admin-actions"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "button button--secondary" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "button button--dark") %></div>
     </article>
   <% end %>
 </main>

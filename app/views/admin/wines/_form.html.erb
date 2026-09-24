@@ -1,7 +1,10 @@
-<%= form_with model: [:admin, wine] do |form| %>
-  <% if wine.errors.any? %><div role="alert"><%= wine.errors.full_messages.to_sentence %></div><% end %>
-  <% %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone].each do |field| %>
-    <%= form.label field, field.to_s.humanize %><%= form.text_field field %>
+<%= form_with model: [:admin, wine], url: wine.persisted? ? admin_wine_path(wine.id) : admin_wines_path do |form| %>
+  <% if wine.errors.any? %><div class="form-errors" role="alert"><%= wine.errors.full_messages.to_sentence %></div><% end %>
+  <div class="admin-form-grid">
+  <% %i[name producer slug region country vintage price_cents stock tasting_notes pairing occasion visual_tone].each do |field| %>
+    <div class="form-field"><%= form.label field, field.to_s.humanize %><%= form.text_field field, class: "input" %></div>
   <% end %>
-  <%= form.submit %>
+  <div class="form-field"><%= form.label :wine_type, "Wine type" %><%= form.select :wine_type, Wine::TYPES, {}, class: "input" %></div>
+  </div>
+  <%= form.submit(wine.persisted? ? "Update wine" : "Create wine", class: "button button--primary") %>
 <% end %>

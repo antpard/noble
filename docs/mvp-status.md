@@ -14,6 +14,7 @@ Noble es una tienda de vinos de desarrollo con compra como invitado y datos de c
 - SEO básico: títulos, descripciones, canonical, Open Graph, JSON-LD, robots y sitemap.
 - Diseño responsive y cobertura de accesibilidad en los recorridos principales.
 - Escenarios demo reproducibles mediante `RAILS_ENV=development bin/rails demo:reset`.
+- Back office administrativo para listar, crear, editar, ocultar y publicar vinos; solo usuarios con rol `admin` pueden acceder.
 
 ## Verificación local
 
@@ -32,11 +33,11 @@ La revisión manual debe cubrir catálogo, ficha, carrito, checkout, confirmaci�
 Estas capacidades no forman parte del MVP actual:
 
 - Pagos reales o integración con un proveedor de pagos.
-- Cuentas, autenticación o historial personal de pedidos.
+- Gestión de usuarios y asignación de roles desde la interfaz.
 - Integración con transportistas, cálculo real de portes o seguimiento externo.
 - Envío de emails o notificaciones.
 - Sincronización de inventario con proveedores externos.
-- Back-office para gestionar catálogo, pedidos o stock.
+- Gestión administrativa de pedidos, importación/exportación de catálogo y eliminación física de vinos.
 - Deploy o configuración de producción.
 
 ## Backlog priorizado
@@ -55,7 +56,7 @@ Estas capacidades no forman parte del MVP actual:
 
 ### Futuro
 
-- Evaluar pagos, cuentas y operaciones solo después de definir requisitos de negocio.
+- Evaluar pagos y operaciones adicionales solo después de definir requisitos de negocio.
 - Diseñar integraciones de inventario, entrega y notificaciones con contratos explícitos.
 - Preparar una estrategia de producción únicamente cuando el MVP de desarrollo esté aprobado.
 
