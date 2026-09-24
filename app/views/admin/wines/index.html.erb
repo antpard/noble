@@ -1,6 +1,6 @@
 <main class="admin-shell" data-admin-wines>
   <div class="section-heading"><div><p class="eyebrow">Back office</p><h1>Wine catalog</h1></div><%= link_to "Add wine", new_admin_wine_path, class: "button button--primary" %></div>
-  <%= form_with url: admin_wines_path, method: :get, class: "admin-filters" do |form| %>
+  <%= form_with url: admin_wines_path, method: :get, class: "filter-bar admin-filters", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
     <%= form.label :q, "Search wines" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input" %>
     <%= form.label :status, "Status" %><%= form.select :status, [["All", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "input" %>
     <%= form.label :stock_status, "Stock" %><%= form.select :stock_status, [["All", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "input" %>
