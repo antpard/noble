@@ -10,9 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_24_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_24_210000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "admin_audit_events", force: :cascade do |t|
+    t.string "action", null: false
+    t.jsonb "after_data", default: {}, null: false
+    t.bigint "auditable_id", null: false
+    t.string "auditable_type", null: false
+    t.jsonb "before_data", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["action", "created_at"], name: "index_admin_audit_events_on_action_and_created_at"
+    t.index ["auditable_type", "auditable_id", "created_at"], name: "idx_on_auditable_type_auditable_id_created_at_ce128dc41d"
+    t.index ["user_id", "created_at"], name: "index_admin_audit_events_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_admin_audit_events_on_user_id"
+  end
 
   create_table "funnel_events", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -103,6 +117,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_24_190000) do
     t.check_constraint "stock >= 0", name: "wines_stock_non_negative"
   end
 
+  add_foreign_key "admin_audit_events", "users"
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "wines"
   add_foreign_key "orders", "users"

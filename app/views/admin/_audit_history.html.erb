@@ -1,0 +1,16 @@
+<section class="admin-history" data-admin-audit-history>
+  <h2>History</h2>
+  <% audit_events.each do |event| %>
+    <article class="admin-history__event">
+      <div>
+        <strong><%= event_action_label(event.action) %></strong>
+        <p><%= event.user.name %> · <%= l(event.created_at, format: :short) %></p>
+      </div>
+      <dl>
+        <% audit_changes(event).each do |label, before_value, after_value| %>
+          <div><dt><%= label %></dt><dd><%= before_value.inspect %> → <%= after_value.inspect %></dd></div>
+        <% end %>
+      </dl>
+    </article>
+  <% end %>
+</section>

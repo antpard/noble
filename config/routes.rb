@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     resources :orders, only: %i[index show] do
       member { patch :update_status }
     end
+    resources :audit_events, only: :index
   end
   root "storefront#home"
   get "wines", to: "storefront#index", as: :wines

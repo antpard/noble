@@ -33,6 +33,17 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert_equal true, Wine.find_by!(slug: "new-admin-wine").active
   end
 
+  test "admin can see wine audit history while editing" do
+    wine = wines(:rioja)
+    AdminAuditEvent.record!(actor: users(:admin), action: "wine.stock_changed", record: wine, before: { stock: 2 }, after: { stock: 3 })
+    sign_in_as(users(:admin))
+
+    get edit_admin_wine_path(wine.id)
+
+    assert_response :success
+    assert_select "[data-admin-audit-history]", text: /Wine stock changed/
+  end
+
   test "invalid create renders 422 and preserves input" do
     sign_in_as(users(:admin))
 
