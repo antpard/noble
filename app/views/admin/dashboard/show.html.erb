@@ -1,0 +1,14 @@
+<main class="admin-shell" data-admin-dashboard>
+  <p class="eyebrow">Back office</p>
+  <h1>Admin</h1>
+  <div class="admin-dashboard-links">
+    <%= link_to admin_wines_path, class: "admin-dashboard-card" do %>
+      <h2>Wine catalog</h2>
+      <p>Manage wines, visibility and stock.</p>
+    <% end %>
+    <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
+      <h2>Orders</h2>
+      <p>Review orders and update their status.</p>
+    <% end %>
+  </div>
+</main>

@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   get "account/sessions", to: "account#sessions", as: :account_sessions
   delete "account/sessions/others", to: "account#destroy_other_sessions", as: :account_other_sessions
   delete "account/sessions/:id", to: "account#destroy_session", as: :account_session
+  get "admin", to: "admin/dashboard#show", as: :admin
   namespace :admin do
     resources :wines, except: :destroy do
       member do
