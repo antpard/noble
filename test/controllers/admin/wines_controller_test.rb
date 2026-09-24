@@ -74,6 +74,42 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert Wine.exists?(wine.id)
   end
 
+  test "admin can apply a bulk visibility change and audit each wine" do
+    admin = users(:admin)
+    rioja = wines(:rioja)
+    hidden = wines(:hidden)
+    sign_in_as(admin)
+
+    assert_difference -> { AdminAuditEvent.where(action: "wine.visibility_changed").count }, 1 do
+      patch bulk_update_admin_wines_path, params: { wine_ids: [ rioja.id, hidden.id ], bulk_action: "publish" }
+    end
+
+    assert_redirected_to admin_wines_path
+    assert rioja.reload.active?
+    assert hidden.reload.active?
+  end
+
+  test "admin can set stock for selected wines" do
+    sign_in_as(users(:admin))
+
+    patch bulk_update_admin_wines_path, params: { wine_ids: [ wines(:rioja).id, wines(:out_of_stock).id ], bulk_action: "set_stock", stock: 7 }
+
+    assert_redirected_to admin_wines_path
+    assert_equal 7, wines(:rioja).reload.stock
+    assert_equal 7, wines(:out_of_stock).reload.stock
+  end
+
+  test "bulk update requires selected wines and preserves stock on invalid input" do
+    sign_in_as(users(:admin))
+    wine = wines(:rioja)
+
+    patch bulk_update_admin_wines_path, params: { wine_ids: [ wine.id ], bulk_action: "set_stock", stock: -1 }
+
+    assert_redirected_to admin_wines_path
+    assert_equal 3, wine.reload.stock
+    assert_empty AdminAuditEvent.where(auditable: wine, action: "wine.stock_changed")
+  end
+
   test "edit form includes stock and update changes it transactionally" do
     sign_in_as(users(:admin))
     wine = wines(:rioja)
@@ -95,6 +131,8 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     post admin_wines_path, params: { wine: valid_wine_params }
     assert_response :forbidden
     patch toggle_visibility_admin_wine_path(wines(:rioja).id)
+    assert_response :forbidden
+    patch bulk_update_admin_wines_path, params: { wine_ids: [ wines(:rioja).id ], bulk_action: "hide" }
     assert_response :forbidden
   end
 

@@ -17,6 +17,7 @@ Rails.application.routes.draw do
         patch :toggle_visibility
         patch :stock
       end
+      collection { patch :bulk_update }
     end
     resources :orders, only: %i[index show] do
       member { patch :update_status }

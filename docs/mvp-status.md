@@ -18,6 +18,7 @@ Noble es una tienda de vinos de desarrollo con compra como invitado y datos de c
 - Actividad administrativa con eventos inmutables, snapshots antes/después y trazabilidad del usuario que realizó cada cambio.
 - Filtros de actividad por acción, administrador y fecha, además de historial contextual en la edición de vinos y el detalle de pedidos.
 - Dashboard operativo con pedidos pendientes, pipeline de estados, pedidos recientes y alertas de stock.
+- Operaciones masivas del catálogo para publicar, ocultar o ajustar el stock de varios vinos con auditoría individual.
 
 ## Verificación local
 

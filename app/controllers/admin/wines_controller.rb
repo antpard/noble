@@ -71,6 +71,26 @@ module Admin
       render :index, status: :unprocessable_entity
     end
 
+    def bulk_update
+      wines = selected_wines
+      action = params[:bulk_action].to_s
+
+      Wine.transaction do
+        case action
+        when "publish", "hide"
+          update_visibility_in_bulk(wines, action == "publish")
+        when "set_stock"
+          update_stock_in_bulk(wines)
+        else
+          raise ArgumentError, "choose a bulk action"
+        end
+      end
+
+      redirect_to admin_wines_path, notice: "Updated #{wines.size} #{wines.size == 1 ? "wine" : "wines"}."
+    rescue ArgumentError, ActiveRecord::RecordInvalid => error
+      redirect_to admin_wines_path, alert: error.message
+    end
+
     private
 
     def wine_params
@@ -87,6 +107,33 @@ module Admin
 
     def audit_events_for(record)
       AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).limit(50)
+    end
+
+    def selected_wines
+      ids = Array(params[:wine_ids]).filter_map { |id| Integer(id, exception: false) }
+      wines = Wine.where(id: ids).order(:id)
+      raise ArgumentError, "select at least one wine" if ids.empty? || wines.size != ids.uniq.size
+
+      wines
+    end
+
+    def update_visibility_in_bulk(wines, active)
+      wines.each do |wine|
+        before = wine.active
+        wine.update!(active:)
+        AdminAuditEvent.record!(actor: Current.user, action: "wine.visibility_changed", record: wine, before: { active: before }, after: { active: }) unless before == active
+      end
+    end
+
+    def update_stock_in_bulk(wines)
+      stock = Integer(params[:stock], exception: false)
+      raise ArgumentError, "stock must be a non-negative integer" unless stock && stock >= 0
+
+      wines.each do |wine|
+        before = wine.stock
+        wine.adjust_stock!(stock)
+        AdminAuditEvent.record!(actor: Current.user, action: "wine.stock_changed", record: wine, before: { stock: before }, after: { stock: }) unless before == stock
+      end
     end
   end
 end
