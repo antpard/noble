@@ -1,11 +1,15 @@
 class Wine < ApplicationRecord
   TYPES = %w[Red White Rosé Sparkling Orange].freeze
   SORTS = %w[name price_low price_high].freeze
+  LOW_STOCK_THRESHOLD = 3
 
   scope :published, -> { where(active: true) }
   scope :active, -> { published }
   scope :inactive, -> { where(active: false) }
   scope :available, -> { published.where("stock > 0").order(:name) }
+  scope :in_stock, -> { where("stock > 0") }
+  scope :low_stock, -> { where(stock: 1..LOW_STOCK_THRESHOLD) }
+  scope :out_of_stock, -> { where(stock: 0) }
 
   validates :price_cents, numericality: { only_integer: true, greater_than: 0 }
   validates :stock, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -30,6 +34,25 @@ class Wine < ApplicationRecord
 
   def price
     price_cents / 100.0
+  end
+
+  def low_stock?
+    stock.positive? && stock <= LOW_STOCK_THRESHOLD
+  end
+
+  def out_of_stock?
+    stock.zero?
+  end
+
+  def adjust_stock!(value)
+    parsed_value = Integer(value, exception: false)
+    raise ArgumentError, "stock must be a non-negative integer" unless parsed_value && parsed_value >= 0
+
+    self.class.transaction do
+      lock!
+      update!(stock: parsed_value)
+    end
+    self
   end
 
   def to_param

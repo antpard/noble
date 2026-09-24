@@ -45,4 +45,19 @@ class OrderTest < ActiveSupport::TestCase
     assert_equal "shipped", order.advance!.status
     assert_equal "shipped", order.advance!.status
   end
+
+  test "advance_to only permits the next order status" do
+    order = Order.create!(
+      reference: "NBL-TRANSITION", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850
+    )
+
+    assert_raises(ArgumentError) { order.advance_to!("shipped") }
+    assert_equal "received", order.reload.status
+    assert_same order, order.advance_to!("preparing")
+    assert_equal "preparing", order.reload.status
+    assert_raises(ArgumentError) { order.advance_to!("received") }
+    assert_equal "preparing", order.reload.status
+  end
 end

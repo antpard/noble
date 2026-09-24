@@ -52,6 +52,19 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert Wine.exists?(wine.id)
   end
 
+  test "edit form includes stock and update changes it transactionally" do
+    sign_in_as(users(:admin))
+    wine = wines(:rioja)
+
+    get edit_admin_wine_path(wine.id)
+    assert_select "input[name='wine[stock]'][value='3']"
+
+    patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(stock: 8) }
+
+    assert_redirected_to admin_wines_path
+    assert_equal 8, wine.reload.stock
+  end
+
   test "customer cannot access admin mutations" do
     sign_in_as(users(:one))
 

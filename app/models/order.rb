@@ -42,4 +42,15 @@ class Order < ApplicationRecord
     update!(status: next_status)
     self
   end
+
+  def advance_to!(target_status)
+    current_index = STATUSES.index(status)
+    target_index = STATUSES.index(target_status.to_s)
+    unless current_index && target_index == current_index + 1
+      raise ArgumentError, "invalid order status transition"
+    end
+
+    update!(status: target_status)
+    self
+  end
 end

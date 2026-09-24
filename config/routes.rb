@@ -14,7 +14,11 @@ Rails.application.routes.draw do
     resources :wines, except: :destroy do
       member do
         patch :toggle_visibility
+        patch :stock
       end
+    end
+    resources :orders, only: %i[index show] do
+      member { patch :update_status }
     end
   end
   root "storefront#home"

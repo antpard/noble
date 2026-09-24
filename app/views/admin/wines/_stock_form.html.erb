@@ -1,0 +1,5 @@
+<%= form_with url: stock_admin_wine_path(wine.id), method: :patch, class: "admin-stock-form" do |form| %>
+  <%= form.label :stock, "Stock for #{wine.name}" %>
+  <%= form.number_field :stock, value: wine.stock, min: 0, class: "input" %>
+  <%= form.submit "Update stock", class: "button button--secondary" %>
+<% end %>

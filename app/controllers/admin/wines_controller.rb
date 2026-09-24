@@ -5,6 +5,9 @@ module Admin
       @wines = @wines.active if params[:status] == "active"
       @wines = @wines.inactive if params[:status] == "inactive"
       @wines = @wines.search(params[:q]) if params[:q].present?
+      @wines = @wines.in_stock if params[:stock_status] == "in_stock"
+      @wines = @wines.low_stock if params[:stock_status] == "low_stock"
+      @wines = @wines.out_of_stock if params[:stock_status] == "out_of_stock"
     end
 
     def new
@@ -39,10 +42,24 @@ module Admin
       redirect_to admin_wines_path, notice: wine.active? ? "Wine published." : "Wine hidden."
     end
 
+    def stock
+      wine = Wine.find(params[:id])
+      wine.adjust_stock!(stock_params[:stock])
+      redirect_to admin_wines_path, notice: "Stock updated."
+    rescue ArgumentError => error
+      @wines = Wine.order(:name)
+      @stock_error = error.message
+      render :index, status: :unprocessable_entity
+    end
+
     private
 
     def wine_params
       params.expect(wine: %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone])
+    end
+
+    def stock_params
+      params.expect(stock: [ :stock ])
     end
   end
 end

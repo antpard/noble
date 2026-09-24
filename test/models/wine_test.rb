@@ -35,6 +35,23 @@ class WineTest < ActiveSupport::TestCase
     assert_includes wine.errors[:price_cents], "must be greater than 0"
   end
 
+  test "classifies low and out of stock wines" do
+    assert wines(:rioja).low_stock?
+    assert wines(:out_of_stock).out_of_stock?
+    assert_includes Wine.low_stock, wines(:rioja)
+    assert_includes Wine.out_of_stock, wines(:out_of_stock)
+  end
+
+  test "adjust_stock rejects invalid values and persists valid values" do
+    wine = wines(:rioja)
+
+    assert_raises(ArgumentError) { wine.adjust_stock!(-1) }
+    assert_raises(ArgumentError) { wine.adjust_stock!("2.5") }
+    assert_equal 3, wine.reload.stock
+    assert_equal wine, wine.adjust_stock!(5)
+    assert_equal 5, wine.reload.stock
+  end
+
   test "finds available wines related by region or type" do
     related = wines(:rioja).dup
     related.assign_attributes(name: "Rioja Companion", slug: "rioja-companion", price_cents: 1900)
