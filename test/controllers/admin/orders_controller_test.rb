@@ -13,6 +13,30 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-order-row]", count: 1
   end
 
+  test "admin filters orders by dates and paginates results" do
+    21.times do |index|
+      Order.create!(reference: "NBL-PAGE-#{index}", name: "Customer #{index}", email: "customer#{index}@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
+    end
+    sign_in_as(users(:admin))
+
+    get admin_orders_path, params: { from: Date.current.iso8601, to: "invalid", page: 2 }
+
+    assert_response :success
+    assert_select "[data-admin-order-row]", count: 2
+    assert_select ".admin-pagination", text: /Page 2 of 2/
+  end
+
+  test "admin can export the filtered orders as CSV" do
+    sign_in_as(users(:admin))
+
+    get admin_orders_path, params: { q: "NBL-ADMIN", format: :csv }
+
+    assert_response :success
+    assert_equal "text/csv", response.media_type
+    assert_includes response.body, "NBL-ADMIN"
+    assert_includes response.body, "reference,status,customer,email,subtotal_cents,created_at"
+  end
+
   test "admin sees order detail and advances only to next status" do
     sign_in_as(users(:admin))
     get admin_order_path(@order.id)

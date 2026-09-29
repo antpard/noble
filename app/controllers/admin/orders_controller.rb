@@ -1,13 +1,32 @@
+require "csv"
+
 module Admin
   class OrdersController < BaseController
+    ORDERS_PER_PAGE = 20
+
     def index
       @query = params[:q].to_s.strip
       @selected_status = Order::STATUSES.include?(params[:status].to_s) ? params[:status].to_s : ""
-      @orders = Order.includes(:user).order(created_at: :desc)
-      @orders = @orders.where(status: @selected_status) if @selected_status.present?
+      @from_date = parse_date(params[:from])
+      @to_date = parse_date(params[:to])
+      orders = Order.includes(:user).order(created_at: :desc)
+      orders = orders.where(status: @selected_status) if @selected_status.present?
+      orders = orders.where(created_at: @from_date.beginning_of_day..) if @from_date
+      orders = orders.where(created_at: ..@to_date.end_of_day) if @to_date
       if @query.present?
         pattern = "%#{Order.sanitize_sql_like(@query)}%"
-        @orders = @orders.where("reference ILIKE :pattern OR email ILIKE :pattern OR name ILIKE :pattern", pattern:)
+        orders = orders.where("reference ILIKE :pattern OR email ILIKE :pattern OR name ILIKE :pattern", pattern:)
+      end
+
+      respond_to do |format|
+        format.html do
+          @total_orders = orders.count
+          @page = [ params[:page].to_i, 1 ].max
+          @total_pages = [ (@total_orders.to_f / ORDERS_PER_PAGE).ceil, 1 ].max
+          @page = @total_pages if @page > @total_pages
+          @orders = orders.offset((@page - 1) * ORDERS_PER_PAGE).limit(ORDERS_PER_PAGE)
+        end
+        format.csv { send_data orders_csv(orders), filename: "orders-#{Date.current}.csv", type: "text/csv" }
       end
     end
 
@@ -39,6 +58,19 @@ module Admin
 
     def audit_events_for(record)
       AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).limit(50)
+    end
+
+    def parse_date(value)
+      Date.iso8601(value.to_s) if value.present?
+    rescue Date::Error
+      nil
+    end
+
+    def orders_csv(orders)
+      CSV.generate(headers: true) do |csv|
+        csv << %w[reference status customer email subtotal_cents created_at]
+        orders.each { |order| csv << [ order.reference, order.status, order.name, order.email, order.subtotal_cents, order.created_at.iso8601 ] }
+      end
     end
   end
 end
