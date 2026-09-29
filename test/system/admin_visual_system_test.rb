@@ -1,0 +1,36 @@
+require "application_system_test_case"
+
+class AdminVisualSystemTest < ApplicationSystemTestCase
+  test "admin dashboard exposes shared visual shell on desktop" do
+    sign_in_as_admin
+    page.driver.browser.manage.window.resize_to(1400, 1000)
+
+    visit admin_path
+
+    assert_selector "[data-admin-shell]"
+    assert_selector "[data-admin-nav]"
+    assert_selector "[data-admin-page-header] h1", count: 1
+    assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+  end
+
+  test "admin dashboard fits the mobile viewport and keeps focus visible" do
+    sign_in_as_admin
+    page.driver.browser.manage.window.resize_to(390, 844)
+
+    visit admin_path
+    page.execute_script("document.querySelector('[data-admin-nav] a').focus()")
+
+    assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+    assert_equal "solid", page.evaluate_script("getComputedStyle(document.querySelector('[data-admin-nav] a')).outlineStyle")
+  end
+
+  private
+
+  def sign_in_as_admin
+    visit new_session_path
+    fill_in "Email address", with: "admin@example.com"
+    fill_in "Password", with: "password"
+    click_button "Sign in"
+    assert_selector "a[href='#{admin_path}']", text: "Admin", visible: :all
+  end
+end

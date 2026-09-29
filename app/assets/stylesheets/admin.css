@@ -1,0 +1,107 @@
+:root {
+  --admin-space-1: .35rem;
+  --admin-space-2: .65rem;
+  --admin-space-3: 1rem;
+  --admin-space-4: 1.5rem;
+  --admin-space-5: 2rem;
+  --admin-radius: 16px;
+  --admin-control-height: 44px;
+  --admin-focus: 3px solid #e4a16f;
+}
+
+.admin-shell {
+  width: min(100% - 28px, 1100px);
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-3);
+  align-items: center;
+  padding-bottom: var(--admin-space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-nav a {
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.admin-nav a:first-child,
+.admin-nav a:hover {
+  color: var(--burgundy);
+}
+
+.admin-nav a:focus-visible,
+.admin-shell a:focus-visible,
+.admin-shell button:focus-visible,
+.admin-shell input:focus-visible,
+.admin-shell select:focus-visible {
+  outline: var(--admin-focus);
+  outline-offset: 2px;
+}
+
+.admin-page-header {
+  padding: 3rem 0 2rem;
+}
+
+.admin-page-header h1 {
+  margin-bottom: 0;
+}
+
+.admin-panel {
+  padding: var(--admin-space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius);
+  background: var(--paper);
+}
+
+.admin-status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.admin-status-badge--neutral { color: var(--muted); background: var(--line); }
+.admin-status-badge--success { color: #315b3b; background: #dcebdc; }
+.admin-status-badge--warning { color: #80551c; background: #f5e2b8; }
+.admin-status-badge--danger { color: var(--burgundy); background: #f3d9d8; }
+
+.admin-empty-state {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--admin-radius);
+  color: var(--muted);
+  background: var(--paper);
+  text-align: center;
+}
+
+.admin-filter-bar {
+  display: grid;
+  gap: var(--admin-space-2);
+  padding: var(--admin-space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius);
+  background: var(--paper);
+}
+
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-space-4);
+  padding: var(--admin-space-4) 0;
+}
+
+@media (max-width: 700px) {
+  .admin-shell { padding-top: 1rem; }
+  .admin-nav { gap: .8rem; }
+  .admin-page-header { padding: 2rem 0 1.5rem; }
+}

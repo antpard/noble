@@ -9,6 +9,7 @@
  * Consider organizing styles into separate files for maintainability.
  */
 @import "tailwindcss";
+@import "admin";
 
 :root { --cream: #f8f3eb; --paper: #fffdf9; --ink: #2c2925; --muted: #786f66; --line: #e7ded2; --burgundy: #7e2638; --terracotta: #bd6c4c; --shadow: 0 18px 50px rgba(72, 42, 28, .1); font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: var(--cream); }
 * { box-sizing: border-box; }

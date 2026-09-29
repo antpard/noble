@@ -1,6 +1,14 @@
-<main class="admin-shell" data-admin-dashboard>
-  <p class="eyebrow">Back office</p>
-  <h1>Admin</h1>
+<main class="admin-shell" data-admin-shell data-admin-dashboard>
+  <nav class="admin-nav" data-admin-nav aria-label="Admin sections">
+    <%= link_to "Dashboard", admin_path %>
+    <%= link_to "Wines", admin_wines_path %>
+    <%= link_to "Orders", admin_orders_path %>
+    <%= link_to "Activity", admin_audit_events_path %>
+  </nav>
+  <header class="admin-page-header" data-admin-page-header>
+    <p class="eyebrow">Back office</p>
+    <h1>Admin</h1>
+  </header>
   <section class="admin-metrics" aria-label="Operational summary">
     <article class="admin-metric"><span>Pending orders</span><strong><%= @pending_orders %></strong><%= link_to "Review orders", admin_orders_path(status: "received"), class: "text-link" %></article>
     <article class="admin-metric"><span>Low stock</span><strong><%= @low_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "text-link" %></article>
