@@ -37,6 +37,19 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_equal true, page.evaluate_script("Array.from(document.querySelectorAll('input, select, button')).every((element) => element.getBoundingClientRect().right <= window.innerWidth)")
   end
 
+  test "orders and activity keep their controls usable on mobile" do
+    sign_in_as_admin
+    page.driver.browser.manage.window.resize_to(390, 844)
+
+    visit admin_orders_path
+    assert_selector "[data-admin-page-header] h1", text: "Orders"
+    assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+
+    visit admin_audit_events_path
+    assert_selector "[data-admin-page-header] h1", text: "Activity"
+    assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+  end
+
   private
 
   def sign_in_as_admin

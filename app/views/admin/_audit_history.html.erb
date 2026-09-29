@@ -3,7 +3,7 @@
   <% audit_events.each do |event| %>
     <article class="admin-history__event">
       <div>
-        <strong><%= event_action_label(event.action) %></strong>
+        <%= render "admin/status_badge", label: event_action_label(event.action), tone: "neutral" %>
         <p><%= event.user.name %> · <%= l(event.created_at, format: :short) %></p>
       </div>
       <dl>

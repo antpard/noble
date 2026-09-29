@@ -9,6 +9,9 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     get admin_orders_path, params: { q: "ana", status: "received" }
     assert_response :success
+    assert_select "[data-admin-page-header] h1", text: "Orders"
+    assert_select "form.admin-filter-bar"
+    assert_select ".admin-list-actions"
     assert_select "form.filter-bar.admin-filters--orders"
     assert_select "[data-admin-order-row]", count: 1
   end
@@ -48,6 +51,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_equal "preparing", @order.reload.status
 
     get admin_order_path(@order.id)
+    assert_select "[data-admin-page-header] h1", text: /NBL-ADMIN/
     assert_select "[data-admin-audit-history]", text: /Order status changed/
 
     patch update_status_admin_order_path(@order.id), params: { status: "shipped" }

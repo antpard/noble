@@ -27,4 +27,8 @@ module AdminHelper
       [ key.humanize, event.before_data[key], event.after_data[key] ]
     end
   end
+
+  def order_status_tone(status)
+    { "received" => "neutral", "preparing" => "warning", "shipped" => "success" }.fetch(status.to_s, "neutral")
+  end
 end

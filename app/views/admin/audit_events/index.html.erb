@@ -1,23 +1,21 @@
-<main class="admin-shell" data-admin-audit-events>
-  <div class="section-heading">
-    <div><p class="eyebrow">Back office</p><h1>Activity</h1></div>
-    <%= link_to "Admin", admin_path, class: "button button--secondary" %>
+<%= render "admin/shell", title: "Activity", eyebrow: "Back office", actions: link_to("Admin", admin_path, class: "button button--secondary") do %>
+  <div data-admin-audit-events>
+    <%= form_with url: admin_audit_events_path, method: :get, class: "filter-bar admin-filters admin-filters--audit admin-filter-bar", html: { aria: { label: "Filter admin activity" } }, local: true do |form| %>
+      <%= form.label :event_action, "Action" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "input" %>
+      <%= form.label :user_id, "Administrator" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "input" %>
+      <%= form.label :from, "From" %><%= form.date_field :from, value: params[:from], class: "input" %>
+      <%= form.label :to, "To" %><%= form.date_field :to, value: params[:to], class: "input" %>
+      <%= form.submit "Filter", class: "button button--secondary" %>
+    <% end %>
+    <% if @audit_events.any? %>
+      <% @audit_events.each do |event| %>
+        <article class="admin-wine-row" data-admin-audit-event>
+          <div><h2><%= event_action_label(event.action) %></h2><p><%= audit_subject_label(event) %> · <%= event.user.email_address %></p></div>
+          <%= render "admin/status_badge", label: l(event.created_at, format: :short), tone: "neutral" %>
+        </article>
+      <% end %>
+    <% else %>
+      <%= render "admin/empty_state", title: "No activity found", message: "Try changing the action, administrator or date filters." %>
+    <% end %>
   </div>
-  <p>Recent changes made by administrators.</p>
-  <%= form_with url: admin_audit_events_path, method: :get, class: "filter-bar admin-filters admin-filters--audit", local: true do |form| %>
-    <%= form.label :event_action, "Action" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "input" %>
-    <%= form.label :user_id, "Administrator" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "input" %>
-    <%= form.label :from, "From" %><%= form.date_field :from, value: params[:from], class: "input" %>
-    <%= form.label :to, "To" %><%= form.date_field :to, value: params[:to], class: "input" %>
-    <%= form.submit "Filter", class: "button button--secondary" %>
-  <% end %>
-  <% @audit_events.each do |event| %>
-    <article class="admin-wine-row" data-admin-audit-event>
-      <div>
-        <h2><%= event_action_label(event.action) %></h2>
-        <p><%= audit_subject_label(event) %> · <%= event.user.email_address %></p>
-      </div>
-      <time datetime="<%= event.created_at.iso8601 %>"><%= l(event.created_at, format: :short) %></time>
-    </article>
-  <% end %>
-</main>
+<% end %>

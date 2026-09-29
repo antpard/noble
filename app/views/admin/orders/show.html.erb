@@ -1,1 +1,12 @@
-<main class="admin-shell"><p class="eyebrow">Back office · Order</p><h1><%= @order.reference %></h1><div class="admin-order-card"><p><strong><%= @order.name %></strong> · <%= @order.email %></p><p><%= @order.address %>, <%= @order.city %>, <%= @order.postal_code %></p><p>Status: <strong><%= @order.status_label %></strong></p><% if @order.errors.any? %><div class="form-errors" role="alert"><%= @order.errors.full_messages.to_sentence %></div><% end %><ul><% @order.items.each do |item| %><li><%= item.quantity %> × <%= item.name %> · <%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></li><% end %></ul><% next_status = Order::STATUSES[Order::STATUSES.index(@order.status.to_s).to_i + 1] %><% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "button button--primary" %><% end %></div><%= render "admin/audit_history", audit_events: @audit_events %></main>
+<%= render "admin/shell", title: @order.reference, eyebrow: "Back office · Order", actions: link_to("All orders", admin_orders_path, class: "button button--secondary") do %>
+  <div class="admin-panel admin-order-card" data-admin-order-detail>
+    <p><strong><%= @order.name %></strong> · <%= @order.email %></p>
+    <p><%= @order.address %>, <%= @order.city %>, <%= @order.postal_code %></p>
+    <p>Status: <%= render "admin/status_badge", label: @order.status_label, tone: order_status_tone(@order.status) %></p>
+    <% if @order.errors.any? %><div class="form-errors" role="alert"><%= @order.errors.full_messages.to_sentence %></div><% end %>
+    <ul><% @order.items.each do |item| %><li><%= item.quantity %> × <%= item.name %> · <%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></li><% end %></ul>
+    <% next_status = Order::STATUSES[Order::STATUSES.index(@order.status.to_s).to_i + 1] %>
+    <% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "button button--primary" %><% end %>
+  </div>
+  <%= render "admin/audit_history", audit_events: @audit_events %>
+<% end %>
