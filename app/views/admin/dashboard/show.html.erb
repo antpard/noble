@@ -1,14 +1,5 @@
-<main class="admin-shell" data-admin-shell data-admin-dashboard>
-  <nav class="admin-nav" data-admin-nav aria-label="Admin sections">
-    <%= link_to "Dashboard", admin_path %>
-    <%= link_to "Wines", admin_wines_path %>
-    <%= link_to "Orders", admin_orders_path %>
-    <%= link_to "Activity", admin_audit_events_path %>
-  </nav>
-  <header class="admin-page-header" data-admin-page-header>
-    <p class="eyebrow">Back office</p>
-    <h1>Admin</h1>
-  </header>
+<%= render "admin/shell", title: "Admin", eyebrow: "Back office", description: nil do %>
+<div data-admin-dashboard>
   <section class="admin-metrics" aria-label="Operational summary">
     <article class="admin-metric"><span>Pending orders</span><strong><%= @pending_orders %></strong><%= link_to "Review orders", admin_orders_path(status: "received"), class: "text-link" %></article>
     <article class="admin-metric"><span>Low stock</span><strong><%= @low_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "text-link" %></article>
@@ -25,7 +16,7 @@
       <div class="section-heading"><h2>Stock alerts</h2><%= link_to "All wines", admin_wines_path, class: "text-link" %></div>
       <% if @stock_alert_wines.any? %>
         <% @stock_alert_wines.each do |wine| %>
-          <div class="admin-dashboard-stat"><span><%= wine.name %></span><strong><%= wine.stock.zero? ? "Out" : wine.stock %></strong></div>
+          <div class="admin-dashboard-stat"><span><%= wine.name %></span><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %></div>
         <% end %>
       <% else %>
         <p class="muted">No stock alerts.</p>
@@ -56,4 +47,5 @@
       <p>Review recent catalog and order changes.</p>
     <% end %>
   </div>
-</main>
+</div>
+<% end %>

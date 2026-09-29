@@ -1,0 +1,6 @@
+<header class="admin-page-header" data-admin-page-header>
+  <p class="eyebrow"><%= eyebrow %></p>
+  <h1><%= title %></h1>
+  <% if description.present? %><p class="admin-page-header__description"><%= description %></p><% end %>
+  <%= yield if block_given? %>
+</header>

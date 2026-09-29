@@ -1,0 +1,2 @@
+<% tones = %w[neutral success warning danger] %>
+<span class="admin-status-badge admin-status-badge--<%= tones.include?(tone.to_s) ? tone : "neutral" %>" data-admin-status-badge><%= label %></span>

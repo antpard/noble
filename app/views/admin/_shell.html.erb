@@ -1,0 +1,10 @@
+<main class="admin-shell" data-admin-shell>
+  <nav class="admin-nav" data-admin-nav aria-label="Admin sections">
+    <%= link_to "Dashboard", admin_path %>
+    <%= link_to "Wines", admin_wines_path %>
+    <%= link_to "Orders", admin_orders_path %>
+    <%= link_to "Activity", admin_audit_events_path %>
+  </nav>
+  <%= render "admin/page_header", title:, eyebrow:, description: %>
+  <%= yield %>
+</main>

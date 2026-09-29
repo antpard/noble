@@ -10,6 +10,7 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{admin_wines_path}']", text: /Wine catalog/
     assert_select "a[href='#{admin_orders_path}']", text: /Orders/
     assert_select "a[href='#{admin_audit_events_path}']", text: /Activity/
+    assert_select "[data-admin-status-badge]"
   end
 
   test "customer cannot access admin dashboard" do
