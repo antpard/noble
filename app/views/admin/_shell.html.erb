@@ -5,6 +5,6 @@
     <%= link_to "Orders", admin_orders_path %>
     <%= link_to "Activity", admin_audit_events_path %>
   </nav>
-  <%= render "admin/page_header", title:, eyebrow:, description: %>
+  <%= render "admin/page_header", title: local_assigns[:title], eyebrow: local_assigns[:eyebrow], description: local_assigns[:description], actions: local_assigns[:actions] %>
   <%= yield %>
 </main>

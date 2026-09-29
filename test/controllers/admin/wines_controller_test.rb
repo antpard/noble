@@ -7,8 +7,22 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     get admin_wines_path, params: { q: "Crianza", status: "active" }
 
     assert_response :success
+    assert_select "[data-admin-page-header] h1", text: "Wine catalog"
+    assert_select "form.admin-filter-bar"
+    assert_select "[data-admin-status-badge]"
+    assert_select "[data-admin-bulk-panel]"
     assert_select "[data-admin-wine-row]", count: 1
     assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
+  end
+
+  test "admin catalog distinguishes a search with no results" do
+    sign_in_as(users(:admin))
+
+    get admin_wines_path, params: { q: "not-a-real-wine" }
+
+    assert_response :success
+    assert_select "[data-admin-empty-state]", text: /No wines found/
+    assert_select "[data-admin-wine-row]", count: 0
   end
 
   test "admin search matches slug, type, country, and producer" do

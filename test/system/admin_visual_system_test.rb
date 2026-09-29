@@ -24,6 +24,19 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_equal "solid", page.evaluate_script("getComputedStyle(document.querySelector('[data-admin-nav] a')).outlineStyle")
   end
 
+  test "wine catalog keeps filters and bulk actions usable on mobile" do
+    sign_in_as_admin
+    page.driver.browser.manage.window.resize_to(390, 844)
+
+    visit admin_wines_path
+
+    assert_selector "[data-admin-page-header] h1", text: "Wine catalog"
+    assert_selector "form.admin-filter-bar"
+    assert_selector "[data-admin-bulk-panel]"
+    assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+    assert_equal true, page.evaluate_script("Array.from(document.querySelectorAll('input, select, button')).every((element) => element.getBoundingClientRect().right <= window.innerWidth)")
+  end
+
   private
 
   def sign_in_as_admin

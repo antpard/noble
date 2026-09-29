@@ -1,3 +1,4 @@
+<div class="admin-panel admin-form-panel">
 <%= form_with model: [:admin, wine], url: wine.persisted? ? admin_wine_path(wine.id) : admin_wines_path do |form| %>
   <% if wine.errors.any? %><div class="form-errors" role="alert"><%= wine.errors.full_messages.to_sentence %></div><% end %>
   <div class="admin-form-grid">
@@ -9,3 +10,4 @@
   </div>
   <%= form.submit(wine.persisted? ? "Update wine" : "Create wine", class: "button button--primary") %>
 <% end %>
+</div>

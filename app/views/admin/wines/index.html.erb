@@ -1,24 +1,29 @@
-<main class="admin-shell" data-admin-wines>
-  <div class="section-heading"><div><p class="eyebrow">Back office</p><h1>Wine catalog</h1></div><%= link_to "Add wine", new_admin_wine_path, class: "button button--primary" %></div>
-  <%= form_with url: admin_wines_path, method: :get, class: "filter-bar admin-filters", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
+<%= render "admin/shell", title: "Wine catalog", eyebrow: "Back office", description: nil, actions: link_to("Add wine", new_admin_wine_path, class: "button button--primary") do %>
+<div data-admin-wines>
+  <%= form_with url: admin_wines_path, method: :get, class: "filter-bar admin-filters admin-filter-bar", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
     <%= form.label :q, "Search wines" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input" %>
     <%= form.label :status, "Visibility" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "input" %>
     <%= form.label :stock_status, "Stock" %><%= form.select :stock_status, [["All stock", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "input" %>
     <%= form.submit "Filter", class: "button button--secondary" %><%= link_to "Clear", admin_wines_path, class: "text-link" if params.values_at(:q, :status, :stock_status).any?(&:present?) %>
   <% end %>
-  <%= form_with url: bulk_update_admin_wines_path, method: :patch, id: "bulk-wines-form", class: "admin-bulk-actions", data: { turbo_confirm: "Apply this action to the selected wines?" } do |form| %>
+  <%= form_with url: bulk_update_admin_wines_path, method: :patch, id: "bulk-wines-form", class: "admin-bulk-actions admin-panel", data: { admin_bulk_panel: true, turbo_confirm: "Apply this action to the selected wines?" } do |form| %>
     <%= form.label :bulk_action, "Bulk action" %>
     <%= form.select :bulk_action, [["Choose action", ""], ["Publish", "publish"], ["Hide", "hide"], ["Set stock", "set_stock"]], {}, class: "input" %>
     <%= form.label :stock, "Stock quantity" %>
     <%= form.number_field :stock, min: 0, class: "input", placeholder: "Stock quantity" %>
     <%= form.submit "Apply to selected", class: "button button--dark" %>
   <% end %>
+  <% if @wines.any? %>
   <% @wines.each do |wine| %>
     <article class="admin-wine-row" data-admin-wine-row>
       <div class="admin-wine-row__select"><%= check_box_tag "wine_ids[]", wine.id, false, form: "bulk-wines-form", aria: { label: "Select #{wine.name}" } %></div>
       <div><h2><%= wine.name %></h2><p><%= wine.producer %> · <%= wine.region %> · <%= number_to_currency(wine.price, unit: "€") %> · <%= wine.stock %> in stock</p></div>
-      <span class="admin-status"><%= wine.active? ? "Active" : "Hidden" %></span>
+      <div class="admin-wine-row__statuses"><%= render "admin/status_badge", label: (wine.active? ? "Active" : "Hidden"), tone: (wine.active? ? "success" : "neutral") %><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : wine.low_stock? ? "Low stock" : "In stock"), tone: (wine.stock.zero? ? "danger" : wine.low_stock? ? "warning" : "success") %></div>
       <div class="admin-actions"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "button button--secondary" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "button button--dark") %></div>
     </article>
   <% end %>
-</main>
+  <% else %>
+    <%= render "admin/empty_state", title: "No wines found", message: "Try changing the search or filters." %>
+  <% end %>
+</div>
+<% end %>

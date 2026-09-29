@@ -52,11 +52,44 @@
   margin-bottom: 0;
 }
 
+.admin-page-header__description {
+  max-width: 42rem;
+  margin: .75rem 0 0;
+  color: var(--muted);
+}
+
+.admin-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-2);
+  margin-top: var(--admin-space-3);
+}
+
 .admin-panel {
   padding: var(--admin-space-4);
   border: 1px solid var(--line);
   border-radius: var(--admin-radius);
   background: var(--paper);
+}
+
+.admin-form-panel {
+  max-width: 720px;
+}
+
+.admin-form-panel form {
+  display: grid;
+  gap: var(--admin-space-4);
+}
+
+.admin-wine-row__statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-1);
+  justify-content: flex-end;
+}
+
+.admin-filter-bar {
+  width: 100%;
 }
 
 .admin-status-badge {
@@ -104,4 +137,7 @@
   .admin-shell { padding-top: 1rem; }
   .admin-nav { gap: .8rem; }
   .admin-page-header { padding: 2rem 0 1.5rem; }
+  .admin-page-header__actions { width: 100%; }
+  .admin-page-header__actions .button { width: 100%; }
+  .admin-wine-row__statuses { justify-content: flex-start; }
 }

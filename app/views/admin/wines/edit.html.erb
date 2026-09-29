@@ -1,1 +1,4 @@
-<main class="admin-shell"><p class="eyebrow">Back office</p><h1>Edit wine</h1><%= render "form", wine: @wine %><%= render "admin/audit_history", audit_events: @audit_events %></main>
+<%= render "admin/shell", title: "Edit wine", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "button button--secondary") do %>
+  <%= render "form", wine: @wine %>
+  <%= render "admin/audit_history", audit_events: @audit_events %>
+<% end %>
