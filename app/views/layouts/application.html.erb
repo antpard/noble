@@ -32,9 +32,9 @@
   <body>
     <%= render "shared/site_header" %>
     <% if flash[:alert] %>
-      <div class="flash shell" role="alert"><%= flash[:alert] %></div>
+      <div class="flash shell" data-admin-feedback="<%= authenticated? && Current.user&.admin? %>" role="alert"><%= flash[:alert] %></div>
     <% elsif flash[:notice] %>
-      <div class="flash shell" role="status"><%= flash[:notice] %></div>
+      <div class="flash shell" data-admin-feedback="<%= authenticated? && Current.user&.admin? %>" role="status"><%= flash[:notice] %></div>
     <% end %>
     <main><%= yield %></main>
     <footer class="site-footer"><div class="shell"><span class="brand"><span class="brand__mark">N</span> Noble</span><span>Good bottles for good company.</span></div></footer>

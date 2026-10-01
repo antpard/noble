@@ -50,6 +50,17 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
   end
 
+  test "admin pages fit a tablet viewport" do
+    sign_in_as_admin
+    page.driver.browser.manage.window.resize_to(768, 1024)
+
+    [ admin_path, admin_wines_path, admin_orders_path, admin_audit_events_path ].each do |path|
+      visit path
+      assert_selector "[data-admin-page-header] h1", count: 1
+      assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+    end
+  end
+
   private
 
   def sign_in_as_admin

@@ -133,6 +133,18 @@
   padding: var(--admin-space-4) 0;
 }
 
+.flash[data-admin-feedback="true"] {
+  width: min(100% - 28px, 1100px);
+  margin: 1rem auto 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.flash[data-admin-feedback="true"][role="status"] { color: #315b3b; background: #edf6eb; }
+.flash[data-admin-feedback="true"][role="alert"] { color: var(--burgundy); background: #f8e5dd; }
+
 @media (max-width: 700px) {
   .admin-shell { padding-top: 1rem; }
   .admin-nav { gap: .8rem; }

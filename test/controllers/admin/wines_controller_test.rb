@@ -64,6 +64,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     post admin_wines_path, params: { wine: valid_wine_params.merge(price_cents: 0) }
 
     assert_response :unprocessable_entity
+    assert_select "[data-admin-form-errors][role='alert']"
     assert_select "input[name='wine[slug]'][value='new-admin-wine']"
   end
 
@@ -84,6 +85,8 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     patch toggle_visibility_admin_wine_path(wine.id)
 
     assert_redirected_to admin_wines_path
+    follow_redirect!
+    assert_select "[data-admin-feedback][role='status']"
     assert_not wine.reload.active
     assert Wine.exists?(wine.id)
   end
