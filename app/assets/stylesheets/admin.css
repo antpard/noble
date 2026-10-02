@@ -81,6 +81,40 @@
   gap: var(--admin-space-4);
 }
 
+.admin-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius);
+  background: var(--paper);
+}
+
+.admin-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--admin-space-4);
+  align-items: center;
+  padding: var(--admin-space-4);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.admin-list-row:first-child {
+  border-top: 0;
+}
+
+.admin-list-row h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+}
+
+.admin-list-row p {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
 .admin-wine-row__statuses {
   display: flex;
   flex-wrap: wrap;
@@ -152,4 +186,7 @@
   .admin-page-header__actions { width: 100%; }
   .admin-page-header__actions .button { width: 100%; }
   .admin-wine-row__statuses { justify-content: flex-start; }
+  .admin-list-row { align-items: flex-start; grid-template-columns: 1fr; }
+  .admin-list-row .admin-status-badge,
+  .admin-list-row .admin-actions { justify-self: start; }
 }

@@ -8,12 +8,14 @@
       <%= form.submit "Filter", class: "button button--secondary" %>
     <% end %>
     <% if @audit_events.any? %>
-      <% @audit_events.each do |event| %>
-        <article class="admin-wine-row" data-admin-audit-event>
-          <div><h2><%= event_action_label(event.action) %></h2><p><%= audit_subject_label(event) %> · <%= event.user.email_address %></p></div>
-          <%= render "admin/status_badge", label: l(event.created_at, format: :short), tone: "neutral" %>
-        </article>
-      <% end %>
+      <div class="admin-list" data-admin-list>
+        <% @audit_events.each do |event| %>
+          <article class="admin-list-row" data-admin-audit-event>
+            <div><h2><%= event_action_label(event.action) %></h2><p><%= audit_subject_label(event) %> · <%= event.user.email_address %></p></div>
+            <%= render "admin/status_badge", label: l(event.created_at, format: :short), tone: "neutral" %>
+          </article>
+        <% end %>
+      </div>
     <% else %>
       <%= render "admin/empty_state", title: "No activity found", message: "Try changing the action, administrator or date filters." %>
     <% end %>

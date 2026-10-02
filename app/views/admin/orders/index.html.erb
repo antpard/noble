@@ -9,12 +9,14 @@
     <% end %>
     <div class="admin-list-actions"><span><%= @total_orders %> orders</span><%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "button button--secondary" %></div>
     <% if @orders.any? %>
-      <% @orders.each do |order| %>
-        <article class="admin-wine-row" data-admin-order-row>
-          <div><h2><%= link_to order.reference, admin_order_path(order.id) %></h2><p><%= order.name %> · <%= order.email %> · <%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></p></div>
-          <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
-        </article>
-      <% end %>
+      <div class="admin-list" data-admin-list>
+        <% @orders.each do |order| %>
+          <article class="admin-list-row" data-admin-order-row>
+            <div><h2><%= link_to order.reference, admin_order_path(order.id) %></h2><p><%= order.name %> · <%= order.email %> · <%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></p></div>
+            <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
+          </article>
+        <% end %>
+      </div>
     <% else %>
       <%= render "admin/empty_state", title: "No orders found", message: "Try changing the search, status or date filters." %>
     <% end %>

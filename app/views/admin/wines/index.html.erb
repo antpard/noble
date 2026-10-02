@@ -14,14 +14,16 @@
     <%= form.submit "Apply to selected", class: "button button--dark" %>
   <% end %>
   <% if @wines.any? %>
-  <% @wines.each do |wine| %>
-    <article class="admin-wine-row" data-admin-wine-row>
-      <div class="admin-wine-row__select"><%= check_box_tag "wine_ids[]", wine.id, false, form: "bulk-wines-form", aria: { label: "Select #{wine.name}" } %></div>
-      <div><h2><%= wine.name %></h2><p><%= wine.producer %> · <%= wine.region %> · <%= number_to_currency(wine.price, unit: "€") %> · <%= wine.stock %> in stock</p></div>
-      <div class="admin-wine-row__statuses"><%= render "admin/status_badge", label: (wine.active? ? "Active" : "Hidden"), tone: (wine.active? ? "success" : "neutral") %><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : wine.low_stock? ? "Low stock" : "In stock"), tone: (wine.stock.zero? ? "danger" : wine.low_stock? ? "warning" : "success") %></div>
-      <div class="admin-actions"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "button button--secondary" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "button button--dark") %></div>
-    </article>
-  <% end %>
+  <div class="admin-list" data-admin-list>
+    <% @wines.each do |wine| %>
+      <article class="admin-list-row admin-wine-row" data-admin-wine-row>
+        <div class="admin-wine-row__select"><%= check_box_tag "wine_ids[]", wine.id, false, form: "bulk-wines-form", aria: { label: "Select #{wine.name}" } %></div>
+        <div><h2><%= wine.name %></h2><p><%= wine.producer %> · <%= wine.region %> · <%= number_to_currency(wine.price, unit: "€") %> · <%= wine.stock %> in stock</p></div>
+        <div class="admin-wine-row__statuses"><%= render "admin/status_badge", label: (wine.active? ? "Active" : "Hidden"), tone: (wine.active? ? "success" : "neutral") %><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : wine.low_stock? ? "Low stock" : "In stock"), tone: (wine.stock.zero? ? "danger" : wine.low_stock? ? "warning" : "success") %></div>
+        <div class="admin-actions"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "button button--secondary" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "button button--dark") %></div>
+      </article>
+    <% end %>
+  </div>
   <% else %>
     <%= render "admin/empty_state", title: "No wines found", message: "Try changing the search or filters." %>
   <% end %>
