@@ -1,50 +1,37 @@
 <%= render "admin/page_header", title: "Dashboard" %>
-<div class="space-y-6" data-admin-dashboard>
-  <section class="stats stats-vertical w-full shadow lg:stats-horizontal" aria-label="Operational summary">
-    <div class="stat"><div class="stat-title">Pending orders</div><div class="stat-value"><%= @pending_orders %></div><div class="stat-actions"><%= link_to "Review orders", admin_orders_path(status: "received"), class: "btn btn-sm btn-outline" %></div></div>
-    <div class="stat"><div class="stat-title">Low stock</div><div class="stat-value"><%= @low_stock_count %></div><div class="stat-actions"><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "btn btn-sm btn-outline" %></div></div>
-    <div class="stat"><div class="stat-title">Out of stock</div><div class="stat-value"><%= @out_of_stock_count %></div><div class="stat-actions"><%= link_to "Review wines", admin_wines_path(stock_status: "out_of_stock"), class: "btn btn-sm btn-outline" %></div></div>
-  </section>
-  <div class="grid gap-6 lg:grid-cols-2">
-    <section class="card bg-base-100 shadow">
-      <div class="card-body"><div class="card-title justify-between"><h2>Order pipeline</h2><%= link_to "All orders", admin_orders_path, class: "btn btn-sm btn-ghost" %></div>
-      <% Order::STATUSES.each do |status| %>
-        <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= Order::STATUS_LABELS.fetch(status) %></span><strong><%= @order_counts.fetch(status, 0) %></strong></div>
-      <% end %>
-      </div>
-    </section>
-    <section class="card bg-base-100 shadow">
-      <div class="card-body"><div class="card-title justify-between"><h2>Stock alerts</h2><%= link_to "All wines", admin_wines_path, class: "btn btn-sm btn-ghost" %></div>
-      <% if @stock_alert_wines.any? %>
-        <% @stock_alert_wines.each do |wine| %>
-          <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= wine.name %></span><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %></div>
-        <% end %>
+<div class="grid gap-6 lg:grid-cols-2" data-admin-dashboard data-admin-attention-queues>
+  <section class="card bg-base-100 shadow" data-admin-orders-queue>
+    <div class="card-body">
+      <div class="card-title justify-between"><h2>Orders to review</h2><%= link_to "View all", admin_orders_path, class: "btn btn-ghost btn-sm" %></div>
+      <% if @orders_needing_attention.any? %>
+        <ul class="list">
+          <% @orders_needing_attention.each do |order| %>
+            <li class="list-row flex flex-wrap items-center justify-between gap-3">
+              <div><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %><div><%= order.name %></div></div>
+              <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
+            </li>
+          <% end %>
+        </ul>
       <% else %>
-        <p class="text-base-content/70">No stock alerts.</p>
+        <div class="alert alert-info" role="status"><span>No orders need review.</span></div>
       <% end %>
-      </div>
-    </section>
-  </div>
-  <section class="card bg-base-100 shadow"><div class="card-body">
-    <div class="card-title justify-between"><h2>Recent orders</h2><%= link_to "All orders", admin_orders_path, class: "btn btn-sm btn-ghost" %></div>
-    <% if @recent_orders.any? %>
-      <% @recent_orders.each do |order| %>
-        <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %> · <%= order.name %></span><strong><%= order.status_label %></strong></div>
-      <% end %>
-    <% else %>
-      <p class="text-base-content/70">No orders yet.</p>
-    <% end %>
-  </div>
+    </div>
   </section>
-  <div class="grid gap-6 md:grid-cols-3">
-    <%= link_to admin_wines_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
-      <div class="card-body"><h2 class="card-title">Wine catalog</h2><p>Manage wines, visibility and stock.</p></div>
-    <% end %>
-    <%= link_to admin_orders_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
-      <div class="card-body"><h2 class="card-title">Orders</h2><p>Review orders and update their status.</p></div>
-    <% end %>
-    <%= link_to admin_audit_events_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
-      <div class="card-body"><h2 class="card-title">Activity</h2><p>Review recent catalog and order changes.</p></div>
-    <% end %>
-  </div>
+  <section class="card bg-base-100 shadow" data-admin-stock-queue>
+    <div class="card-body">
+      <div class="card-title justify-between"><h2>Wines to replenish</h2><%= link_to "View all", admin_wines_path(stock_status: "low_stock"), class: "btn btn-ghost btn-sm" %></div>
+      <% if @stock_alert_wines.any? %>
+        <ul class="list">
+          <% @stock_alert_wines.each do |wine| %>
+            <li class="list-row flex flex-wrap items-center justify-between gap-3">
+              <%= link_to wine.name, edit_admin_wine_path(wine.id), class: "link link-hover" %>
+              <%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <div class="alert alert-info" role="status"><span>No wines need replenishment.</span></div>
+      <% end %>
+    </div>
+  </section>
 </div>
