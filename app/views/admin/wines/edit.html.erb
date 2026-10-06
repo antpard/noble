@@ -1,4 +1,3 @@
-<%= render "admin/shell", title: "Edit wine", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "btn btn-outline") do %>
+<%= render "admin/page_header", title: "Edit wine", breadcrumbs: [["Wines", admin_wines_path], [@wine.name, nil]] %>
   <%= render "form", wine: @wine %>
   <%= render "admin/audit_history", audit_events: @audit_events %>
-<% end %>

@@ -1,0 +1,11 @@
+<nav class="navbar flex-col items-stretch gap-2 rounded-box bg-base-100 shadow sm:flex-row sm:items-center" data-admin-nav aria-label="Admin sections">
+  <div class="navbar-start">
+    <%= link_to "Noble Admin", admin_path, class: "btn btn-ghost" %>
+  </div>
+  <ul class="menu menu-horizontal flex-wrap sm:ml-auto">
+    <li><%= link_to "Dashboard", admin_path, class: (current_page?(admin_path) ? "menu-active" : nil) %></li>
+    <li><%= link_to "Wines", admin_wines_path, class: (current_page?(admin_wines_path) ? "menu-active" : nil) %></li>
+    <li><%= link_to "Orders", admin_orders_path, class: (current_page?(admin_orders_path) || controller_path.start_with?("admin/orders") ? "menu-active" : nil) %></li>
+    <li><%= link_to "Activity", admin_audit_events_path, class: (current_page?(admin_audit_events_path) ? "menu-active" : nil) %></li>
+  </ul>
+</nav>

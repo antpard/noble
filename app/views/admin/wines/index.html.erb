@@ -1,4 +1,4 @@
-<%= render "admin/shell", title: "Wine catalog", eyebrow: "Back office", description: nil, actions: link_to("Add wine", new_admin_wine_path, class: "btn btn-primary") do %>
+<%= render "admin/page_header", title: "Wine catalog", actions: link_to("Add wine", new_admin_wine_path, class: "btn btn-primary") %>
 <div class="space-y-4" data-admin-wines>
   <%= form_with url: admin_wines_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
     <%= form.label :q, "Search wines", class: "sr-only" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered !bg-base-100 !text-base-content w-full xl:col-span-2" %>
@@ -28,4 +28,3 @@
     <%= render "admin/empty_state", title: "No wines found", message: "Try changing the search or filters." %>
   <% end %>
 </div>
-<% end %>

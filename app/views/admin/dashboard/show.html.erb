@@ -1,4 +1,4 @@
-<%= render "admin/shell", title: "Admin", eyebrow: "Back office", description: nil do %>
+<%= render "admin/page_header", title: "Dashboard" %>
 <div class="space-y-6" data-admin-dashboard>
   <section class="stats stats-vertical w-full shadow lg:stats-horizontal" aria-label="Operational summary">
     <div class="stat"><div class="stat-title">Pending orders</div><div class="stat-value"><%= @pending_orders %></div><div class="stat-actions"><%= link_to "Review orders", admin_orders_path(status: "received"), class: "btn btn-sm btn-outline" %></div></div>
@@ -48,4 +48,3 @@
     <% end %>
   </div>
 </div>
-<% end %>

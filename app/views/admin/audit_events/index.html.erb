@@ -1,4 +1,4 @@
-<%= render "admin/shell", title: "Activity", eyebrow: "Back office", actions: link_to("Admin", admin_path, class: "btn btn-outline") do %>
+<%= render "admin/page_header", title: "Activity" %>
   <div class="space-y-4" data-admin-audit-events>
     <%= form_with url: admin_audit_events_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin activity" } }, local: true do |form| %>
       <%= form.label :event_action, "Action", class: "sr-only" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
@@ -20,4 +20,3 @@
       <%= render "admin/empty_state", title: "No activity found", message: "Try changing the action, administrator or date filters." %>
     <% end %>
   </div>
-<% end %>

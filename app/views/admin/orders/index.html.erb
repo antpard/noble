@@ -1,4 +1,4 @@
-<%= render "admin/shell", title: "Orders", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "btn btn-outline") do %>
+<%= render "admin/page_header", title: "Orders" %>
   <div class="space-y-4" data-admin-orders>
     <%= form_with url: admin_orders_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin orders" } }, local: true do |form| %>
       <%= form.label :q, "Search orders", class: "sr-only" %><%= form.search_field :q, value: @query, class: "input input-bordered !bg-base-100 !text-base-content w-full xl:col-span-2" %>
@@ -24,4 +24,3 @@
       <nav class="join flex justify-center" aria-label="Order pages"><% if @page > 1 %><%= link_to "Previous", admin_orders_path(request.query_parameters.merge(page: @page - 1)), class: "btn btn-sm join-item" %><% end %><span class="badge badge-ghost join-item h-auto rounded-none px-4">Page <%= @page %> of <%= @total_pages %></span><% if @page < @total_pages %><%= link_to "Next", admin_orders_path(request.query_parameters.merge(page: @page + 1)), class: "btn btn-sm join-item" %><% end %></nav>
     <% end %>
   </div>
-<% end %>

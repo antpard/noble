@@ -7,8 +7,12 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
 
     visit admin_path
 
+    assert_selector "body[data-theme='autumn']"
+    assert_no_selector ".site-header"
+    assert_no_selector ".site-footer"
+    assert_equal true, page.evaluate_script("getComputedStyle(document.body).backgroundColor != 'rgb(248, 243, 235)'")
     assert_selector "[data-admin-shell]"
-    assert_selector "[data-admin-shell][data-theme='autumn']"
+    assert_selector "[data-admin-shell]"
     assert_selector "[data-admin-shell] .btn"
     assert_selector "[data-admin-nav]"
     assert_selector "[data-admin-page-header] h1", count: 1
