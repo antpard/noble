@@ -6,7 +6,7 @@ Permitir que clientes autenticados paguen pedidos reales de vino mediante Stripe
 
 ## Estado y alcance
 
-Esta especificación recoge el diseño aprobado en conversación. Todavía requiere revisión del documento por parte del usuario antes de preparar un plan de implementación.
+Esta especificación recoge el diseño aprobado en conversación. La revisión técnica precisó dos detalles compatibles con ese diseño: la sesión del navegador solo puede limpiar el carrito desde una petición autenticada, y la primera fase refleja reembolsos completos iniciados en Stripe.
 
 Incluye:
 
@@ -43,10 +43,10 @@ Fuera de esta fase:
 4. Fuera de esa transacción, Rails crea una Stripe Checkout Session en modo `payment`, usando importes dinámicos calculados desde el pedido, EUR, datos de cliente necesarios, `client_reference_id`/metadata con un identificador interno no sensible, URL de éxito y URL de cancelación. Rails redirige a la URL alojada de Stripe.
 5. Stripe devuelve al cliente a Noble. La pantalla consulta el pedido del usuario y presenta el estado actual; el redirect no marca el pago como aprobado.
 6. Stripe envía eventos firmados. Rails verifica la firma con el cuerpo original, registra el ID del evento con índice único y procesa la actualización idempotentemente. Un evento que confirme pago solo marca el pedido pagado si corresponde a la sesión Stripe y al importe/moneda esperados.
-7. Al confirmarse el pago, Rails cambia el estado de pago a `paid`, inicia el flujo operativo del pedido y vacía el carrito de esa compra.
+7. Al confirmarse el pago, Rails cambia el estado de pago a `paid` e inicia el flujo operativo del pedido. La sesión de navegador solo puede cambiar desde una petición del cliente: cuando ese cliente vuelve y Noble ya ha persistido el pago confirmado, una acción autenticada vacía el carrito únicamente si sus vinos/cantidades aún coinciden con las líneas del pedido. Si el webhook llega después del retorno, la página de estado vuelve a consultar y aplica la misma regla; los cambios nuevos del cliente se conservan.
 8. En caso de expiración o fallo definitivo, Rails marca el pago como expirado/fallido y libera las unidades reservadas una sola vez. Los eventos tardíos o duplicados no deben duplicar reservas, pedidos ni transiciones.
 
-Se atenderán al menos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` y `checkout.session.expired`, verificando `payment_status` donde corresponda. Se limitarán inicialmente los métodos de pago a los que permitan concluir el comportamiento de reserva y entrega acordado.
+Se atenderán al menos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired` y `charge.refunded`, verificando `payment_status` donde corresponda. Se limitarán inicialmente los métodos de pago a los que permitan concluir el comportamiento de reserva y entrega acordado. Los reembolsos completos iniciados en Stripe se reflejarán en Noble; los parciales requieren revisión manual en esta fase.
 
 ## Estados e invariantes
 
@@ -57,7 +57,7 @@ El diseño mantendrá separados el estado de pago y el de preparación/envío:
 - Reserva de stock: una orden pendiente retiene unidades reservadas; solo el proceso de cierre por fallo/expiración las devuelve. Toda confirmación o liberación es idempotente.
 - Importe: el total comprobado al crear la Checkout Session debe coincidir con el total persistido en el pedido, incluyendo entrega e impuestos aplicables.
 - Integridad de webhook: firma válida, sesión asociada al pedido correcto y evento no procesado previamente.
-- Carrito: solo se limpia al confirmarse el pago; ante cancelación o error recuperable se conserva para permitir reintento.
+- Carrito: solo se limpia después de que el pago confirmado esté persistido; la limpieza se ejecuta en la petición autenticada del navegador, porque el webhook no tiene acceso a su cookie de sesión. Solo se elimina si su contenido todavía coincide con el pedido pagado. Ante cancelación o error recuperable se conserva para permitir reintento; cualquier cambio posterior al inicio de pago se conserva.
 - Privacidad: confirmación y lookup no exponen nombre, dirección, teléfono ni líneas a quien solo conozca una referencia. El usuario consulta sus propios pedidos autenticado.
 
 ## Datos e interfaces
@@ -65,6 +65,7 @@ El diseño mantendrá separados el estado de pago y el de preparación/envío:
 Se prevé ampliar el modelo de pedido con:
 
 - identificador Stripe Checkout Session, único cuando está presente;
+- identificador Stripe PaymentIntent para asociar reembolsos posteriores;
 - `payment_status` con valores validados en aplicación y base de datos;
 - desglose persistido de subtotal, envío e impuestos y total cobrado;
 - timestamps de pago y cierre/liberación de reserva cuando sean necesarios para auditar el ciclo.
