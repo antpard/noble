@@ -86,7 +86,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to admin_wines_path
     follow_redirect!
-    assert_select "[data-admin-feedback][role='status']"
+    assert_select "[data-admin-feedback].alert[role='status']"
     assert_not wine.reload.active
     assert Wine.exists?(wine.id)
   end

@@ -12,6 +12,7 @@ El storefront público queda fuera de alcance en esta iteración.
 - No existe un `package.json` en el proyecto actual.
 - La integración seguirá la guía oficial de daisyUI para Rails usando el módulo local descargado de daisyUI 5.
 - El back office debe seguir funcionando con ERB, Rails forms, Turbo y Stimulus sin introducir React ni una SPA.
+- Los componentes visuales del back office deben ser exclusivamente componentes de daisyUI; se permiten utilidades Tailwind para layout, espaciado y responsive, pero no componentes CSS administrativos propios.
 - La autorización seguirá siendo server-side mediante `AdminAuthorization`; ocultar enlaces no es una medida de seguridad.
 - Deben conservarse las rutas, textos, filtros, operaciones de catálogo, operaciones de pedidos, auditoría y mensajes existentes.
 - Los atributos `data-admin-*` usados por tests y automatización se mantienen.
@@ -20,7 +21,7 @@ El storefront público queda fuera de alcance en esta iteración.
 
 Se usará daisyUI como lenguaje de componentes y Tailwind como sistema de layout. El back office utilizará el tema incorporado `coffee` de daisyUI, aplicado mediante `data-theme="coffee"` en el shell administrativo.
 
-El tema `coffee` pasa a ser la fuente de colores, radios y estados de los componentes administrativos. Se conservarán únicamente reglas de layout específicas de Noble cuando un componente no las cubra.
+El tema `coffee` pasa a ser la fuente de colores, radios y estados de los componentes administrativos. El layout se resolverá con clases de daisyUI y utilidades Tailwind, sin reglas visuales propias en `admin.css`.
 
 ## Integración de assets
 
@@ -91,7 +92,7 @@ La configuración debe quedar en la entrada Tailwind efectiva del proyecto. Se e
 
 1. daisyUI se compila desde assets locales y `bin/dev` arranca sin errores.
 2. Todas las vistas `/admin` usan clases de componentes daisyUI para sus elementos interactivos y contenedores principales.
-3. No quedan reglas CSS administrativas antiguas que compitan con los componentes migrados.
+3. No quedan reglas CSS administrativas propias; los componentes visuales provienen exclusivamente de daisyUI.
 4. `/admin`, `/admin/wines`, `/admin/orders` y `/admin/audit_events` mantienen sus datos, filtros, enlaces y acciones actuales.
 5. Los usuarios no administradores siguen sin poder acceder a las rutas administrativas.
 6. Los tests estructurales y system tests cubren componentes compartidos, estados vacíos, feedback, responsive y foco.

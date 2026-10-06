@@ -1,5 +1,7 @@
-<section class="admin-empty-state" data-admin-empty-state>
-  <h2><%= title %></h2>
-  <p><%= message %></p>
-  <%= yield if block_given? %>
+<section class="admin-empty-state card bg-base-100 border border-base-300" data-admin-empty-state>
+  <div class="card-body items-center text-center">
+    <h2 class="card-title"><%= title %></h2>
+    <p><%= message %></p>
+    <%= yield if block_given? %>
+  </div>
 </section>

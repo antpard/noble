@@ -15,6 +15,7 @@
 - El alcance se limita a `/admin`; el storefront público no se migra.
 - La integración usa el módulo local `app/assets/tailwind/daisyui.mjs`.
 - El back office usa el tema integrado `coffee` de daisyUI mediante `data-theme="coffee"`.
+- Los componentes visuales del back office son exclusivamente daisyUI; las utilidades Tailwind se reservan para layout, espaciado y responsive.
 - No se añade Node, React, Vue ni una SPA.
 - Se mantienen rutas, autorización server-side, textos, parámetros de filtros, formularios Rails, Turbo y atributos `data-admin-*`.
 - Los controles deben conservar labels accesibles, focus visible y uso responsive a 390, 768 y 1400 píxeles.
@@ -240,7 +241,7 @@
 
 - [ ] **Step 3: Remove duplicate admin CSS and finalize responsive rules**
 
-  Eliminar de `application.css` las declaraciones administrativas antiguas, consolidar en `admin.css` solo layout/tokenes Noble no cubiertos por daisyUI y verificar que el storefront conserva sus estilos.
+  Eliminar por completo las reglas CSS administrativas propias y retirar la importación de `admin.css`; verificar que el storefront conserva sus estilos y que el admin funciona solo con daisyUI y utilidades Tailwind en el HTML.
 
 - [ ] **Step 4: Update documentation**
 
