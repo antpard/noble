@@ -123,4 +123,24 @@ class OrderTest < ActiveSupport::TestCase
     assert_equal 3, wine.reload.stock
     assert order.stock_released_at
   end
+
+  test "a delayed expiry cannot change an order that has already been paid" do
+    order = Order.create!(
+      reference: "NBL-PAID-EXPIRY", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid",
+      postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850,
+      shipping_cents: 495, total_cents: 2345, payment_status: "pending", status: "awaiting_payment"
+    )
+    order.mark_paid!
+
+    expiry_result = begin
+      order.expire_payment!
+    rescue ArgumentError
+      nil
+    end
+
+    assert_same order, expiry_result
+    assert_equal "paid", order.reload.payment_status
+    assert_equal "received", order.status
+  end
 end

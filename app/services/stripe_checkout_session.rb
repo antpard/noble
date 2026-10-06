@@ -6,6 +6,23 @@ class StripeCheckoutSession
     new(order:, client:).create
   end
 
+  def self.retrieve(session_id:, client: nil)
+    stripe_client(client).v1.checkout.sessions.retrieve(session_id)
+  end
+
+  def self.expire(session_id:, client: nil)
+    stripe_client(client).v1.checkout.sessions.expire(session_id)
+  end
+
+  def self.stripe_client(client)
+    return client if client
+
+    key = ENV["STRIPE_SECRET_KEY"]
+    raise ConfigurationError, "STRIPE_SECRET_KEY must be configured" if key.blank?
+
+    Stripe::StripeClient.new(key)
+  end
+
   def initialize(order:, client:)
     @order = order
     @client = client
@@ -17,7 +34,7 @@ class StripeCheckoutSession
     end
     raise Error, "Order has no purchasable items." if @order.items.empty?
 
-    client = @client || Stripe::StripeClient.new(secret_key)
+    client = self.class.stripe_client(@client)
     response = client.v1.checkout.sessions.create(payload, { idempotency_key: })
     raise Error, "Stripe did not return a hosted checkout URL." if response.id.blank? || response.url.blank?
 
@@ -81,13 +98,6 @@ class StripeCheckoutSession
     "#{uri.scheme}://#{uri.host}#{":#{uri.port}" unless uri.port == uri.default_port}"
   rescue URI::InvalidURIError
     raise ConfigurationError, "NOBLE_BASE_URL must be a trusted absolute HTTP(S) origin"
-  end
-
-  def secret_key
-    key = ENV["STRIPE_SECRET_KEY"]
-    raise ConfigurationError, "STRIPE_SECRET_KEY must be configured" if key.blank?
-
-    key
   end
 
   def idempotency_key

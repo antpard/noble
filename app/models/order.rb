@@ -128,7 +128,7 @@ class Order < ApplicationRecord
   def close_pending_payment!(new_payment_status)
     with_lock do
       return self if payment_status == new_payment_status
-      raise ArgumentError, "order is not awaiting payment" unless payment_status == "pending" && status == "awaiting_payment"
+      return self unless payment_status == "pending" && status == "awaiting_payment"
 
       update!(payment_status: new_payment_status, status: "cancelled")
       release_reservation!

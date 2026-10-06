@@ -33,6 +33,7 @@ Rails.application.routes.draw do
   delete "cart/items/:id", to: "cart#remove"
   get "checkout", to: "checkout#show", as: :checkout
   post "checkout", to: "checkout#create"
+  post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
   get "orders/lookup", to: "orders#lookup", as: :order_lookup
   post "orders/:id/payment-attempt", to: "orders#payment_attempt", as: :order_payment_attempt
   get "orders/:id/confirmation", to: "orders#confirmation", as: :order_confirmation

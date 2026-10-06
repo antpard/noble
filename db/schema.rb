@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_07_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_07_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -122,6 +122,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_07_090000) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "stripe_webhook_events", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "event_type", null: false
+    t.bigint "order_id"
+    t.datetime "processed_at"
+    t.string "processing_status", default: "pending", null: false
+    t.string "stripe_event_id", null: false
+    t.string "stripe_resource_id"
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_stripe_webhook_events_on_order_id"
+    t.index ["stripe_event_id"], name: "index_stripe_webhook_events_on_stripe_event_id", unique: true
+    t.index ["stripe_resource_id"], name: "index_stripe_webhook_events_on_stripe_resource_id"
+    t.check_constraint "processing_status::text = ANY (ARRAY['pending'::character varying, 'processed'::character varying, 'ignored'::character varying]::text[])", name: "stripe_webhook_events_processing_status_valid"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address", null: false
@@ -164,4 +179,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_07_090000) do
   add_foreign_key "order_items", "wines"
   add_foreign_key "orders", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "stripe_webhook_events", "orders"
 end
