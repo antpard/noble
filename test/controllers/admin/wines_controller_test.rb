@@ -11,6 +11,8 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.admin-filter-bar"
     assert_select "[data-admin-status-badge]"
     assert_select "[data-admin-bulk-panel]"
+    assert_select "form input.input, form select.select"
+    assert_select "form .btn"
     assert_select "[data-admin-wine-row]", count: 1
     assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
   end
@@ -22,6 +24,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-admin-empty-state]", text: /No wines found/
+    assert_select "[data-admin-empty-state].card"
     assert_select "[data-admin-wine-row]", count: 0
   end
 

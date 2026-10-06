@@ -1,3 +1,3 @@
-<%= render "admin/shell", title: "New wine", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "button button--secondary") do %>
+<%= render "admin/shell", title: "New wine", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "btn btn-outline") do %>
   <%= render "form", wine: @wine %>
 <% end %>

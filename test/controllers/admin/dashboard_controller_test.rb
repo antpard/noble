@@ -12,6 +12,8 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{admin_audit_events_path}']", text: /Activity/
     assert_select "[data-admin-nav] .menu"
     assert_select "[data-admin-status-badge].badge"
+    assert_select ".stats .stat", minimum: 3
+    assert_select ".card"
   end
 
   test "customer cannot access admin dashboard" do
@@ -30,8 +32,8 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
     get admin_path
 
     assert_response :success
-    assert_select ".admin-metric", text: /Pending orders.*1/m
-    assert_select ".admin-metric", text: /Low stock.*1/m
+    assert_select ".stats .stat", text: /Pending orders.*1/m
+    assert_select ".stats .stat", text: /Low stock.*1/m
     assert_select "[data-admin-dashboard]", text: /NBL-DASH/
     assert_select "[data-admin-dashboard]", text: /Crianza de la Tierra/
   end

@@ -1,50 +1,50 @@
 <%= render "admin/shell", title: "Admin", eyebrow: "Back office", description: nil do %>
-<div data-admin-dashboard>
-  <section class="admin-metrics" aria-label="Operational summary">
-    <article class="admin-metric"><span>Pending orders</span><strong><%= @pending_orders %></strong><%= link_to "Review orders", admin_orders_path(status: "received"), class: "text-link" %></article>
-    <article class="admin-metric"><span>Low stock</span><strong><%= @low_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "text-link" %></article>
-    <article class="admin-metric"><span>Out of stock</span><strong><%= @out_of_stock_count %></strong><%= link_to "Review wines", admin_wines_path(stock_status: "out_of_stock"), class: "text-link" %></article>
+<div class="space-y-6" data-admin-dashboard>
+  <section class="stats stats-vertical w-full shadow lg:stats-horizontal" aria-label="Operational summary">
+    <div class="stat"><div class="stat-title">Pending orders</div><div class="stat-value"><%= @pending_orders %></div><div class="stat-actions"><%= link_to "Review orders", admin_orders_path(status: "received"), class: "btn btn-sm btn-outline" %></div></div>
+    <div class="stat"><div class="stat-title">Low stock</div><div class="stat-value"><%= @low_stock_count %></div><div class="stat-actions"><%= link_to "Review wines", admin_wines_path(stock_status: "low_stock"), class: "btn btn-sm btn-outline" %></div></div>
+    <div class="stat"><div class="stat-title">Out of stock</div><div class="stat-value"><%= @out_of_stock_count %></div><div class="stat-actions"><%= link_to "Review wines", admin_wines_path(stock_status: "out_of_stock"), class: "btn btn-sm btn-outline" %></div></div>
   </section>
-  <div class="admin-dashboard-columns">
-    <section class="admin-dashboard-panel">
-      <div class="section-heading"><h2>Order pipeline</h2><%= link_to "All orders", admin_orders_path, class: "text-link" %></div>
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="card bg-base-100 shadow">
+      <div class="card-body"><div class="card-title justify-between"><h2>Order pipeline</h2><%= link_to "All orders", admin_orders_path, class: "btn btn-sm btn-ghost" %></div>
       <% Order::STATUSES.each do |status| %>
-        <div class="admin-dashboard-stat"><span><%= Order::STATUS_LABELS.fetch(status) %></span><strong><%= @order_counts.fetch(status, 0) %></strong></div>
+        <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= Order::STATUS_LABELS.fetch(status) %></span><strong><%= @order_counts.fetch(status, 0) %></strong></div>
       <% end %>
+      </div>
     </section>
-    <section class="admin-dashboard-panel">
-      <div class="section-heading"><h2>Stock alerts</h2><%= link_to "All wines", admin_wines_path, class: "text-link" %></div>
+    <section class="card bg-base-100 shadow">
+      <div class="card-body"><div class="card-title justify-between"><h2>Stock alerts</h2><%= link_to "All wines", admin_wines_path, class: "btn btn-sm btn-ghost" %></div>
       <% if @stock_alert_wines.any? %>
         <% @stock_alert_wines.each do |wine| %>
-          <div class="admin-dashboard-stat"><span><%= wine.name %></span><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %></div>
+          <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= wine.name %></span><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %></div>
         <% end %>
       <% else %>
-        <p class="muted">No stock alerts.</p>
+        <p class="text-base-content/70">No stock alerts.</p>
       <% end %>
+      </div>
     </section>
   </div>
-  <section class="admin-dashboard-panel admin-dashboard-panel--recent">
-    <div class="section-heading"><h2>Recent orders</h2><%= link_to "All orders", admin_orders_path, class: "text-link" %></div>
+  <section class="card bg-base-100 shadow"><div class="card-body">
+    <div class="card-title justify-between"><h2>Recent orders</h2><%= link_to "All orders", admin_orders_path, class: "btn btn-sm btn-ghost" %></div>
     <% if @recent_orders.any? %>
       <% @recent_orders.each do |order| %>
-        <div class="admin-dashboard-stat"><span><%= link_to order.reference, admin_order_path(order.id) %> · <%= order.name %></span><strong><%= order.status_label %></strong></div>
+        <div class="flex items-center justify-between border-t border-base-300 py-3"><span><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %> · <%= order.name %></span><strong><%= order.status_label %></strong></div>
       <% end %>
     <% else %>
-      <p class="muted">No orders yet.</p>
+      <p class="text-base-content/70">No orders yet.</p>
     <% end %>
+  </div>
   </section>
-  <div class="admin-dashboard-links">
-    <%= link_to admin_wines_path, class: "admin-dashboard-card" do %>
-      <h2>Wine catalog</h2>
-      <p>Manage wines, visibility and stock.</p>
+  <div class="grid gap-6 md:grid-cols-3">
+    <%= link_to admin_wines_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
+      <div class="card-body"><h2 class="card-title">Wine catalog</h2><p>Manage wines, visibility and stock.</p></div>
     <% end %>
-    <%= link_to admin_orders_path, class: "admin-dashboard-card" do %>
-      <h2>Orders</h2>
-      <p>Review orders and update their status.</p>
+    <%= link_to admin_orders_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
+      <div class="card-body"><h2 class="card-title">Orders</h2><p>Review orders and update their status.</p></div>
     <% end %>
-    <%= link_to admin_audit_events_path, class: "admin-dashboard-card" do %>
-      <h2>Activity</h2>
-      <p>Review recent catalog and order changes.</p>
+    <%= link_to admin_audit_events_path, class: "card bg-base-100 shadow transition-shadow hover:shadow-lg" do %>
+      <div class="card-body"><h2 class="card-title">Activity</h2><p>Review recent catalog and order changes.</p></div>
     <% end %>
   </div>
 </div>
