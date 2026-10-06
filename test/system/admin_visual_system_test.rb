@@ -46,13 +46,13 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     visit admin_orders_path
     assert_selector "[data-admin-page-header] h1", text: "Orders"
     assert_selector "form.admin-filter-bar"
-    assert_selector ".admin-list, [data-admin-empty-state]"
+    assert_selector "[data-admin-list], [data-admin-empty-state]"
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
 
     visit admin_audit_events_path
     assert_selector "[data-admin-page-header] h1", text: "Activity"
     assert_selector "form.admin-filter-bar"
-    assert_selector ".admin-list, [data-admin-empty-state]"
+    assert_selector "[data-admin-list], [data-admin-empty-state]"
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
   end
 

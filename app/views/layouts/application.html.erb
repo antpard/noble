@@ -33,10 +33,10 @@
     <%= render "shared/site_header" %>
     <% if flash[:alert] %>
       <% admin_feedback = authenticated? && Current.user&.admin? %>
-      <div class="flash shell<%= " alert alert-error" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="alert"><%= flash[:alert] %></div>
+      <div class="flash shell<%= " alert alert-error mx-auto mt-4 w-full max-w-6xl" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="alert"><%= flash[:alert] %></div>
     <% elsif flash[:notice] %>
       <% admin_feedback = authenticated? && Current.user&.admin? %>
-      <div class="flash shell<%= " alert alert-success" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="status"><%= flash[:notice] %></div>
+      <div class="flash shell<%= " alert alert-success mx-auto mt-4 w-full max-w-6xl" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="status"><%= flash[:notice] %></div>
     <% end %>
     <main><%= yield %></main>
     <footer class="site-footer"><div class="shell"><span class="brand"><span class="brand__mark">N</span> Noble</span><span>Good bottles for good company.</span></div></footer>

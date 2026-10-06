@@ -11,8 +11,11 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Orders"
     assert_select "form.admin-filter-bar"
-    assert_select ".admin-list-actions"
-    assert_select "form.filter-bar.admin-filters--orders"
+    assert_select "form .input, form .select"
+    assert_select "form .btn"
+    assert_select ".card"
+    assert_select ".badge"
+    assert_select "form.admin-filter-bar"
     assert_select "[data-admin-order-row]", count: 1
   end
 
@@ -26,7 +29,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-admin-order-row]", count: 2
-    assert_select ".admin-pagination", text: /Page 2 of 2/
+    assert_select ".join", text: /Page 2 of 2/
   end
 
   test "admin can export the filtered orders as CSV" do
@@ -45,6 +48,8 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     get admin_order_path(@order.id)
     assert_response :success
     assert_select "h1", /NBL-ADMIN/
+    assert_select "[data-admin-order-detail].card"
+    assert_select "[data-admin-order-detail] .badge"
 
     patch update_status_admin_order_path(@order.id), params: { status: "preparing" }
     assert_redirected_to admin_order_path(@order.id)

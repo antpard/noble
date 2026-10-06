@@ -12,7 +12,10 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Activity"
     assert_select "form.admin-filter-bar"
-    assert_select "[data-admin-status-badge]"
+    assert_select "form .input, form .select"
+    assert_select "form .btn"
+    assert_select "[data-admin-status-badge].badge"
+    assert_select ".card"
     assert_select "[data-admin-audit-event]", count: 1
     assert_select "[data-admin-audit-event]", text: /Wine stock changed/
     assert_select "[data-admin-audit-event]", text: /#{admin.email_address}/
@@ -24,7 +27,7 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     get admin_audit_events_path, params: { event_action: "order.status_changed" }
 
     assert_response :success
-    assert_select "[data-admin-empty-state]", text: /No activity found/
+    assert_select "[data-admin-empty-state].card", text: /No activity found/
   end
 
   test "admin can filter activity by action and ignores invalid filters" do

@@ -1,12 +1,14 @@
-<%= render "admin/shell", title: @order.reference, eyebrow: "Back office · Order", actions: link_to("All orders", admin_orders_path, class: "button button--secondary") do %>
-  <div class="admin-panel admin-order-card" data-admin-order-detail>
-    <p><strong><%= @order.name %></strong> · <%= @order.email %></p>
-    <p><%= @order.address %>, <%= @order.city %>, <%= @order.postal_code %></p>
-    <p>Status: <%= render "admin/status_badge", label: @order.status_label, tone: order_status_tone(@order.status) %></p>
-    <% if @order.errors.any? %><div class="form-errors" role="alert"><%= @order.errors.full_messages.to_sentence %></div><% end %>
-    <ul><% @order.items.each do |item| %><li><%= item.quantity %> × <%= item.name %> · <%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></li><% end %></ul>
+<%= render "admin/shell", title: @order.reference, eyebrow: "Back office · Order", actions: link_to("All orders", admin_orders_path, class: "btn btn-outline") do %>
+  <div class="card bg-base-100 shadow" data-admin-order-detail>
+    <div class="card-body space-y-4">
+      <p><strong><%= @order.name %></strong> · <%= @order.email %></p>
+      <p><%= @order.address %>, <%= @order.city %>, <%= @order.postal_code %></p>
+      <p class="flex flex-wrap items-center gap-2">Status: <%= render "admin/status_badge", label: @order.status_label, tone: order_status_tone(@order.status) %></p>
+    <% if @order.errors.any? %><div class="alert alert-error" role="alert"><%= @order.errors.full_messages.to_sentence %></div><% end %>
+    <ul class="list rounded-box bg-base-200"><% @order.items.each do |item| %><li class="list-row"><%= item.quantity %> × <%= item.name %> · <%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></li><% end %></ul>
     <% next_status = Order::STATUSES[Order::STATUSES.index(@order.status.to_s).to_i + 1] %>
-    <% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "button button--primary" %><% end %>
+    <% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "btn btn-primary" %><% end %>
+    </div>
   </div>
   <%= render "admin/audit_history", audit_events: @audit_events %>
 <% end %>

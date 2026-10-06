@@ -1,18 +1,18 @@
-<%= render "admin/shell", title: "Orders", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "button button--secondary") do %>
-  <div data-admin-orders>
-    <%= form_with url: admin_orders_path, method: :get, class: "filter-bar admin-filters admin-filters--orders admin-filter-bar", html: { aria: { label: "Filter admin orders" } }, local: true do |form| %>
-      <%= form.label :q, "Search orders" %><%= form.search_field :q, value: @query, class: "input" %>
-      <%= form.label :status, "Status" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |s| [s.humanize, s] }], { selected: @selected_status }, class: "input" %>
-      <%= form.label :from, "From" %><%= form.date_field :from, value: params[:from], class: "input" %>
-      <%= form.label :to, "To" %><%= form.date_field :to, value: params[:to], class: "input" %>
-      <%= form.submit "Filter", class: "button button--secondary" %>
+<%= render "admin/shell", title: "Orders", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "btn btn-outline") do %>
+  <div class="space-y-4" data-admin-orders>
+    <%= form_with url: admin_orders_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin orders" } }, local: true do |form| %>
+      <%= form.label :q, "Search orders", class: "sr-only" %><%= form.search_field :q, value: @query, class: "input input-bordered w-full xl:col-span-2" %>
+      <%= form.label :status, "Status", class: "sr-only" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |s| [s.humanize, s] }], { selected: @selected_status }, class: "select select-bordered w-full" %>
+      <%= form.label :from, "From", class: "sr-only" %><%= form.date_field :from, value: params[:from], class: "input input-bordered w-full" %>
+      <%= form.label :to, "To", class: "sr-only" %><%= form.date_field :to, value: params[:to], class: "input input-bordered w-full" %>
+      <%= form.submit "Filter", class: "btn btn-primary" %>
     <% end %>
-    <div class="admin-list-actions"><span><%= @total_orders %> orders</span><%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "button button--secondary" %></div>
+    <div class="flex flex-wrap items-center justify-between gap-3"><span class="text-base-content/70"><%= @total_orders %> orders</span><%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "btn btn-outline" %></div>
     <% if @orders.any? %>
-      <div class="admin-list" data-admin-list>
+      <div class="card overflow-hidden bg-base-100 shadow" data-admin-list>
         <% @orders.each do |order| %>
-          <article class="admin-list-row" data-admin-order-row>
-            <div><h2><%= link_to order.reference, admin_order_path(order.id) %></h2><p><%= order.name %> · <%= order.email %> · <%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></p></div>
+          <article class="flex flex-wrap items-center justify-between gap-4 border-t border-base-300 p-4 first:border-t-0" data-admin-order-row>
+            <div><h2><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover font-semibold" %></h2><p class="text-sm text-base-content/70"><%= order.name %> · <%= order.email %> · <%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></p></div>
             <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
           </article>
         <% end %>
@@ -21,7 +21,7 @@
       <%= render "admin/empty_state", title: "No orders found", message: "Try changing the search, status or date filters." %>
     <% end %>
     <% if @total_pages > 1 %>
-      <nav class="admin-pagination" aria-label="Order pages"><% if @page > 1 %><%= link_to "Previous", admin_orders_path(request.query_parameters.merge(page: @page - 1)), class: "text-link" %><% end %><span>Page <%= @page %> of <%= @total_pages %></span><% if @page < @total_pages %><%= link_to "Next", admin_orders_path(request.query_parameters.merge(page: @page + 1)), class: "text-link" %><% end %></nav>
+      <nav class="join flex justify-center" aria-label="Order pages"><% if @page > 1 %><%= link_to "Previous", admin_orders_path(request.query_parameters.merge(page: @page - 1)), class: "btn btn-sm join-item" %><% end %><span class="badge badge-ghost join-item h-auto rounded-none px-4">Page <%= @page %> of <%= @total_pages %></span><% if @page < @total_pages %><%= link_to "Next", admin_orders_path(request.query_parameters.merge(page: @page + 1)), class: "btn btn-sm join-item" %><% end %></nav>
     <% end %>
   </div>
 <% end %>
