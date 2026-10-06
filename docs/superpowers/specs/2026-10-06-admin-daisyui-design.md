@@ -10,7 +10,7 @@ El storefront público queda fuera de alcance en esta iteración.
 
 - Aplicación Rails 8.1 con `tailwindcss-rails` 4 y Propshaft.
 - No existe un `package.json` en el proyecto actual.
-- La integración seguirá la guía oficial de daisyUI para Rails usando los módulos locales descargados de daisyUI 5.
+- La integración seguirá la guía oficial de daisyUI para Rails usando el módulo local descargado de daisyUI 5.
 - El back office debe seguir funcionando con ERB, Rails forms, Turbo y Stimulus sin introducir React ni una SPA.
 - La autorización seguirá siendo server-side mediante `AdminAuthorization`; ocultar enlaces no es una medida de seguridad.
 - Deben conservarse las rutas, textos, filtros, operaciones de catálogo, operaciones de pedidos, auditoría y mensajes existentes.
@@ -18,27 +18,21 @@ El storefront público queda fuera de alcance en esta iteración.
 
 ## Enfoque visual
 
-Se usará daisyUI como lenguaje de componentes y Tailwind como sistema de layout. Noble mantendrá un tema claro y cálido propio:
+Se usará daisyUI como lenguaje de componentes y Tailwind como sistema de layout. El back office utilizará el tema incorporado `coffee` de daisyUI, aplicado mediante `data-theme="coffee"` en el shell administrativo.
 
-- `base-100`: cream/paper de Noble.
-- `base-content`: ink de Noble.
-- `primary`: burgundy para acciones principales y navegación activa.
-- `secondary`: terracotta para énfasis secundarios.
-- `neutral`: ink para acciones oscuras.
-- `success`, `warning`, `error`: estados de stock, pedidos y feedback.
-- Bordes suaves y radios coherentes con el actual lenguaje Noble; las clases de componente serán la fuente principal de forma, espaciado y estados.
-
-No se aplicará un tema genérico de daisyUI que sustituya la paleta de Noble.
+El tema `coffee` pasa a ser la fuente de colores, radios y estados de los componentes administrativos. Se conservarán únicamente reglas de layout específicas de Noble cuando un componente no las cubra.
 
 ## Integración de assets
 
-Se añadirán los archivos locales `app/assets/tailwind/daisyui.mjs` y `app/assets/tailwind/daisyui-theme.mjs`, siguiendo la variante oficial sin Node:
+Se añadirá el archivo local `app/assets/tailwind/daisyui.mjs`, siguiendo la variante oficial sin Node:
 
 ```css
 @import "tailwindcss";
 @source not "./daisyui{,*}.mjs";
 @plugin "./daisyui.mjs";
-@plugin "./daisyui-theme.mjs" { }
+@plugin "./daisyui.mjs" {
+  themes: coffee --default;
+}
 ```
 
 La configuración debe quedar en la entrada Tailwind efectiva del proyecto. Se eliminarán las importaciones duplicadas de Tailwind y se comprobará que `bin/dev` y `bin/ci` generan los estilos sin errores.

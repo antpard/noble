@@ -4,7 +4,7 @@
 
 **Goal:** Migrar todas las vistas `/admin` al lenguaje de componentes daisyUI 5, manteniendo el comportamiento Rails, la autorización admin-only, la identidad visual Noble y el storefront sin cambios.
 
-**Architecture:** Integrar daisyUI mediante sus módulos locales `.mjs` en la entrada efectiva de Tailwind, definir un tema Noble y reemplazar los componentes administrativos por clases daisyUI en partials y vistas ERB. Los atributos `data-admin-*` y clases estructurales mínimas se conservan solo cuando sirven a tests, layout específico o comportamiento responsive.
+**Architecture:** Integrar daisyUI mediante su módulo local `.mjs` en la entrada efectiva de Tailwind, activar el tema integrado `coffee` y reemplazar los componentes administrativos por clases daisyUI en partials y vistas ERB. Los atributos `data-admin-*` y clases estructurales mínimas se conservan solo cuando sirven a tests, layout específico o comportamiento responsive.
 
 **Tech Stack:** Rails 8.1, ERB, Turbo, Stimulus, Tailwind CSS 4 vía `tailwindcss-rails`, Propshaft, daisyUI 5, Minitest, Capybara, RuboCop.
 
@@ -13,8 +13,8 @@
 ## Global Constraints
 
 - El alcance se limita a `/admin`; el storefront público no se migra.
-- La integración usa los módulos locales `app/assets/tailwind/daisyui.mjs` y `app/assets/tailwind/daisyui-theme.mjs`.
-- El tema debe conservar cream/paper, ink, burgundy y terracotta de Noble.
+- La integración usa el módulo local `app/assets/tailwind/daisyui.mjs`.
+- El back office usa el tema integrado `coffee` de daisyUI mediante `data-theme="coffee"`.
 - No se añade Node, React, Vue ni una SPA.
 - Se mantienen rutas, autorización server-side, textos, parámetros de filtros, formularios Rails, Turbo y atributos `data-admin-*`.
 - Los controles deben conservar labels accesibles, focus visible y uso responsive a 390, 768 y 1400 píxeles.
@@ -30,11 +30,10 @@
 
 ---
 
-### Task 1: Integración de daisyUI y tema Noble
+### Task 1: Integración de daisyUI y tema coffee
 
 **Files:**
 - Create: `app/assets/tailwind/daisyui.mjs`
-- Create: `app/assets/tailwind/daisyui-theme.mjs`
 - Modify: `app/assets/tailwind/application.css`
 - Modify: `app/assets/stylesheets/application.css`
 - Modify: `test/system/admin_visual_system_test.rb`
@@ -42,11 +41,11 @@
 
 **Interfaces:**
 - Consumes: Tailwind CSS 4 input actual y la guía oficial de instalación de daisyUI para Rails.
-- Produces: clases daisyUI compilables y tema `noble-admin` disponible para las vistas administrativas.
+- Produces: clases daisyUI compilables y tema `coffee` disponible para las vistas administrativas.
 
 - [ ] **Step 1: Write the failing asset smoke test**
 
-  Añadir un test que visite `/admin` como administrador y compruebe que existe un elemento con clases daisyUI (`btn`, `card` o `badge`) y que la hoja compilada contiene una regla daisyUI esperada. El test debe fallar porque todavía no existe la integración.
+  Añadir un test que visite `/admin` como administrador y compruebe que el shell tiene `data-theme="coffee"`, existe un elemento con clases daisyUI (`btn`, `card` o `badge`) y que la hoja compilada contiene una regla daisyUI esperada. El test debe fallar porque todavía no existe la integración.
 
 - [ ] **Step 2: Run the focused system test to verify it fails**
 
@@ -56,11 +55,11 @@
 
 - [ ] **Step 3: Download and register daisyUI modules**
 
-  Descargar las versiones actuales de `daisyui.mjs` y `daisyui-theme.mjs` desde los endpoints oficiales indicados por la guía, excluir esos módulos del source scan y registrar ambos plugins en `app/assets/tailwind/application.css`. Definir el tema Noble con los tokens de la especificación y eliminar la entrada/importación duplicada de Tailwind si no participa en la compilación efectiva.
+  Descargar la versión actual de `daisyui.mjs` desde el endpoint oficial indicado por la guía, excluir el módulo del source scan y registrar el plugin en `app/assets/tailwind/application.css` con `themes: coffee --default`. Eliminar la entrada/importación duplicada de Tailwind si no participa en la compilación efectiva.
 
 - [ ] **Step 4: Implement the minimal smoke markup**
 
-  Añadir al partial administrativo compartido únicamente las clases mínimas (`navbar`, `btn` o `badge`) necesarias para que el smoke test compruebe la compilación real; no migrar todavía las pantallas completas en esta tarea.
+  Añadir al partial administrativo compartido `data-theme="coffee"` y únicamente las clases mínimas (`navbar`, `btn` o `badge`) necesarias para que el smoke test compruebe la compilación real; no migrar todavía las pantallas completas en esta tarea.
 
 - [ ] **Step 5: Run the focused test and asset build**
 
