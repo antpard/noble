@@ -32,7 +32,7 @@ module Admin
 
     def show
       @order = Order.includes(:items, :user).find(params[:id])
-      @audit_events = audit_events_for(@order)
+      @latest_audit_event = latest_audit_event_for(@order)
     end
 
     def update_status
@@ -46,7 +46,7 @@ module Admin
     rescue ArgumentError => error
       @order ||= Order.find(params[:id])
       @order.errors.add(:base, error.message)
-      @audit_events = audit_events_for(@order)
+      @latest_audit_event = latest_audit_event_for(@order)
       render :show, status: :unprocessable_entity
     end
 
@@ -56,8 +56,8 @@ module Admin
       params.expect(:status)
     end
 
-    def audit_events_for(record)
-      AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).limit(50)
+    def latest_audit_event_for(record)
+      AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).first
     end
 
     def parse_date(value)

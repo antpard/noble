@@ -14,11 +14,14 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.admin-filter-bar"
     assert_select "form .input, form .select"
     assert_select "form .btn"
-    assert_select "[data-admin-status-badge].badge"
+    assert_select "[data-admin-audit-event] .badge"
     assert_select ".card"
     assert_select "[data-admin-audit-event]", count: 1
     assert_select "[data-admin-audit-event]", text: /Wine stock changed/
     assert_select "[data-admin-audit-event]", text: /#{admin.email_address}/
+    assert_select "[data-admin-audit-event]", text: /Wine Crianza de la Tierra/
+    assert_select "[data-admin-audit-event]", text: /stock/
+    assert_select "[data-admin-audit-event]", text: /2.*3/
   end
 
   test "admin sees an explicit empty state for an activity filter with no results" do
@@ -42,6 +45,35 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-audit-event]", count: 1
     assert_select "[data-admin-audit-event]", text: /Wine stock changed/
+  end
+
+  test "admin can scope activity to a wine and deleted subjects retain their snapshot label" do
+    admin = users(:admin)
+    wine = wines(:rioja)
+    wine_id = wine.id
+    AdminAuditEvent.record!(actor: admin, action: "wine.stock_changed", record: wine, before: { stock: 2 }, after: { stock: 3 })
+    wine.destroy!
+    sign_in_as(admin)
+
+    get admin_audit_events_path, params: { auditable_type: "Wine", auditable_id: wine_id }
+
+    assert_response :success
+    assert_select "[data-admin-subject-scope]", text: /Wine ##{wine_id}/
+    assert_select "[data-admin-audit-event]", count: 1
+    assert_select "[data-admin-audit-event]", text: /Deleted Wine ##{wine_id}/
+    assert_select "[data-admin-audit-event]", text: /2.*3/
+  end
+
+  test "invalid activity subject filters are ignored safely" do
+    admin = users(:admin)
+    AdminAuditEvent.record!(actor: admin, action: "wine.stock_changed", record: wines(:rioja), before: { stock: 2 }, after: { stock: 3 })
+    sign_in_as(admin)
+
+    get admin_audit_events_path, params: { auditable_type: "User", auditable_id: "not-an-id" }
+
+    assert_response :success
+    assert_select "[data-admin-audit-event]", count: 1
+    assert_select "[data-admin-subject-scope]", count: 0
   end
 
   test "customer cannot review activity" do

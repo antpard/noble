@@ -3,6 +3,7 @@ require "test_helper"
 class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @order = Order.create!(reference: "NBL-ADMIN", name: "Ana García", email: "ana@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
+    @order.items.create!(wine: wines(:rioja), name: "Crianza de la Tierra", producer: "Bodega Noble", quantity: 1, unit_price_cents: 1850, line_total_cents: 1850)
   end
 
   test "admin searches and filters orders" do
@@ -17,6 +18,10 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select ".badge"
     assert_select "form.admin-filter-bar"
     assert_select "[data-admin-order-row]", count: 1
+    assert_select "[data-admin-order-row]", text: /NBL-ADMIN/
+    assert_select "[data-admin-order-row]", text: /Ana García/
+    assert_select "[data-admin-order-row]", text: /ana@example.com/
+    assert_select "[data-admin-order-row]", text: /€18\.50/
   end
 
   test "admin filters orders by dates and paginates results" do
@@ -48,8 +53,11 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     get admin_order_path(@order.id)
     assert_response :success
     assert_select "h1", /NBL-ADMIN/
-    assert_select "[data-admin-order-detail].card"
+    assert_select "[data-admin-order-detail] .card"
     assert_select "[data-admin-order-detail] .badge"
+    assert_select "[data-admin-order-detail]", text: /Crianza de la Tierra/
+    assert_select "[data-admin-order-detail]", text: /Total/
+    assert_select "[data-admin-order-detail] .badge", count: 1
 
     patch update_status_admin_order_path(@order.id), params: { status: "preparing" }
     assert_redirected_to admin_order_path(@order.id)
@@ -57,7 +65,8 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
 
     get admin_order_path(@order.id)
     assert_select "[data-admin-page-header] h1", text: /NBL-ADMIN/
-    assert_select "[data-admin-audit-history]", text: /Order status changed/
+    assert_select "[data-admin-latest-audit-event]", text: /Order status changed/
+    assert_select "[data-admin-latest-audit-event] a[href*='auditable_type=Order']"
 
     patch update_status_admin_order_path(@order.id), params: { status: "shipped" }
     assert_redirected_to admin_order_path(@order.id)

@@ -27,7 +27,7 @@ module Admin
 
     def edit
       @wine = Wine.find(params[:id])
-      @audit_events = audit_events_for(@wine)
+      @latest_audit_event = latest_audit_event_for(@wine)
     end
 
     def update
@@ -105,8 +105,8 @@ module Admin
       %w[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone active]
     end
 
-    def audit_events_for(record)
-      AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).limit(50)
+    def latest_audit_event_for(record)
+      AdminAuditEvent.includes(:user).where(auditable: record).order(created_at: :desc).first
     end
 
     def selected_wines

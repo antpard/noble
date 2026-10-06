@@ -61,7 +61,8 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     get edit_admin_wine_path(wine.id)
 
     assert_response :success
-    assert_select "[data-admin-audit-history]", text: /Wine stock changed/
+    assert_select "[data-admin-latest-audit-event]", text: /Wine stock changed/
+    assert_select "[data-admin-latest-audit-event] a[href*='auditable_type=Wine']"
   end
 
   test "invalid create renders 422 and preserves input" do
