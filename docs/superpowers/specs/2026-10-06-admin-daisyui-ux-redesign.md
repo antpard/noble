@@ -75,6 +75,7 @@ Eliminar las tarjetas genéricas de acceso a Wines, Orders y Activity, porque du
 ### Pedidos
 
 - Un panel de filtros común con búsqueda, estado y rango de fechas.
+- Los filtros de fecha usan el calendario Cally con estilos de daisyUI, selector directo de mes/año y mantienen los parámetros ISO `from`/`to`.
 - El botón CSV se coloca en la cabecera del panel de resultados, no como acción de navegación global.
 - Una tabla/lista daisyUI con referencia, cliente, fecha, total y estado, con acceso al detalle desde la referencia.
 - Se elimina el enlace a Wines del encabezado de pedidos: la navegación persistente ya lo ofrece.

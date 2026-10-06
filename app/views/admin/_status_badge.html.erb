@@ -1,2 +1,2 @@
 <% tone_classes = { "neutral" => "badge-neutral", "success" => "badge-success", "warning" => "badge-warning", "danger" => "badge-error" } %>
-<span class="admin-status-badge badge <%= tone_classes.fetch(tone.to_s, "badge-neutral") %>" data-admin-status-badge><%= label %></span>
+<span class="badge <%= tone_classes.fetch(tone.to_s, "badge-neutral") %>" data-admin-status-badge><%= label %></span>

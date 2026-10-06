@@ -13,7 +13,7 @@
       </div>
       <ul class="list rounded-box bg-base-200">
         <% @order.items.each do |item| %><li class="list-row"><span><%= item.quantity %> × <%= item.name %></span><span><%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></span></li><% end %>
-        <li class="list-row font-semibold"><span>Total</span><span><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€") %></span></li>
+        <li class="list-row"><strong>Total</strong><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€") %></strong></li>
       </ul>
       <% next_status = Order::STATUSES[Order::STATUSES.index(@order.status.to_s).to_i + 1] %>
       <% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "btn btn-primary" %><% end %>

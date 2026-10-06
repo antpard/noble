@@ -1,0 +1,19 @@
+<% picker_id = "admin-date-#{field}" %>
+<fieldset class="fieldset" data-controller="admin-date-picker" data-admin-date-picker-placeholder-value="Choose date" data-admin-date-picker>
+  <span class="fieldset-legend"><%= label %></span>
+  <%= form.hidden_field field, value: value, id: "#{picker_id}-value", data: { admin_date_picker_target: "input" } %>
+  <details class="dropdown dropdown-bottom" data-admin-date-picker-target="popover">
+    <summary class="input input-bordered w-full" id="<%= picker_id %>-button" aria-haspopup="dialog" data-admin-date-picker-target="button"><%= value.presence || "Choose date" %></summary>
+    <div class="dropdown-content card bg-base-100 rounded-box p-2 shadow-lg" role="dialog" aria-label="Choose <%= label %> date">
+      <calendar-date class="cally bg-base-100 border border-base-300 shadow-lg rounded-box" locale="en" data-admin-date-picker-target="calendar" data-action="change->admin-date-picker#select focusday->admin-date-picker#syncNavigation">
+        <svg aria-label="Previous" class="fill-current size-4" slot="previous" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.75 19.5 8.25 12l7.5-7.5"></path></svg>
+        <svg aria-label="Next" class="fill-current size-4" slot="next" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"></path></svg>
+        <div slot="heading" class="flex items-center gap-2">
+          <%= select_tag nil, options_for_select(Date::MONTHNAMES.compact.each_with_index.map { |month_name, index| [month_name, index + 1] }), class: "select select-bordered select-sm", aria: { label: "Month" }, data: { admin_date_picker_target: "month", action: "change->admin-date-picker#navigate" } %>
+          <%= select_tag nil, options_for_select((1900..Date.current.year + 10).to_a), class: "select select-bordered select-sm", aria: { label: "Year" }, data: { admin_date_picker_target: "year", action: "change->admin-date-picker#navigate" } %>
+        </div>
+        <calendar-month></calendar-month>
+      </calendar-date>
+    </div>
+  </details>
+</fieldset>

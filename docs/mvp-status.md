@@ -16,11 +16,11 @@ Noble es una tienda de vinos de desarrollo con compra como invitado y datos de c
 - Escenarios demo reproducibles mediante `RAILS_ENV=development bin/rails demo:reset`.
 - Back office administrativo para gestionar vinos, stock y estados de pedidos; solo usuarios con rol `admin` pueden acceder.
 - Actividad administrativa con eventos inmutables, snapshots antes/después y trazabilidad del usuario que realizó cada cambio.
-- Filtros de actividad por acción, administrador y fecha, además de historial contextual en la edición de vinos y el detalle de pedidos.
-- Dashboard operativo con pedidos pendientes, pipeline de estados, pedidos recientes y alertas de stock.
+- Filtros de actividad por acción, administrador, fecha y sujeto; Activity conserva los snapshots antes/después y el fallback de registros eliminados.
+- Dashboard operativo centrado en pedidos que requieren atención y vinos con stock bajo o agotado.
 - Operaciones masivas del catálogo para publicar, ocultar o ajustar el stock de varios vinos con auditoría individual.
 - Gestión de pedidos con filtros por fecha, paginación y exportación CSV para operaciones administrativas.
-- Back office migrado a componentes daisyUI con tema `autumn`: shell, navegación, cards, stats, filtros, formularios, badges, alertas, listas y paginación, con layout responsive mediante utilidades Tailwind.
+- Back office con layout y navegación propios en componentes daisyUI, tema `autumn`, catálogo y pedidos con patrones compartidos, calendarios daisyUI para los filtros de fecha y vistas de vino/pedido enlazadas al último evento de Activity; responsive en móvil, tablet y escritorio.
 
 ## Verificación local
 

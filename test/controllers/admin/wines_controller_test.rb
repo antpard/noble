@@ -8,10 +8,10 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Wine catalog"
-    assert_select "form.admin-filter-bar"
+    assert_select "form[data-admin-filter-card]"
     assert_select "[data-admin-status-badge]"
     assert_select "[data-admin-bulk-panel]"
-    assert_select "form.admin-filter-bar + form[data-admin-bulk-panel]", count: 1
+    assert_select "form[data-admin-filter-card] + form[data-admin-bulk-panel]", count: 1
     assert_select "form input.input, form select.select"
     assert_select "form .btn"
     assert_select "[data-admin-page-header] a[href='#{admin_wines_path}']", count: 0

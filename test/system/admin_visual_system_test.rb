@@ -12,7 +12,6 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_no_selector ".site-footer"
     assert_equal true, page.evaluate_script("getComputedStyle(document.body).backgroundColor != 'rgb(248, 243, 235)'")
     assert_selector "[data-admin-shell]"
-    assert_selector "[data-admin-shell]"
     assert_selector "[data-admin-shell] .btn"
     assert_selector "[data-admin-nav]"
     assert_selector "[data-admin-page-header] h1", count: 1
@@ -37,7 +36,7 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     visit admin_wines_path
 
     assert_selector "[data-admin-page-header] h1", text: "Wine catalog"
-    assert_selector "form.admin-filter-bar"
+    assert_selector "form[data-admin-filter-card]"
     assert_selector "[data-admin-bulk-panel]"
     assert_button "Apply to selected", disabled: true
     find("[data-admin-wine-selection-target='checkbox']", match: :first).check
@@ -54,25 +53,65 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
 
     visit admin_orders_path
     assert_selector "[data-admin-page-header] h1", text: "Orders"
-    assert_selector "form.admin-filter-bar"
+    assert_selector "form[data-admin-filter-card]"
     assert_selector "[data-admin-list], [data-admin-empty-state]"
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
 
     visit admin_audit_events_path
     assert_selector "[data-admin-page-header] h1", text: "Activity"
-    assert_selector "form.admin-filter-bar"
+    assert_selector "form[data-admin-filter-card]"
     assert_selector "[data-admin-list], [data-admin-empty-state]"
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
   end
 
-  test "admin pages fit a tablet viewport" do
+  test "order and activity filters use the daisyUI calendar and submit ISO dates" do
     sign_in_as_admin
-    page.driver.browser.manage.window.resize_to(768, 1024)
+    visit admin_orders_path
 
-    [ admin_path, admin_wines_path, admin_orders_path, admin_audit_events_path ].each do |path|
-      visit path
-      assert_selector "[data-admin-page-header] h1", count: 1
-      assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+    assert_selector "calendar-date.cally", count: 2, visible: :all
+    picker = find("[data-admin-date-picker]", match: :first)
+    assert_selector "[data-admin-date-picker] select.select-bordered[aria-label='Month']", count: 2, visible: :all
+    assert_selector "[data-admin-date-picker] select.select-bordered[aria-label='Year']", count: 2, visible: :all
+    picker.find("summary").click
+    assert_selector "calendar-date.cally", visible: true
+    picker.execute_script("const month = this.querySelector('[aria-label=Month]'); month.value = '1'; month.dispatchEvent(new Event('change', { bubbles: true })); const year = this.querySelector('[aria-label=Year]'); year.value = '2020'; year.dispatchEvent(new Event('change', { bubbles: true }))")
+    assert_equal true, picker.evaluate_script("this.querySelector('details').open")
+    assert_equal "2020-01-01", picker.find("calendar-date", visible: :all).evaluate_script("this.focusedDate")
+    picker.find("calendar-date", visible: :all).execute_script("this.value = '2020-01-06'; this.dispatchEvent(new Event('change'))")
+    assert_equal true, picker.evaluate_script("!!window.Stimulus.getControllerForElementAndIdentifier(this, 'admin-date-picker')")
+    assert_equal "2020-01-06", picker.find("input[type='hidden'][name='from']", visible: :all).value
+    assert_equal "2020-01-06", picker.find("summary").text
+    assert_equal true, picker.find("select[aria-label='Month']", visible: :all).evaluate_script("getComputedStyle(this).borderStyle != 'none'")
+    assert_equal "2020-01-06", page.evaluate_script("new FormData(document.querySelector('form[data-admin-filter-card]')).get('from')")
+    click_button "Filter"
+    assert_current_path /from=2020-01-06/
+
+    visit admin_audit_events_path
+    assert_selector "calendar-date.cally", count: 2, visible: :all
+  end
+
+  test "admin pages share the shell and fit mobile tablet and desktop viewports" do
+    sign_in_as_admin
+    order = Order.create!(reference: "NBL-VISUAL", name: "Ada Lovelace", email: "ada@example.com", phone: "+34 600 000 001", address: "Calle 8", city: "Madrid", postal_code: "28002", delivery_method: "standard", subtotal_cents: 1850)
+    paths = [ admin_path, admin_wines_path, admin_orders_path, admin_audit_events_path, edit_admin_wine_path(wines(:rioja).id), admin_order_path(order.id) ]
+
+    [ 390, 768, 1400 ].each do |width|
+      page.driver.browser.manage.window.resize_to(width, 1000)
+      paths.each do |path|
+        visit path
+        assert_selector "body[data-theme='autumn']"
+        assert_selector "[data-admin-nav]", count: 1
+        assert_selector "[data-admin-page-header] h1", count: 1
+        assert_no_selector ".site-header"
+        assert_no_selector ".site-footer"
+        page.execute_script("document.querySelector('[data-admin-nav] a').focus()")
+        assert_equal "solid", page.evaluate_script("getComputedStyle(document.querySelector('[data-admin-nav] a')).outlineStyle")
+        assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+        assert_equal true, page.evaluate_script("Array.from(document.querySelectorAll('input, select, button')).every((element) => element.getBoundingClientRect().right <= window.innerWidth)")
+        if width == 1400 && [ admin_orders_path, admin_audit_events_path ].include?(path)
+          assert_equal true, page.evaluate_script("(() => { const controls = Array.from(document.querySelector('form[data-admin-filter-card] .card-body').children); return new Set(controls.map((control) => Math.round(control.getBoundingClientRect().top))).size === 1 })()")
+        end
+      end
     end
   end
 

@@ -5,7 +5,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p><%= event_action_label(event.action) %></p>
-          <p class="text-sm text-base-content/70"><%= event.user.name %> · <%= l(event.created_at, format: :short) %></p>
+          <p><%= event.user.name %> · <%= l(event.created_at, format: :short) %></p>
         </div>
         <%= link_to "View in Activity", admin_audit_events_path(auditable_type: event.auditable_type, auditable_id: event.auditable_id), class: "btn btn-outline btn-sm" %>
       </div>

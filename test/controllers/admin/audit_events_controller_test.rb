@@ -11,7 +11,7 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Activity"
-    assert_select "form.admin-filter-bar"
+    assert_select "form[data-admin-filter-card]"
     assert_select "form .input, form .select"
     assert_select "form .btn"
     assert_select "[data-admin-audit-event] .badge"

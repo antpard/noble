@@ -1,16 +1,16 @@
 <%= render "admin/page_header", title: "Orders" %>
 <div class="space-y-4" data-admin-orders>
-  <%= form_with url: admin_orders_path, method: :get, class: "admin-filter-bar card bg-base-100 shadow", html: { aria: { label: "Filter admin orders" } }, local: true do |form| %>
-    <div class="card-body grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+  <%= form_with url: admin_orders_path, method: :get, class: "card bg-base-100 shadow", html: { aria: { label: "Filter admin orders" }, data: { admin_filter_card: true } }, local: true do |form| %>
+    <div class="card-body grid gap-3 md:grid-cols-2 xl:grid-cols-6">
       <fieldset class="fieldset xl:col-span-2"><%= form.label :q, "Search orders", class: "fieldset-legend" %><%= form.search_field :q, value: @query, class: "input input-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :status, "Status", class: "fieldset-legend" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |status| [status.humanize, status] }], { selected: @selected_status }, class: "select select-bordered w-full" %></fieldset>
-      <fieldset class="fieldset"><%= form.label :from, "From", class: "fieldset-legend" %><%= form.date_field :from, value: params[:from], class: "input input-bordered w-full" %></fieldset>
-      <fieldset class="fieldset"><%= form.label :to, "To", class: "fieldset-legend" %><%= form.date_field :to, value: params[:to], class: "input input-bordered w-full" %></fieldset>
+      <%= render "admin/date_picker", form: form, field: :from, label: "From", value: params[:from] %>
+      <%= render "admin/date_picker", form: form, field: :to, label: "To", value: params[:to] %>
       <div class="flex items-end"><%= form.submit "Filter", class: "btn btn-primary w-full" %></div>
     </div>
   <% end %>
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <p class="text-sm text-base-content/70"><%= @total_orders %> orders</p>
+    <p><%= @total_orders %> orders</p>
     <%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "btn btn-outline" %>
   </div>
   <% if @orders.any? %>
@@ -19,11 +19,11 @@
         <% @orders.each do |order| %>
           <li class="list-row items-center" data-admin-order-row>
             <div class="list-col-grow min-w-0">
-              <h2 class="font-semibold"><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %></h2>
-              <p class="text-sm"><%= order.name %> · <%= order.email %></p>
-              <p class="text-sm text-base-content/70"><%= l(order.created_at, format: :short) %></p>
+              <h2 class="card-title"><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %></h2>
+              <p><%= order.name %> · <%= order.email %></p>
+              <p><%= l(order.created_at, format: :short) %></p>
             </div>
-            <p class="font-semibold"><%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></p>
+            <p><strong><%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></strong></p>
             <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
           </li>
         <% end %>

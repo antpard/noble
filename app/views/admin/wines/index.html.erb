@@ -1,6 +1,6 @@
 <%= render "admin/page_header", title: "Wine catalog", actions: link_to("Add wine", new_admin_wine_path, class: "btn btn-primary") %>
 <div class="space-y-4" data-admin-wines data-controller="admin-wine-selection">
-  <%= form_with url: admin_wines_path, method: :get, class: "admin-filter-bar card bg-base-100 shadow", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
+  <%= form_with url: admin_wines_path, method: :get, class: "card bg-base-100 shadow", html: { aria: { label: "Filter admin wines" }, data: { admin_filter_card: true } }, local: true do |form| %>
     <div class="card-body grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <fieldset class="fieldset"><%= form.label :q, "Search wines", class: "fieldset-legend" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :status, "Visibility", class: "fieldset-legend" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "select select-bordered w-full" %></fieldset>

@@ -11,12 +11,12 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     get admin_orders_path, params: { q: "ana", status: "received" }
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Orders"
-    assert_select "form.admin-filter-bar"
+    assert_select "form[data-admin-filter-card]"
     assert_select "form .input, form .select"
     assert_select "form .btn"
     assert_select ".card"
     assert_select ".badge"
-    assert_select "form.admin-filter-bar"
+    assert_select "form[data-admin-filter-card]"
     assert_select "[data-admin-order-row]", count: 1
     assert_select "[data-admin-order-row]", text: /NBL-ADMIN/
     assert_select "[data-admin-order-row]", text: /Ana García/
