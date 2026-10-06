@@ -1,6 +1,6 @@
 <%= render "admin/page_header", title: "Orders" %>
 <div class="space-y-4" data-admin-orders>
-  <%= form_with url: admin_orders_path, method: :get, class: "card bg-base-100 shadow", html: { aria: { label: "Filter admin orders" }, data: { admin_filter_card: true } }, local: true do |form| %>
+  <%= form_with url: admin_orders_path, method: :get, class: "card bg-base-100 shadow", html: { aria: { label: "Filter admin orders" }, data: { admin_filter_card: true, turbo_frame: "admin-orders-results" } }, local: true do |form| %>
     <div class="card-body grid gap-3 md:grid-cols-2 xl:grid-cols-6">
       <fieldset class="fieldset xl:col-span-2"><%= form.label :q, "Search orders", class: "fieldset-legend" %><%= form.search_field :q, value: @query, class: "input input-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :status, "Status", class: "fieldset-legend" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |status| [status.humanize, status] }], { selected: @selected_status }, class: "select select-bordered w-full" %></fieldset>
@@ -9,30 +9,5 @@
       <div class="flex items-end"><%= form.submit "Filter", class: "btn btn-primary w-full" %></div>
     </div>
   <% end %>
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <p><%= @total_orders %> orders</p>
-    <%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "btn btn-outline" %>
-  </div>
-  <% if @orders.any? %>
-    <div class="card bg-base-100 shadow" data-admin-list>
-      <ul class="list rounded-box">
-        <% @orders.each do |order| %>
-          <li class="list-row items-center" data-admin-order-row>
-            <div class="list-col-grow min-w-0">
-              <h2 class="card-title"><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %></h2>
-              <p><%= order.name %> · <%= order.email %></p>
-              <p><%= l(order.created_at, format: :short) %></p>
-            </div>
-            <p><strong><%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></strong></p>
-            <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% else %>
-    <%= render "admin/empty_state", title: "No orders found", message: "Try changing the search, status or date filters." %>
-  <% end %>
-  <% if @total_pages > 1 %>
-    <nav class="join flex justify-center" aria-label="Order pages"><% if @page > 1 %><%= link_to "Previous", admin_orders_path(request.query_parameters.merge(page: @page - 1)), class: "btn btn-sm join-item" %><% end %><span class="badge badge-ghost join-item h-auto rounded-none px-4">Page <%= @page %> of <%= @total_pages %></span><% if @page < @total_pages %><%= link_to "Next", admin_orders_path(request.query_parameters.merge(page: @page + 1)), class: "btn btn-sm join-item" %><% end %></nav>
-  <% end %>
+  <%= render "admin/orders/results", orders: @orders, total_orders: @total_orders, page: @page, total_pages: @total_pages %>
 </div>

@@ -12,10 +12,7 @@
   <body data-theme="autumn">
     <div class="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6 lg:p-8" data-admin-shell>
       <%= render "admin/navigation" %>
-      <% flash.each do |type, message| %>
-        <% alert_class = type.to_s == "alert" ? "alert-error" : "alert-success" %>
-        <div class="alert <%= alert_class %>" data-admin-feedback="true" role="<%= type.to_s == "alert" ? "alert" : "status" %>"><span><%= message %></span></div>
-      <% end %>
+      <%= render "admin/feedback", messages: flash %>
       <main class="space-y-6"><%= yield %></main>
     </div>
   </body>

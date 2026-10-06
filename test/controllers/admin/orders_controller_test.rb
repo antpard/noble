@@ -12,6 +12,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Orders"
     assert_select "form[data-admin-filter-card]"
+    assert_select "form[data-admin-filter-card][data-turbo-frame='admin-orders-results']"
     assert_select "form .input, form .select"
     assert_select "form .btn"
     assert_select ".card"
@@ -22,6 +23,16 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-order-row]", text: /Ana García/
     assert_select "[data-admin-order-row]", text: /ana@example.com/
     assert_select "[data-admin-order-row]", text: /€18\.50/
+  end
+
+  test "orders frame request includes filtered rows and the current CSV download URL" do
+    sign_in_as(users(:admin))
+
+    get admin_orders_path, params: { q: "NBL-ADMIN", status: "received" }, headers: { "Turbo-Frame" => "admin-orders-results" }
+
+    assert_response :success
+    assert_select "turbo-frame#admin-orders-results[data-turbo-action='advance'] [data-admin-order-row]", count: 1
+    assert_select "turbo-frame#admin-orders-results a[data-turbo='false'][href*='q=NBL-ADMIN'][href*='status=received'][href*='format=csv']", text: "Export CSV"
   end
 
   test "admin filters orders by dates and paginates results" do
@@ -80,6 +91,39 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     patch update_status_admin_order_path(@order.id), params: { status: "shipped" }
     assert_response :unprocessable_entity
+    assert_equal "received", @order.reload.status
+  end
+
+  test "Turbo status update replaces the status panel, latest audit event and feedback" do
+    sign_in_as(users(:admin))
+
+    patch update_status_admin_order_path(@order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+    assert_response :success
+    assert_equal "preparing", @order.reload.status
+    assert_select "turbo-stream[action='replace'][target='admin-order-status']", text: /Preparing/
+    assert_select "turbo-stream[action='replace'][target='admin-order-latest-audit-event']", text: /Order status changed/
+    assert_select "turbo-stream[action='replace'][target='admin-feedback']", text: /Order status updated/
+  end
+
+  test "invalid Turbo status transition returns 422 with the current order unchanged" do
+    sign_in_as(users(:admin))
+
+    patch update_status_admin_order_path(@order.id), params: { status: "shipped" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+    assert_response :unprocessable_entity
+    assert_equal "received", @order.reload.status
+    assert_select "turbo-stream[action='replace'][target='admin-order-status']", text: /invalid order status transition/
+  end
+
+  test "customers cannot request order frames or Turbo status mutations" do
+    sign_in_as(users(:one))
+
+    get admin_orders_path, headers: { "Turbo-Frame" => "admin-orders-results" }
+    assert_response :forbidden
+
+    patch update_status_admin_order_path(@order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :forbidden
     assert_equal "received", @order.reload.status
   end
 

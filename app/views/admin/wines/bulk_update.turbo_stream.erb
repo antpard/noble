@@ -1,0 +1,2 @@
+<%= turbo_stream.replace "admin-wines-results", partial: "admin/wines/results", locals: { wines: @wines } %>
+<%= turbo_stream.replace "admin-feedback", partial: "admin/feedback", locals: { messages: flash } %>

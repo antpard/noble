@@ -1,13 +1,7 @@
 module Admin
   class WinesController < BaseController
     def index
-      @wines = Wine.order(:name)
-      @wines = @wines.active if params[:status] == "active"
-      @wines = @wines.inactive if params[:status] == "inactive"
-      @wines = @wines.search(params[:q]) if params[:q].present?
-      @wines = @wines.in_stock if params[:stock_status] == "in_stock"
-      @wines = @wines.low_stock if params[:stock_status] == "low_stock"
-      @wines = @wines.out_of_stock if params[:stock_status] == "out_of_stock"
+      @wines = filtered_wines
     end
 
     def new
@@ -21,7 +15,10 @@ module Admin
       end
         redirect_to admin_wines_path, notice: "Wine created."
       else
-        render :new, status: :unprocessable_entity
+        respond_to do |format|
+          format.html { render :new, status: :unprocessable_entity }
+          format.turbo_stream { render status: :unprocessable_entity }
+        end
       end
     end
 
@@ -43,7 +40,11 @@ module Admin
       end
         redirect_to admin_wines_path, notice: "Wine updated."
       else
-        render :edit, status: :unprocessable_entity
+        @latest_audit_event = latest_audit_event_for(@wine)
+        respond_to do |format|
+          format.html { render :edit, status: :unprocessable_entity }
+          format.turbo_stream { render status: :unprocessable_entity }
+        end
       end
     end
 
@@ -54,7 +55,15 @@ module Admin
         wine.update!(active: !wine.active)
         AdminAuditEvent.record!(actor: Current.user, action: "wine.visibility_changed", record: wine, before: { active: before }, after: { active: wine.active })
       end
-      redirect_to admin_wines_path, notice: wine.active? ? "Wine published." : "Wine hidden."
+      notice = wine.active? ? "Wine published." : "Wine hidden."
+      respond_to do |format|
+        format.html { redirect_to admin_wines_path, notice: }
+        format.turbo_stream do
+          @wines = filtered_wines
+          flash.now[:notice] = notice
+          render :toggle_visibility
+        end
+      end
     end
 
     def stock
@@ -64,11 +73,24 @@ module Admin
         wine.adjust_stock!(stock_params[:stock])
         AdminAuditEvent.record!(actor: Current.user, action: "wine.stock_changed", record: wine, before: { stock: before }, after: { stock: wine.stock })
       end
-      redirect_to admin_wines_path, notice: "Stock updated."
+      respond_to do |format|
+        format.html { redirect_to admin_wines_path, notice: "Stock updated." }
+        format.turbo_stream do
+          @wines = filtered_wines
+          flash.now[:notice] = "Stock updated."
+          render :stock
+        end
+      end
     rescue ArgumentError => error
-      @wines = Wine.order(:name)
+      @wines = filtered_wines
       @stock_error = error.message
-      render :index, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :index, status: :unprocessable_entity }
+        format.turbo_stream do
+          flash.now[:alert] = error.message
+          render :stock, status: :unprocessable_entity
+        end
+      end
     end
 
     def bulk_update
@@ -86,12 +108,38 @@ module Admin
         end
       end
 
-      redirect_to admin_wines_path, notice: "Updated #{wines.size} #{wines.size == 1 ? "wine" : "wines"}."
+      notice = "Updated #{wines.size} #{wines.size == 1 ? "wine" : "wines"}."
+      respond_to do |format|
+        format.html { redirect_to admin_wines_path, notice: }
+        format.turbo_stream do
+          @wines = filtered_wines
+          flash.now[:notice] = notice
+          render :bulk_update
+        end
+      end
     rescue ArgumentError, ActiveRecord::RecordInvalid => error
-      redirect_to admin_wines_path, alert: error.message
+      respond_to do |format|
+        format.html { redirect_to admin_wines_path, alert: error.message }
+        format.turbo_stream do
+          @wines = filtered_wines
+          flash.now[:alert] = error.message
+          render :bulk_update, status: :unprocessable_entity
+        end
+      end
     end
 
     private
+
+    def filtered_wines
+      wines = Wine.order(:name)
+      wines = wines.active if params[:status] == "active"
+      wines = wines.inactive if params[:status] == "inactive"
+      wines = wines.search(params[:q]) if params[:q].present?
+      wines = wines.in_stock if params[:stock_status] == "in_stock"
+      wines = wines.low_stock if params[:stock_status] == "low_stock"
+      wines = wines.out_of_stock if params[:stock_status] == "out_of_stock"
+      wines
+    end
 
     def wine_params
       params.expect(wine: %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone])

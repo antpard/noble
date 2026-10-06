@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "admin-order-status", partial: "admin/orders/status_panel", locals: { order: @order } %>
+<%= turbo_stream.replace "admin-order-latest-audit-event", partial: "admin/orders/latest_audit_event", locals: { event: @latest_audit_event } %>
+<%= turbo_stream.replace "admin-feedback", partial: "admin/feedback", locals: { messages: flash } %>

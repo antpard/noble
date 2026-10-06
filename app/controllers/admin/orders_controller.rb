@@ -42,12 +42,22 @@ module Admin
         @order.advance_to!(status_params)
         AdminAuditEvent.record!(actor: Current.user, action: "order.status_changed", record: @order, before: { status: before }, after: { status: @order.status })
       end
-      redirect_to admin_order_path(@order.id), notice: "Order status updated."
+      respond_to do |format|
+        format.html { redirect_to admin_order_path(@order.id), notice: "Order status updated." }
+        format.turbo_stream do
+          @latest_audit_event = latest_audit_event_for(@order)
+          flash.now[:notice] = "Order status updated."
+          render :update_status
+        end
+      end
     rescue ArgumentError => error
       @order ||= Order.find(params[:id])
       @order.errors.add(:base, error.message)
       @latest_audit_event = latest_audit_event_for(@order)
-      render :show, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :show, status: :unprocessable_entity }
+        format.turbo_stream { render :update_status, status: :unprocessable_entity }
+      end
     end
 
     private

@@ -1,0 +1,43 @@
+<%= turbo_frame_tag "admin-audit-events-results", data: { turbo_action: "advance" } do %>
+  <% if selected_auditable_type.present? || selected_auditable_id %>
+    <div class="flex flex-wrap items-center gap-3" data-admin-subject-scope>
+      <span class="badge badge-outline">Record: <%= selected_auditable_type.presence || "Any type" %><%= " ##{selected_auditable_id}" if selected_auditable_id %></span>
+      <%= link_to "Clear record filter", admin_audit_events_path(request.query_parameters.except("auditable_type", "auditable_id")), class: "link link-hover" %>
+    </div>
+  <% end %>
+  <% if audit_events.any? %>
+    <p><%= total_audit_events %> events</p>
+    <div class="card bg-base-100 shadow" data-admin-list>
+      <ul class="list rounded-box">
+        <% audit_events.each do |event| %>
+          <li class="list-row items-start" data-admin-audit-event>
+            <div class="list-col-grow min-w-0">
+              <div class="flex flex-wrap items-center gap-2"><h2 class="card-title"><%= event_action_label(event.action) %></h2><span class="badge badge-ghost"><%= audit_subject_label(event) %></span></div>
+              <p><%= event.user.email_address %> · <%= l(event.created_at, format: :short) %></p>
+              <details class="collapse collapse-arrow mt-2 bg-base-200">
+                <summary class="collapse-title">Before and after</summary>
+                <div class="collapse-content">
+                  <div class="grid gap-1 sm:grid-cols-3"><span></span><strong>Before</strong><strong>After</strong></div>
+                  <dl class="grid gap-2">
+                    <% audit_changes(event).each do |label, before_value, after_value| %>
+                      <div class="grid gap-1 sm:grid-cols-3"><dt><strong><%= label %></strong></dt><dd class="break-words"><%= before_value.nil? ? "—" : before_value %></dd><dd class="break-words"><%= after_value.nil? ? "—" : after_value %></dd></div>
+                    <% end %>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+    <% if total_pages > 1 %>
+      <nav class="join flex justify-center" aria-label="Activity pages" data-admin-pagination>
+        <% if page > 1 %><%= link_to "Previous", admin_audit_events_path(request.query_parameters.merge(page: page - 1)), class: "btn btn-sm join-item" %><% end %>
+        <span class="badge badge-ghost join-item h-auto rounded-none px-4">Page <%= page %> of <%= total_pages %></span>
+        <% if page < total_pages %><%= link_to "Next", admin_audit_events_path(request.query_parameters.merge(page: page + 1)), class: "btn btn-sm join-item" %><% end %>
+      </nav>
+    <% end %>
+  <% else %>
+    <%= render "admin/empty_state", title: "No activity found", message: "Try changing the action, administrator or date filters." %>
+  <% end %>
+<% end %>

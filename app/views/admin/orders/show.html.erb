@@ -2,11 +2,7 @@
 <div class="space-y-4" data-admin-order-detail>
   <section class="card bg-base-100 shadow">
     <div class="card-body">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="card-title">Order details</h2>
-        <%= render "admin/status_badge", label: @order.status_label, tone: order_status_tone(@order.status) %>
-      </div>
-      <% if @order.errors.any? %><div class="alert alert-error" role="alert"><%= @order.errors.full_messages.to_sentence %></div><% end %>
+      <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="card-title">Order details</h2></div>
       <div class="grid gap-2 sm:grid-cols-2">
         <p><strong><%= @order.name %></strong><br><%= @order.email %></p>
         <p><%= @order.address %><br><%= @order.city %>, <%= @order.postal_code %></p>
@@ -15,9 +11,8 @@
         <% @order.items.each do |item| %><li class="list-row"><span><%= item.quantity %> × <%= item.name %></span><span><%= number_to_currency(item.line_total_cents / 100.0, unit: "€") %></span></li><% end %>
         <li class="list-row"><strong>Total</strong><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€") %></strong></li>
       </ul>
-      <% next_status = Order::STATUSES[Order::STATUSES.index(@order.status.to_s).to_i + 1] %>
-      <% if next_status %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(@order.id), method: :patch, params: { status: next_status }, class: "btn btn-primary" %><% end %>
+      <%= render "admin/orders/status_panel", order: @order %>
     </div>
   </section>
-  <%= render "admin/latest_audit_event", event: @latest_audit_event %>
+  <%= render "admin/orders/latest_audit_event", event: @latest_audit_event %>
 </div>

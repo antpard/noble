@@ -1,2 +1,1 @@
-<%= render "admin/page_header", title: "New wine", breadcrumbs: [["Wines", admin_wines_path], ["New wine", nil]] %>
-  <%= render "form", wine: @wine %>
+<%= render "admin/wines/form_page", wine: @wine, latest_audit_event: nil %>

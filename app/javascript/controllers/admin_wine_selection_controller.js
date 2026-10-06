@@ -7,7 +7,16 @@ export default class extends Controller {
     this.update()
   }
 
+  checkboxTargetConnected() {
+    this.update()
+  }
+
+  checkboxTargetDisconnected() {
+    this.update()
+  }
+
   update() {
+    if (!this.hasSubmitTarget) return
     this.submitTarget.disabled = !this.checkboxTargets.some((checkbox) => checkbox.checked)
   }
 }

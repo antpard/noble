@@ -1,0 +1,9 @@
+<div id="admin-wine-form">
+  <% if wine.persisted? %>
+    <%= render "admin/page_header", title: "Edit wine", breadcrumbs: [["Wines", admin_wines_path], [wine.name, nil]] %>
+  <% else %>
+    <%= render "admin/page_header", title: "New wine", breadcrumbs: [["Wines", admin_wines_path], ["New wine", nil]] %>
+  <% end %>
+  <%= render "admin/wines/form", wine: wine %>
+  <%= render "admin/latest_audit_event", event: latest_audit_event if wine.persisted? %>
+</div>

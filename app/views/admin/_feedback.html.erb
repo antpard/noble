@@ -1,0 +1,7 @@
+<div id="admin-feedback">
+  <% messages.each do |type, message| %>
+    <% next if message.blank? %>
+    <% alert_class = type.to_s == "alert" ? "alert-error" : "alert-success" %>
+    <div class="alert <%= alert_class %>" data-admin-feedback="true" role="<%= type.to_s == "alert" ? "alert" : "status" %>"><span><%= message %></span></div>
+  <% end %>
+</div>

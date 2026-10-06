@@ -12,6 +12,7 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-page-header] h1", text: "Activity"
     assert_select "form[data-admin-filter-card]"
+    assert_select "form[data-admin-filter-card][data-turbo-frame='admin-audit-events-results']"
     assert_select "form .input, form .select"
     assert_select "form .btn"
     assert_select "[data-admin-audit-event] .badge"
@@ -22,6 +23,21 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-audit-event]", text: /Wine Crianza de la Tierra/
     assert_select "[data-admin-audit-event]", text: /stock/
     assert_select "[data-admin-audit-event]", text: /2.*3/
+  end
+
+  test "activity frame request returns filtered results and keeps pagination parameters" do
+    admin = users(:admin)
+    wine = wines(:rioja)
+    101.times do |index|
+      AdminAuditEvent.record!(actor: admin, action: "wine.stock_changed", record: wine, before: { stock: index }, after: { stock: index + 1 })
+    end
+    sign_in_as(admin)
+
+    get admin_audit_events_path, params: { event_action: "wine.stock_changed", auditable_type: "Wine", auditable_id: wine.id, page: 2 }, headers: { "Turbo-Frame" => "admin-audit-events-results" }
+
+    assert_response :success
+    assert_select "turbo-frame#admin-audit-events-results[data-turbo-action='advance'] [data-admin-audit-event]", count: 1
+    assert_select "turbo-frame#admin-audit-events-results [data-admin-pagination] a[href*='event_action=wine.stock_changed'][href*='auditable_type=Wine'][href*='auditable_id=#{wine.id}'][href*='page=1']"
   end
 
   test "admin sees an explicit empty state for an activity filter with no results" do
@@ -99,6 +115,10 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:one))
 
     get admin_audit_events_path
+
+    assert_response :forbidden
+
+    get admin_audit_events_path, headers: { "Turbo-Frame" => "admin-audit-events-results" }
 
     assert_response :forbidden
   end

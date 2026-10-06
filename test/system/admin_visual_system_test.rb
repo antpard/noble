@@ -47,6 +47,49 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_equal true, page.evaluate_script("Array.from(document.querySelectorAll('input, select, button')).every((element) => element.getBoundingClientRect().right <= window.innerWidth)")
   end
 
+  test "admin can open and save a wine edit form from the Turbo results frame" do
+    sign_in_as_admin
+    wine = wines(:rioja)
+
+    visit admin_wines_path
+    within find("[data-admin-wine-row]", text: wine.name) do
+      click_link "Edit"
+    end
+
+    assert_current_path edit_admin_wine_path(wine.id)
+    fill_in "Producer", with: "Updated Noble Cellars"
+    click_button "Update wine"
+
+    assert_current_path admin_wines_path
+    assert_text "Wine updated."
+    assert_equal "Updated Noble Cellars", wine.reload.producer
+  end
+
+  test "order links leave the results frame to show the complete order detail" do
+    sign_in_as_admin
+    order = Order.create!(reference: "NBL-FRAME-LINK", name: "Ana García", email: "ana-frame@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
+
+    visit admin_orders_path
+    find("[data-admin-order-row]").click_link order.reference
+
+    assert_current_path admin_order_path(order.id)
+    assert_selector "[data-admin-order-detail]"
+    assert_selector "[data-admin-page-header] h1", text: order.reference
+  end
+
+  test "order filters advance the URL while replacing only the result frame" do
+    sign_in_as_admin
+    order = Order.create!(reference: "NBL-FRAME-FILTER", name: "Searchable Order", email: "frame-filter@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
+
+    visit admin_orders_path
+    fill_in "Search orders", with: order.reference
+    click_button "Filter"
+
+    assert_current_path /admin\/orders\?q=NBL-FRAME-FILTER/
+    assert_selector "turbo-frame#admin-orders-results [data-admin-order-row]", count: 1
+    assert_text order.reference
+  end
+
   test "orders and activity keep their controls usable on mobile" do
     sign_in_as_admin
     page.driver.browser.manage.window.resize_to(390, 844)
