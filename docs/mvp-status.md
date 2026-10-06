@@ -15,7 +15,7 @@ Noble es una tienda de vinos de desarrollo con compra como invitado y datos de c
 - Diseño responsive y cobertura de accesibilidad en los recorridos principales.
 - Escenarios demo reproducibles mediante `RAILS_ENV=development bin/rails demo:reset`.
 - Back office administrativo para gestionar vinos, stock y estados de pedidos; solo usuarios con rol `admin` pueden acceder.
-- Actividad administrativa con eventos inmutables, snapshots antes/después y trazabilidad del usuario que realizó cada cambio.
+- Actividad administrativa con eventos inmutables, snapshots antes/después, trazabilidad del usuario y paginación del historial filtrado completo.
 - Filtros de actividad por acción, administrador, fecha y sujeto; Activity conserva los snapshots antes/después y el fallback de registros eliminados.
 - Dashboard operativo centrado en pedidos que requieren atención y vinos con stock bajo o agotado.
 - Operaciones masivas del catálogo para publicar, ocultar o ajustar el stock de varios vinos con auditoría individual.

@@ -6,8 +6,8 @@
       <fieldset class="fieldset"><%= form.label :user_id, "Administrator", class: "fieldset-legend" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "select select-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :auditable_type, "Record type", class: "fieldset-legend" %><%= form.select :auditable_type, [["All records", ""], ["Wine", "Wine"], ["Order", "Order"]], { selected: @selected_auditable_type }, class: "select select-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :auditable_id, "Record ID", class: "fieldset-legend" %><%= form.number_field :auditable_id, value: @selected_auditable_id, min: 1, class: "input input-bordered w-full" %></fieldset>
-      <%= render "admin/date_picker", form: form, field: :from, label: "From", value: params[:from] %>
-      <%= render "admin/date_picker", form: form, field: :to, label: "To", value: params[:to] %>
+      <%= render "admin/date_picker", form: form, field: :from, label: "From", value: @from_date&.iso8601 %>
+      <%= render "admin/date_picker", form: form, field: :to, label: "To", value: @to_date&.iso8601 %>
       <div class="flex items-end"><%= form.submit "Filter", class: "btn btn-primary w-full" %></div>
     </div>
   <% end %>
@@ -18,6 +18,7 @@
     </div>
   <% end %>
   <% if @audit_events.any? %>
+    <p><%= @total_audit_events %> events</p>
     <div class="card bg-base-100 shadow" data-admin-list>
       <ul class="list rounded-box">
         <% @audit_events.each do |event| %>
@@ -41,6 +42,13 @@
         <% end %>
       </ul>
     </div>
+    <% if @total_pages > 1 %>
+      <nav class="join flex justify-center" aria-label="Activity pages" data-admin-pagination>
+        <% if @page > 1 %><%= link_to "Previous", admin_audit_events_path(request.query_parameters.merge(page: @page - 1)), class: "btn btn-sm join-item" %><% end %>
+        <span class="badge badge-ghost join-item h-auto rounded-none px-4">Page <%= @page %> of <%= @total_pages %></span>
+        <% if @page < @total_pages %><%= link_to "Next", admin_audit_events_path(request.query_parameters.merge(page: @page + 1)), class: "btn btn-sm join-item" %><% end %>
+      </nav>
+    <% end %>
   <% else %>
     <%= render "admin/empty_state", title: "No activity found", message: "Try changing the action, administrator or date filters." %>
   <% end %>

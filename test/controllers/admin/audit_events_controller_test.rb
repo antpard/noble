@@ -45,6 +45,25 @@ class AdminAuditEventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-audit-event]", count: 1
     assert_select "[data-admin-audit-event]", text: /Wine stock changed/
+    assert_select "[data-admin-date-picker] input[name='from'][value='invalid']", count: 0
+    assert_select "[data-admin-date-picker] input[name='from']", count: 1
+  end
+
+  test "admin can paginate through the complete filtered activity history" do
+    admin = users(:admin)
+    wine = wines(:rioja)
+    101.times do |index|
+      AdminAuditEvent.record!(actor: admin, action: "wine.stock_changed", record: wine, before: { stock: index }, after: { stock: index + 1 })
+    end
+    sign_in_as(admin)
+
+    get admin_audit_events_path, params: { auditable_type: "Wine", auditable_id: wine.id, event_action: "wine.stock_changed", page: 2 }
+
+    assert_response :success
+    assert_select "[data-admin-audit-event]", count: 1
+    assert_select "[data-admin-audit-events]", text: /101 events/
+    assert_select "[data-admin-pagination]", text: /Page 2 of 2/
+    assert_select "[data-admin-pagination] a[href*='auditable_type=Wine'][href*='auditable_id=#{wine.id}'][href*='event_action=wine.stock_changed'][href*='page=1']"
   end
 
   test "admin can scope activity to a wine and deleted subjects retain their snapshot label" do

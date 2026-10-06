@@ -4,8 +4,8 @@
     <div class="card-body grid gap-3 md:grid-cols-2 xl:grid-cols-6">
       <fieldset class="fieldset xl:col-span-2"><%= form.label :q, "Search orders", class: "fieldset-legend" %><%= form.search_field :q, value: @query, class: "input input-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :status, "Status", class: "fieldset-legend" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |status| [status.humanize, status] }], { selected: @selected_status }, class: "select select-bordered w-full" %></fieldset>
-      <%= render "admin/date_picker", form: form, field: :from, label: "From", value: params[:from] %>
-      <%= render "admin/date_picker", form: form, field: :to, label: "To", value: params[:to] %>
+      <%= render "admin/date_picker", form: form, field: :from, label: "From", value: @from_date&.iso8601 %>
+      <%= render "admin/date_picker", form: form, field: :to, label: "To", value: @to_date&.iso8601 %>
       <div class="flex items-end"><%= form.submit "Filter", class: "btn btn-primary w-full" %></div>
     </div>
   <% end %>

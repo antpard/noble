@@ -35,6 +35,9 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-order-row]", count: 2
     assert_select ".join", text: /Page 2 of 2/
+    assert_select "[data-admin-date-picker] input[name='from'][value='#{Date.current.iso8601}']", count: 1
+    assert_select "[data-admin-date-picker] input[name='to'][value='invalid']", count: 0
+    assert_select "[data-admin-date-picker] input[name='to']", count: 1
   end
 
   test "admin can export the filtered orders as CSV" do

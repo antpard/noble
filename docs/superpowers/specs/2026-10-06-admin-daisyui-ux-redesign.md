@@ -93,6 +93,7 @@ Eliminar las tarjetas genéricas de acceso a Wines, Orders y Activity, porque du
 - Filtros para acción, administrador y fechas con los mismos controles y patrón de distribución que las demás listas.
 - Cada evento presenta acción, recurso, actor, fecha y, cuando exista, los cambios antes/después como detalle del mismo evento.
 - Activity es el lugar canónico para consultar snapshots de auditoría; los historiales incrustados en otras páginas se reducen a un resumen contextual.
+- La paginación de Activity recorre todos los eventos filtrados sin truncar el historial, conserva filtros al cambiar de página y muestra el total encontrado.
 - Estado vacío y feedback usan los componentes compartidos.
 
 ## Navegación y jerarquía
