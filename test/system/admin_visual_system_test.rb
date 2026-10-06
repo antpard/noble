@@ -39,6 +39,9 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_selector "[data-admin-page-header] h1", text: "Wine catalog"
     assert_selector "form.admin-filter-bar"
     assert_selector "[data-admin-bulk-panel]"
+    assert_button "Apply to selected", disabled: true
+    find("[data-admin-wine-selection-target='checkbox']", match: :first).check
+    assert_button "Apply to selected", disabled: false
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
     assert_equal true, page.evaluate_script("getComputedStyle(document.body).backgroundColor != 'rgb(248, 243, 235)'")
     assert_equal true, page.evaluate_script("!['rgb(255, 255, 255)', 'rgb(255, 253, 249)'].includes(getComputedStyle(document.querySelector('[data-admin-wines] input.input')).backgroundColor)")

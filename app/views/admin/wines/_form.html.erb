@@ -1,13 +1,32 @@
-<div class="card max-w-3xl bg-base-100 shadow">
-<%= form_with model: [:admin, wine], url: wine.persisted? ? admin_wine_path(wine.id) : admin_wines_path, html: { class: "card-body space-y-4" } do |form| %>
-  <% if wine.errors.any? %><div class="alert alert-error" data-admin-form-errors role="alert"><%= wine.errors.full_messages.to_sentence %></div><% end %>
-  <div class="grid gap-4 md:grid-cols-2">
-  <% %i[name producer slug region country vintage price_cents tasting_notes pairing occasion visual_tone].each do |field| %>
-    <fieldset class="fieldset"><%= form.label field, field.to_s.humanize, class: "fieldset-legend" %><%= form.text_field field, class: "input input-bordered !bg-base-100 !text-base-content w-full" %></fieldset>
-  <% end %>
-  <fieldset class="fieldset"><%= form.label :stock, "Stock", class: "fieldset-legend" %><%= form.number_field :stock, min: 0, class: "input input-bordered !bg-base-100 !text-base-content w-full" %></fieldset>
-  <fieldset class="fieldset"><%= form.label :wine_type, "Wine type", class: "fieldset-legend" %><%= form.select :wine_type, Wine::TYPES, {}, class: "select select-bordered !bg-base-100 !text-base-content w-full" %></fieldset>
-  </div>
-  <%= form.submit(wine.persisted? ? "Update wine" : "Create wine", class: "btn btn-primary") %>
+<%= form_with model: [:admin, wine], url: wine.persisted? ? admin_wine_path(wine.id) : admin_wines_path, html: { class: "grid gap-4" } do |form| %>
+  <% if wine.errors.any? %><div class="alert alert-error" data-admin-form-errors role="alert"><span><%= wine.errors.full_messages.to_sentence %></span></div><% end %>
+  <section class="card bg-base-100 shadow">
+    <div class="card-body">
+      <h2 class="card-title">Wine details</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <% %i[name producer slug region country vintage price_cents].each do |field| %>
+          <fieldset class="fieldset"><%= form.label field, field.to_s.humanize, class: "fieldset-legend" %><%= form.text_field field, class: "input input-bordered w-full" %></fieldset>
+        <% end %>
+        <fieldset class="fieldset"><%= form.label :wine_type, "Wine type", class: "fieldset-legend" %><%= form.select :wine_type, Wine::TYPES, {}, class: "select select-bordered w-full" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :visual_tone, "Visual tone", class: "fieldset-legend" %><%= form.text_field :visual_tone, class: "input input-bordered w-full" %></fieldset>
+      </div>
+    </div>
+  </section>
+  <section class="card bg-base-100 shadow">
+    <div class="card-body">
+      <h2 class="card-title">Tasting and pairing</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <fieldset class="fieldset md:col-span-2"><%= form.label :tasting_notes, class: "fieldset-legend" %><%= form.text_area :tasting_notes, class: "textarea textarea-bordered w-full" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :pairing, class: "fieldset-legend" %><%= form.text_field :pairing, class: "input input-bordered w-full" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :occasion, class: "fieldset-legend" %><%= form.text_field :occasion, class: "input input-bordered w-full" %></fieldset>
+      </div>
+    </div>
+  </section>
+  <section class="card bg-base-100 shadow">
+    <div class="card-body">
+      <h2 class="card-title">Inventory</h2>
+      <fieldset class="fieldset"><%= form.label :stock, "Stock quantity", class: "fieldset-legend" %><%= form.number_field :stock, min: 0, class: "input input-bordered w-full" %></fieldset>
+      <div class="card-actions justify-end"><%= form.submit(wine.persisted? ? "Update wine" : "Create wine", class: "btn btn-primary") %></div>
+    </div>
+  </section>
 <% end %>
-</div>

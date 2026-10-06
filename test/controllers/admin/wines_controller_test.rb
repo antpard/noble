@@ -11,10 +11,13 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "form.admin-filter-bar"
     assert_select "[data-admin-status-badge]"
     assert_select "[data-admin-bulk-panel]"
+    assert_select "form.admin-filter-bar + form[data-admin-bulk-panel]", count: 1
     assert_select "form input.input, form select.select"
     assert_select "form .btn"
+    assert_select "[data-admin-page-header] a[href='#{admin_wines_path}']", count: 0
     assert_select "[data-admin-wine-row]", count: 1
     assert_select "[data-admin-wine-row]", text: /Crianza de la Tierra/
+    assert_select "[data-admin-wine-row] [data-admin-stock-badge]", text: "3 in stock", count: 1
   end
 
   test "admin catalog distinguishes a search with no results" do
@@ -135,7 +138,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     wine = wines(:rioja)
 
     get edit_admin_wine_path(wine.id)
-    assert_select "input[name='wine[stock]'][value='3']"
+    assert_select "input[name='wine[stock]'][value='3']", count: 1
 
     patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(stock: 8) }
 

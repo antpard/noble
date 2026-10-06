@@ -1,29 +1,40 @@
 <%= render "admin/page_header", title: "Wine catalog", actions: link_to("Add wine", new_admin_wine_path, class: "btn btn-primary") %>
-<div class="space-y-4" data-admin-wines>
-  <%= form_with url: admin_wines_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
-    <%= form.label :q, "Search wines", class: "sr-only" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered !bg-base-100 !text-base-content w-full xl:col-span-2" %>
-    <%= form.label :status, "Visibility", class: "sr-only" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
-    <%= form.label :stock_status, "Stock", class: "sr-only" %><%= form.select :stock_status, [["All stock", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
-    <%= form.submit "Filter", class: "btn btn-primary" %><%= link_to "Clear", admin_wines_path, class: "btn btn-ghost" if params.values_at(:q, :status, :stock_status).any?(&:present?) %>
+<div class="space-y-4" data-admin-wines data-controller="admin-wine-selection">
+  <%= form_with url: admin_wines_path, method: :get, class: "admin-filter-bar card bg-base-100 shadow", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
+    <div class="card-body grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <fieldset class="fieldset"><%= form.label :q, "Search wines", class: "fieldset-legend" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :status, "Visibility", class: "fieldset-legend" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "select select-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :stock_status, "Stock", class: "fieldset-legend" %><%= form.select :stock_status, [["All stock", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "select select-bordered w-full" %></fieldset>
+      <div class="flex flex-wrap items-end gap-2"><%= form.submit "Filter", class: "btn btn-primary" %><%= link_to "Clear", admin_wines_path, class: "btn btn-ghost" if params.values_at(:q, :status, :stock_status).any?(&:present?) %></div>
+    </div>
   <% end %>
-  <%= form_with url: bulk_update_admin_wines_path, method: :patch, id: "bulk-wines-form", class: "card flex flex-col gap-3 bg-base-100 p-4 shadow md:flex-row md:items-center", data: { admin_bulk_panel: true, turbo_confirm: "Apply this action to the selected wines?" } do |form| %>
-    <%= form.label :bulk_action, "Bulk action", class: "label" %>
-    <%= form.select :bulk_action, [["Choose action", ""], ["Publish", "publish"], ["Hide", "hide"], ["Set stock", "set_stock"]], {}, class: "select select-bordered" %>
-    <%= form.label :stock, "Stock quantity", class: "label" %>
-    <%= form.number_field :stock, min: 0, class: "input input-bordered !bg-base-100 !text-base-content", placeholder: "Stock quantity" %>
-    <%= form.submit "Apply to selected", class: "btn btn-neutral" %>
+  <%= form_with url: bulk_update_admin_wines_path, method: :patch, id: "bulk-wines-form", class: "card bg-base-100 shadow", data: { admin_bulk_panel: true, turbo_confirm: "Apply this action to the selected wines?" } do |form| %>
+    <div class="card-body flex flex-col gap-4 md:flex-row md:items-end">
+      <fieldset class="fieldset"><%= form.label :bulk_action, "Bulk action", class: "fieldset-legend" %><%= form.select :bulk_action, [["Choose action", ""], ["Publish", "publish"], ["Hide", "hide"], ["Set stock", "set_stock"]], {}, class: "select select-bordered" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :stock, "Stock quantity", class: "fieldset-legend" %><%= form.number_field :stock, min: 0, class: "input input-bordered", placeholder: "Stock quantity" %></fieldset>
+      <%= form.submit "Apply to selected", class: "btn btn-neutral", disabled: true, data: { admin_wine_selection_target: "submit" } %>
+    </div>
   <% end %>
   <% if @wines.any? %>
-  <div class="card overflow-hidden bg-base-100 shadow" data-admin-list>
-    <% @wines.each do |wine| %>
-      <article class="flex flex-wrap items-center gap-4 border-t border-base-300 p-4 first:border-t-0" data-admin-wine-row>
-        <div><%= check_box_tag "wine_ids[]", wine.id, false, form: "bulk-wines-form", class: "checkbox", aria: { label: "Select #{wine.name}" } %></div>
-        <div class="min-w-0 flex-1"><h2 class="font-semibold"><%= wine.name %></h2><p class="text-sm text-base-content/70"><%= wine.producer %> · <%= wine.region %> · <%= number_to_currency(wine.price, unit: "€") %> · <%= wine.stock %> in stock</p></div>
-        <div class="flex flex-wrap gap-2"><%= render "admin/status_badge", label: (wine.active? ? "Active" : "Hidden"), tone: (wine.active? ? "success" : "neutral") %><%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : wine.low_stock? ? "Low stock" : "In stock"), tone: (wine.stock.zero? ? "danger" : wine.low_stock? ? "warning" : "success") %></div>
-        <div class="flex flex-wrap gap-2"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "btn btn-outline btn-sm" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "btn btn-neutral btn-sm") %></div>
-      </article>
-    <% end %>
-  </div>
+    <div class="card overflow-hidden bg-base-100 shadow" data-admin-list>
+      <ul class="list">
+        <% @wines.each do |wine| %>
+          <li class="list-row flex flex-wrap items-center gap-4" data-admin-wine-row>
+            <%= check_box_tag "wine_ids[]", wine.id, false, form: "bulk-wines-form", class: "checkbox", data: { action: "change->admin-wine-selection#update", admin_wine_selection_target: "checkbox" }, aria: { label: "Select #{wine.name}" } %>
+            <div class="min-w-0 flex-1">
+              <h2 class="list-col-title"><%= wine.name %></h2>
+              <div><%= [ wine.producer, wine.region, wine.vintage ].compact_blank.join(" · ") %></div>
+              <div><%= number_to_currency(wine.price, unit: "€") %></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <%= render "admin/status_badge", label: (wine.active? ? "Active" : "Hidden"), tone: (wine.active? ? "success" : "neutral") %>
+              <span class="badge <%= wine.stock.zero? ? "badge-error" : wine.low_stock? ? "badge-warning" : "badge-success" %>" data-admin-stock-badge><%= wine.stock.zero? ? "Out of stock" : "#{wine.stock} in stock" %></span>
+            </div>
+            <div class="flex flex-wrap gap-2"><%= link_to "Edit", edit_admin_wine_path(wine.id), class: "btn btn-outline btn-sm" %><%= button_to(wine.active? ? "Hide" : "Publish", toggle_visibility_admin_wine_path(wine.id), method: :patch, class: "btn btn-neutral btn-sm") %></div>
+          </li>
+        <% end %>
+      </ul>
+    </div>
   <% else %>
     <%= render "admin/empty_state", title: "No wines found", message: "Try changing the search or filters." %>
   <% end %>
