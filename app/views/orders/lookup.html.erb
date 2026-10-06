@@ -1,23 +1,12 @@
 <% content_for :title, "Find your order — Noble" %>
-
-<section class="checkout shell">
-  <div class="page-heading">
-    <p class="eyebrow">Order lookup</p>
-    <h1>Find your order.</h1>
-    <p>Enter the reference from your Noble confirmation.</p>
-  </div>
-  <p class="muted" data-order-reference-help>References look like NBL-ABC123.</p>
-
-  <div class="form-panel">
-    <%= form_with url: order_lookup_path, method: :get, class: "checkout-form", html: (@lookup_error ? { aria: { describedby: "order-lookup-error" } } : {}), local: true do |form| %>
-      <% if @lookup_error %>
-        <div id="order-lookup-error" class="form-errors" data-order-lookup-error role="alert"><%= @lookup_error %></div>
-      <% end %>
-      <div class="form-field">
-        <%= form.label :reference, "Order reference" %>
-        <%= form.text_field :reference, value: @reference, class: "input", placeholder: "NBL-ABC123", autocomplete: "off" %>
-      </div>
-      <%= form.submit "Find order", class: "button button--primary" %>
+<section class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+  <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Order lookup</p><h1 class="mt-2 text-4xl font-semibold">Find your order.</h1><p class="mt-3 text-base-content/70">Enter the reference from your Noble confirmation.</p>
+  <p class="mt-6 text-sm text-base-content/70" data-order-reference-help>References look like NBL-ABC123.</p>
+  <div class="card mt-3 bg-base-100 shadow"><div class="card-body">
+    <%= form_with url: order_lookup_path, method: :get, class: "space-y-4", html: (@lookup_error ? { aria: { describedby: "order-lookup-error" } } : {}), local: true do |form| %>
+      <% if @lookup_error %><div id="order-lookup-error" class="alert alert-error" data-order-lookup-error role="alert"><span><%= @lookup_error %></span></div><% end %>
+      <fieldset class="fieldset"><%= form.label :reference, "Order reference", class: "fieldset-legend" %><%= form.text_field :reference, value: @reference, class: "input input-bordered w-full", placeholder: "NBL-ABC123", autocomplete: "off" %></fieldset>
+      <%= form.submit "Find order", class: "btn btn-primary" %>
     <% end %>
-  </div>
+  </div></div>
 </section>

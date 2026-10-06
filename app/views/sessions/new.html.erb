@@ -1,26 +1,26 @@
-<section class="auth-shell shell">
-  <div class="auth-card">
-    <p class="auth-card__eyebrow">Welcome back</p>
+<section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
+  <div class="card card-body w-full max-w-lg bg-base-100 shadow">
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Welcome back</p>
     <h1>Come back to the table</h1>
-    <p class="auth-card__intro">Sign in to keep your orders close and pick up where you left off.</p>
+    <p class="text-base-content/70">Sign in to keep your orders close and pick up where you left off.</p>
 
-    <%= form_with url: session_url, class: "auth-form" do |form| %>
-      <div class="auth-form__field">
-        <%= form.label :email_address, "Email address" %>
+    <%= form_with url: session_url, class: "space-y-4" do |form| %>
+      <fieldset class="fieldset">
+        <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
         <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input" %>
-      </div>
+      </fieldset>
 
-      <div class="auth-form__field">
-        <div class="auth-form__label-row">
-          <%= form.label :password, "Password" %>
-          <%= link_to "Forgot password?", new_password_path, class: "auth-form__help" %>
+      <fieldset class="fieldset">
+        <div class="flex items-center justify-between gap-3">
+          <%= form.label :password, "Password", class: "fieldset-legend" %>
+          <%= link_to "Forgot password?", new_password_path, class: "link link-primary text-sm" %>
         </div>
         <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Your password", maxlength: 72, class: "input" %>
-      </div>
+      </fieldset>
 
-      <%= form.submit "Sign in", class: "button button--primary auth-form__submit" %>
+      <%= form.submit "Sign in", class: "btn btn-primary w-full" %>
     <% end %>
 
-    <p class="auth-card__footer">New to Noble? <%= link_to "Create an account", new_user_path, class: "text-link" %>.</p>
+    <p class="mt-6 text-center text-sm text-base-content/70">New to Noble? <%= link_to "Create an account", new_user_path, class: "link link-primary" %>.</p>
   </div>
 </section>

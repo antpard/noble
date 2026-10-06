@@ -1,0 +1,4 @@
+<%= link_to cart_path, id: "cart_count", class: "btn btn-outline btn-sm gap-2", aria: { label: "Cart, #{count} #{count == 1 ? "item" : "items"}" } do %>
+  <span>Cart</span>
+  <span class="badge badge-primary badge-sm" aria-hidden="true"><%= count %></span>
+<% end %>

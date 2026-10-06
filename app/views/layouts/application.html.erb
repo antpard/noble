@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="autumn">
   <head>
     <title><%= content_for(:title) || "Noble — wines for the table" %></title>
     <meta name="description" content="<%= content_for(:meta_description).presence || "A considered collection of expressive wines for long lunches, late dinners, and good company." %>">
@@ -24,21 +24,30 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body<%= ' data-theme="autumn"' if controller_path.start_with?("admin/") %>>
+  <body>
+    <a class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50" href="#main-content">Skip to content</a>
     <%= render "shared/site_header" %>
-    <% if flash[:alert] %>
-      <% admin_feedback = authenticated? && Current.user&.admin? %>
-      <div class="flash shell<%= " alert alert-error mx-auto mt-4 w-full max-w-6xl" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="alert"><%= flash[:alert] %></div>
-    <% elsif flash[:notice] %>
-      <% admin_feedback = authenticated? && Current.user&.admin? %>
-      <div class="flash shell<%= " alert alert-success mx-auto mt-4 w-full max-w-6xl" if admin_feedback %>" data-admin-feedback="<%= admin_feedback %>" role="status"><%= flash[:notice] %></div>
-    <% end %>
-    <main><%= yield %></main>
-    <footer class="site-footer"><div class="shell"><span class="brand"><span class="brand__mark">N</span> Noble</span><span>Good bottles for good company.</span></div></footer>
+    <div id="storefront_feedback" class="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8" aria-live="polite" aria-atomic="true">
+      <% if flash[:alert] %>
+        <div class="alert alert-error" role="alert"><span><%= flash[:alert] %></span></div>
+      <% elsif flash[:notice] %>
+        <div class="alert alert-success" role="status"><span><%= flash[:notice] %></span></div>
+      <% end %>
+    </div>
+    <main id="main-content" tabindex="-1"><%= yield %></main>
+    <footer class="footer footer-horizontal mt-16 border-t border-base-300 px-4 py-8 sm:px-6 lg:px-8">
+      <div class="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <%= link_to root_path, class: "flex items-center gap-3 font-serif text-2xl font-semibold tracking-tight", aria: { label: "Noble home" } do %>
+          <span class="grid size-9 place-items-center rounded-full bg-primary text-primary-content" aria-hidden="true">N</span>
+          <span>Noble</span>
+        <% end %>
+        <p class="mb-0 text-sm text-base-content/70">Good bottles for good company.</p>
+      </div>
+    </footer>
   </body>
 </html>

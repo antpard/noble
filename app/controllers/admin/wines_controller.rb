@@ -142,7 +142,7 @@ module Admin
     end
 
     def wine_params
-      params.expect(wine: %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone])
+      params.expect(wine: %i[name producer slug wine_type region country vintage price_cents stock tasting_notes pairing occasion visual_tone photo])
     end
 
     def stock_params

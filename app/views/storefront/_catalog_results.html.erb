@@ -1,0 +1,11 @@
+<div aria-live="polite" aria-atomic="true" class="mb-4 flex items-center justify-between gap-4">
+  <p class="text-sm text-base-content/70"><strong class="text-base-content"><%= @wines.size %></strong> <%= @wines.size == 1 ? "bottle" : "bottles" %> to explore</p>
+  <% if @wines.any? %><p class="text-sm text-base-content/60">Showing <%= @selected_availability == "all" ? "all bottles" : "available bottles" %></p><% end %>
+</div>
+<% if @wines.any? %>
+  <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+    <%= render partial: "shared/wine_card", collection: @wines, as: :wine %>
+  </div>
+<% else %>
+  <%= render "shared/empty_state", title: "No bottles match those filters", description: "Try another style, region, or price range to find your next bottle.", action_path: wines_path, action_label: "Clear filters" %>
+<% end %>

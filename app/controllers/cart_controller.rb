@@ -18,7 +18,10 @@ class CartController < ApplicationController
     @cart.add(wine, quantity)
     persist_cart
     FunnelEvent.track("cart_item_added")
-    redirect_to cart_path, notice: "Bottle added to your table."
+    respond_to do |format|
+      format.html { redirect_to cart_path, notice: "Bottle added to your table." }
+      format.turbo_stream { flash.now[:notice] = "Bottle added to your table."; prepare_cart_stream; render :update }
+    end
   end
 
   def update
@@ -31,14 +34,20 @@ class CartController < ApplicationController
     @cart.update(wine, quantity)
     persist_cart
     notice = quantity > wine.stock ? "Only #{wine.stock} available; quantity adjusted." : "Your table has been updated."
-    redirect_to cart_path, notice: notice
+    respond_to do |format|
+      format.html { redirect_to cart_path, notice: }
+      format.turbo_stream { flash.now[:notice] = notice; prepare_cart_stream; render :update }
+    end
   end
 
   def remove
     wine = find_wine
     @cart.remove(wine) if wine
     persist_cart
-    redirect_to cart_path
+    respond_to do |format|
+      format.html { redirect_to cart_path, notice: "Bottle removed from your table." }
+      format.turbo_stream { flash.now[:notice] = "Bottle removed from your table."; prepare_cart_stream; render :update }
+    end
   end
 
   private
@@ -53,6 +62,10 @@ class CartController < ApplicationController
 
   def persist_cart
     session["cart"] = @cart.state["cart"]
+  end
+
+  def prepare_cart_stream
+    @unavailable_items = @cart.unavailable_items
   end
 
   def find_wine

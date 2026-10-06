@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title desc">
+  <title id="title">Wine bottle illustration</title>
+  <desc id="desc">A simple bottle silhouette on a warm autumn background.</desc>
+  <rect width="600" height="800" fill="#eee2d0"/>
+  <path d="M260 118h80v110c0 36 72 62 72 142v310c0 26-20 46-46 46H234c-26 0-46-20-46-46V370c0-80 72-106 72-142z" fill="#315344"/>
+  <path d="M252 130h96v62h-96z" fill="#873e36"/>
+  <path d="M208 406h184v145H208z" fill="#f8f1e7"/>
+  <path d="M240 454h120M252 482h96" stroke="#b99b73" stroke-width="8" stroke-linecap="round"/>
+</svg>

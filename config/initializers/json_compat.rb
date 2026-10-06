@@ -3,6 +3,7 @@
 module NobleJsonCompat
   def parse(source, options = nil, **keywords)
     options = (options || {}).merge(keywords)
+    options.delete(:escape)
     super(source, **options)
   end
 end

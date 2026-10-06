@@ -1,17 +1,16 @@
-<article class="wine-card" data-wine-card data-availability="<%= wine.stock.positive? ? "available" : "unavailable" %>">
-  <div class="wine-card__visual wine-card__visual--<%= wine.visual_tone %>">
-    <span class="wine-card__type"><%= wine.wine_type %></span>
-    <span class="bottle-placeholder" aria-hidden="true"></span>
-  </div>
-  <div class="wine-card__body">
-    <div>
-      <p class="eyebrow"><%= wine.region %> · <%= wine.vintage %></p>
-      <h3><%= link_to wine.name, wine_path(wine) %></h3>
-      <p class="muted"><%= wine.producer %></p>
-      <small class="wine-card__occasion"><%= wine.occasion %></small>
-      <small class="wine-card__availability wine-card__availability--<%= wine.stock.positive? ? "available" : "unavailable" %>"><%= wine.availability_label %></small>
-      <%= link_to "View bottle", wine_path(wine), class: "button button--secondary wine-card__cta", aria: { label: "View #{wine.name}" } %>
+<article class="card bg-base-100 shadow-sm transition-shadow hover:shadow-md">
+  <%= link_to wine_path(wine), class: "block", aria: { label: "View #{wine.name}" }, data: { turbo_frame: "_top" } do %>
+    <figure class="aspect-[4/5] overflow-hidden bg-base-200">
+      <%= image_tag wine.photo_or_fallback, alt: "#{wine.name} bottle", class: "h-full w-full object-cover", loading: "lazy" %>
+    </figure>
+  <% end %>
+  <div class="card-body gap-2 p-4 sm:p-5">
+    <p class="text-xs font-semibold uppercase tracking-[.12em] text-secondary"><%= wine.region %> · <%= wine.vintage %></p>
+    <h2 class="card-title text-lg"><%= link_to wine.name, wine_path(wine), class: "link-hover", data: { turbo_frame: "_top" } %></h2>
+    <p class="text-sm text-base-content/70"><%= wine.producer %> · <%= wine.wine_type %></p>
+    <div class="mt-2 flex items-center justify-between gap-2">
+      <strong class="text-lg"><%= number_to_currency(wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
+      <span class="badge <%= wine.stock.positive? ? "badge-success badge-outline" : "badge-error badge-outline" %>"><%= wine.availability_label %></span>
     </div>
-    <strong class="price"><%= number_to_currency(wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>
   </div>
 </article>

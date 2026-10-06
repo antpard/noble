@@ -1,0 +1,3 @@
+<%= turbo_stream.update "cart_contents", partial: "cart/items" %>
+<%= turbo_stream.replace "cart_count", partial: "shared/cart_count", locals: { count: @cart.total_quantity } %>
+<%= turbo_stream.update "storefront_feedback" do %><div class="alert alert-success" role="status"><span><%= flash[:notice] %></span></div><% end %>

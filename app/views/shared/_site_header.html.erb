@@ -1,33 +1,40 @@
-<header class="site-header">
-  <div class="shell site-header__inner" data-controller="mobile-nav">
-    <%= link_to root_path, class: "brand", aria: { label: "Noble home" } do %>
-      <span class="brand__mark">N</span>
-      <span>Noble</span>
-    <% end %>
-    <button type="button" class="mobile-nav-toggle" data-mobile-nav-target="toggle" data-mobile-nav-toggle data-action="click->mobile-nav#toggle" aria-expanded="false" aria-controls="primary-navigation">
-      <span data-mobile-nav-target="label">Menu</span>
-    </button>
-    <nav id="primary-navigation" class="site-nav" data-mobile-nav-target="menu" aria-label="Primary navigation">
-      <div class="site-nav__links">
-        <%= link_to "Shop wines", wines_path, class: "site-nav__link #{"site-nav__link--active" if current_page?(wines_path)}", aria: ({ current: "page" } if current_page?(wines_path)) %>
-        <%= link_to "Our table", "#our-table", class: "site-nav__link site-nav__link--muted" %>
-      </div>
+<header class="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
+  <div class="navbar mx-auto min-h-16 max-w-7xl px-4 sm:px-6 lg:px-8" data-controller="mobile-nav">
+    <div class="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <%= link_to root_path, class: "flex items-center gap-3 font-serif text-2xl font-semibold tracking-tight", aria: { label: "Noble home" } do %>
+        <span class="grid size-9 place-items-center rounded-full bg-primary text-primary-content" aria-hidden="true">N</span>
+        <span>Noble</span>
+      <% end %>
 
-      <div class="site-nav__actions">
+    <nav id="primary-navigation" class="col-span-3 row-start-2 hidden w-full lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:block" data-mobile-nav-target="menu" aria-label="Primary navigation" data-action="keydown.esc->mobile-nav#closeOnEscape">
+      <ul class="menu menu-vertical w-full gap-1 px-0 lg:menu-horizontal lg:items-center lg:justify-center lg:gap-2 lg:px-2">
+        <li><%= link_to "Shop wines", wines_path, class: ("menu-active" if current_page?(wines_path)), aria: ({ current: "page" } if current_page?(wines_path)) %></li>
+        <li><%= link_to "Our table", root_path(anchor: "our-table") %></li>
         <% if authenticated? %>
-          <span class="site-nav__welcome">Hi, <%= Current.user.name.to_s.split.first %></span>
-          <%= link_to "Account", account_path, class: "site-nav__link site-nav__account" %>
-          <% if Current.user&.admin? %><%= link_to "Admin", admin_path, class: "site-nav__link site-nav__account" %><% end %>
-          <%= button_to "Sign out", session_path, method: :delete, class: "site-nav__link site-nav__link--button" %>
+          <li class="lg:hidden"><%= link_to "My account", account_path, aria: ({ current: "page" } if current_page?(account_path)) %></li>
+          <% if Current.user&.admin? %><li class="lg:hidden"><%= link_to "Admin", admin_path %></li><% end %>
+          <li class="lg:hidden"><%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost justify-start font-normal" %></li>
         <% else %>
-          <%= link_to "Sign in", new_session_path, class: "site-nav__link" %>
-          <%= link_to "Create account", new_user_path, class: "site-nav__link site-nav__account" %>
+          <li class="lg:hidden"><%= link_to "Sign in", new_session_path %></li>
+          <li class="lg:hidden"><%= link_to "Create account", new_user_path, class: "btn btn-primary mt-1" %></li>
         <% end %>
-        <% cart_count = Cart.new({ "cart" => (session["cart"] || {}).dup }).total_quantity %>
-        <%= link_to cart_path, class: "cart-link", aria: { label: "Cart, #{cart_count} #{cart_count == 1 ? "item" : "items"}" } do %>
-          Cart <span class="cart-link__count" aria-hidden="true"><%= cart_count %></span>
-        <% end %>
-      </div>
+      </ul>
     </nav>
+
+    <div class="col-start-3 row-start-1 flex items-center justify-self-end gap-2 lg:gap-3">
+      <% if authenticated? %>
+        <%= link_to "My account", account_path, class: "btn btn-ghost btn-sm hidden lg:inline-flex", aria: ({ current: "page" } if current_page?(account_path)) %>
+        <% if Current.user&.admin? %><%= link_to "Admin", admin_path, class: "btn btn-ghost btn-sm hidden lg:inline-flex" %><% end %>
+        <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost btn-sm hidden lg:inline-flex" %>
+      <% else %>
+        <%= link_to "Sign in", new_session_path, class: "btn btn-ghost btn-sm hidden lg:inline-flex" %>
+        <%= link_to "Create account", new_user_path, class: "btn btn-primary btn-sm hidden lg:inline-flex" %>
+      <% end %>
+      <%= render "shared/cart_count", count: cart_item_count %>
+      <button type="button" class="btn btn-square btn-ghost btn-sm hidden lg:hidden" data-mobile-nav-target="toggle" data-action="click->mobile-nav#toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    </div>
   </div>
 </header>

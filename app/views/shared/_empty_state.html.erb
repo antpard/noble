@@ -1,6 +1,10 @@
-<div class="empty-state" data-empty-catalog>
-  <span class="empty-state__glyph" aria-hidden="true">○</span>
-  <h2>No bottles found</h2>
-  <p>Try loosening your filters or searching for a different region, producer, or grape.</p>
-  <%= link_to "Reset selection", wines_path, class: "button button--secondary" %>
-</div>
+<section class="card card-border mx-auto my-8 w-full max-w-2xl bg-base-100" data-empty-catalog aria-labelledby="empty-catalog-title">
+  <div class="card-body items-start sm:items-center sm:text-center">
+    <p class="badge badge-outline">No matches</p>
+    <h2 class="card-title" id="empty-catalog-title"><%= local_assigns.fetch(:title, "No bottles found") %></h2>
+    <p><%= local_assigns.fetch(:description, "Try loosening your filters or searching for a different region, producer, or grape.") %></p>
+    <div class="card-actions mt-2">
+      <%= link_to local_assigns.fetch(:action_label, "Reset selection"), local_assigns.fetch(:action_path, wines_path), class: "btn btn-outline" %>
+    </div>
+  </div>
+</section>

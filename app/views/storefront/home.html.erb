@@ -1,38 +1,32 @@
 <% content_for :title, "Noble — wines for the table" %>
 <% content_for :meta_description, "A considered collection of expressive wines for long lunches, late dinners, and good company." %>
 
-<section class="hero shell">
-  <div class="hero__copy">
-    <p class="eyebrow">Small producers · Good company</p>
-    <h1>Wine with a little more <em>character.</em></h1>
-    <p class="hero__intro">A considered collection of bottles for long lunches, late dinners, and the stories in between.</p>
-    <%= link_to "Explore the collection", wines_path, class: "button button--primary" %>
-  </div>
-  <div class="hero__art" aria-label="A warm-toned wine bottle illustration" role="img">
-    <span class="hero__sun"></span>
-    <span class="hero__bottle"></span>
-    <span class="hero__leaf hero__leaf--one"></span>
-    <span class="hero__leaf hero__leaf--two"></span>
+<section class="hero min-h-[28rem] overflow-hidden bg-neutral text-neutral-content sm:min-h-[34rem]">
+  <div class="hero-content flex-col w-full max-w-7xl items-center justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row lg:py-16">
+    <div class="max-w-xl">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[.18em] text-primary-content">Small producers · Good company</p>
+      <h1 class="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Wine with a little more <em class="font-serif font-normal">character.</em></h1>
+      <p class="mt-5 max-w-lg text-lg leading-relaxed text-neutral-content/80">A considered collection of bottles for long lunches, late dinners, and the stories in between.</p>
+      <div class="mt-7"><%= link_to "Explore the collection", wines_path, class: "btn btn-primary" %></div>
+    </div>
+    <%= image_tag "storefront/table.png", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[4/3] w-full max-w-xl rounded-box object-cover shadow-2xl" %>
   </div>
 </section>
 
-<section class="section shell" id="our-table">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">The edit</p>
-      <h2>For tonight, or whenever it arrives.</h2>
-    </div>
-    <%= link_to "View all wines", wines_path, class: "text-link" %>
+<section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16" id="our-table">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">The edit</p><h2 class="mt-2 text-3xl font-semibold">For tonight, or whenever it arrives.</h2></div>
+    <%= link_to "View all wines", wines_path, class: "link link-primary font-semibold" %>
   </div>
-  <div class="wine-grid">
+  <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
     <%= render partial: "shared/wine_card", collection: @featured_wines, as: :wine %>
   </div>
 </section>
 
-<section class="story-band">
-  <div class="shell story-band__inner">
-    <p class="eyebrow">How we choose</p>
-    <h2>Honest bottles, made by people who care about the soil.</h2>
-    <p>We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p>
+<section class="bg-base-200 px-5 py-12 sm:px-8 sm:py-16">
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">How we choose</p>
+    <h2 class="mt-2 text-3xl font-semibold">Honest bottles, made by people who care about the soil.</h2>
+    <p class="mt-4 leading-relaxed text-base-content/75">We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p>
   </div>
 </section>

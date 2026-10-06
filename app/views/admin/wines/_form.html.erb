@@ -14,6 +14,22 @@
   </section>
   <section class="card bg-base-100 shadow">
     <div class="card-body">
+      <h2 class="card-title">Wine photograph</h2>
+      <p class="text-sm text-base-content/70">Upload a JPEG, PNG, or WebP image up to 10 MB.</p>
+      <fieldset class="fieldset">
+        <%= form.label :photo, "Bottle photo", class: "fieldset-legend" %>
+        <%= form.file_field :photo, accept: "image/jpeg,image/png,image/webp", class: "file-input file-input-bordered w-full" %>
+        <% if wine.errors[:photo].any? %><span class="text-sm text-error" role="alert"><%= wine.errors.full_messages_for(:photo).to_sentence %></span><% end %>
+      </fieldset>
+      <% if wine.photo.attached? %>
+        <div class="max-w-xs">
+          <%= image_tag wine.photo, alt: "Current bottle photo for #{wine.name}", class: "w-full rounded-box" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+  <section class="card bg-base-100 shadow">
+    <div class="card-body">
       <h2 class="card-title">Tasting and pairing</h2>
       <div class="grid gap-4 md:grid-cols-2">
         <fieldset class="fieldset md:col-span-2"><%= form.label :tasting_notes, class: "fieldset-legend" %><%= form.text_area :tasting_notes, class: "textarea textarea-bordered w-full" %></fieldset>

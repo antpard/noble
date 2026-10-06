@@ -1,39 +1,13 @@
-<div class="auth-shell">
-  <section class="auth-card" aria-labelledby="account-edit-heading">
-    <p class="auth-card__eyebrow">Your table</p>
-    <h1 id="account-edit-heading">Edit your details</h1>
-    <p class="auth-card__intro">Keep your contact details ready for your next order.</p>
-
-    <% if Current.user.errors.any? %>
-      <div class="form-errors" role="alert">
-        <h2>Please check the details below.</h2>
-        <ul>
-          <% Current.user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
+<section class="mx-auto flex min-h-[32rem] items-center justify-center px-5 py-12">
+  <div class="card card-body w-full max-w-lg bg-base-100 shadow" aria-labelledby="account-edit-heading">
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Your table</p><h1 id="account-edit-heading" class="text-3xl font-semibold">Edit your details</h1><p class="text-base-content/70">Keep your contact details ready for your next order.</p>
+    <% if Current.user.errors.any? %><div class="alert alert-error" role="alert"><div><strong>Please check the details below.</strong><ul><% Current.user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div></div><% end %>
+    <%= form_with model: Current.user, url: account_path, method: :patch, class: "space-y-4" do |form| %>
+      <fieldset class="fieldset"><%= form.label :name, "Name", class: "fieldset-legend" %><%= form.text_field :name, autocomplete: "name", required: true, class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :email_address, "Email address", class: "fieldset-legend" %><%= form.email_field :email_address, autocomplete: "email", required: true, class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :phone, "Phone", class: "fieldset-legend" %><%= form.telephone_field :phone, autocomplete: "tel", class: "input input-bordered w-full" %></fieldset>
+      <%= form.submit "Save changes", class: "btn btn-primary w-full" %>
     <% end %>
-
-    <%= form_with model: Current.user, url: account_path, method: :patch, class: "auth-form" do |form| %>
-      <div class="auth-form__field">
-        <%= form.label :name, "Name" %>
-        <%= form.text_field :name, autocomplete: "name", required: true, class: "input" %>
-      </div>
-
-      <div class="auth-form__field">
-        <%= form.label :email_address, "Email address" %>
-        <%= form.email_field :email_address, autocomplete: "email", required: true, class: "input" %>
-      </div>
-
-      <div class="auth-form__field">
-        <%= form.label :phone, "Phone" %>
-        <%= form.telephone_field :phone, autocomplete: "tel", class: "input" %>
-      </div>
-
-      <%= form.submit "Save changes", class: "button button--primary auth-form__submit" %>
-    <% end %>
-
-    <p class="auth-card__footer"><%= link_to "Back to account", account_path, class: "text-link" %></p>
-  </section>
-</div>
+    <p class="text-center text-sm text-base-content/70"><%= link_to "Back to account", account_path, class: "link link-primary" %></p>
+  </div>
+</section>

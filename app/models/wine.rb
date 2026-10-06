@@ -1,4 +1,5 @@
 class Wine < ApplicationRecord
+  has_one_attached :photo
   TYPES = %w[Red White Rosé Sparkling Orange].freeze
   SORTS = %w[name price_low price_high].freeze
   LOW_STOCK_THRESHOLD = 3
@@ -14,12 +15,17 @@ class Wine < ApplicationRecord
   validates :price_cents, numericality: { only_integer: true, greater_than: 0 }
   validates :stock, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :occasion, presence: true
+  validate :photo_is_supported_image
 
   def self.search(term)
     return all if term.blank?
 
     pattern = "%#{sanitize_sql_like(term.to_s.strip)}%"
     where("name ILIKE :pattern OR producer ILIKE :pattern OR slug ILIKE :pattern OR wine_type ILIKE :pattern OR region ILIKE :pattern OR country ILIKE :pattern", pattern:)
+  end
+
+  def photo_or_fallback
+    photo.attached? ? photo : "wines/fallback.svg"
   end
 
   def self.filter(type: nil, region: nil, price_max: nil, availability: "available", sort: "name")
@@ -71,5 +77,16 @@ class Wine < ApplicationRecord
       .where.not(id:)
       .where("region = :region OR wine_type = :wine_type", region:, wine_type:)
       .limit(3)
+  end
+
+  private
+
+  def photo_is_supported_image
+    return unless photo.attached?
+
+    unless photo.blob.content_type.in?(%w[image/jpeg image/png image/webp])
+      errors.add(:photo, "must be a JPEG, PNG, or WebP image")
+    end
+    errors.add(:photo, "must be 10 MB or smaller") if photo.blob.byte_size > 10.megabytes
   end
 end

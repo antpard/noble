@@ -1,19 +1,13 @@
-<section class="auth-shell shell">
-  <div class="auth-card">
-    <p class="auth-card__eyebrow">A fresh start</p>
+<section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
+  <div class="card card-body w-full max-w-lg bg-base-100 shadow">
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">A fresh start</p>
     <h1>Choose a new password</h1>
-    <p class="auth-card__intro">Make it memorable, and keep it just for you.</p>
+    <p class="text-base-content/70">Make it memorable, and keep it just for you.</p>
 
-    <%= form_with url: password_path(params[:token]), method: :put, class: "auth-form" do |form| %>
-      <div class="auth-form__field">
-        <%= form.label :password, "New password" %>
-        <%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", placeholder: "At least 8 characters", maxlength: 72, class: "input" %>
-      </div>
-      <div class="auth-form__field">
-        <%= form.label :password_confirmation, "Confirm password" %>
-        <%= form.password_field :password_confirmation, required: true, minlength: 8, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "input" %>
-      </div>
-      <%= form.submit "Save password", class: "button button--primary auth-form__submit" %>
+    <%= form_with url: password_path(params[:token]), method: :put, class: "space-y-4" do |form| %>
+      <fieldset class="fieldset"><%= form.label :password, "New password", class: "fieldset-legend" %><%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", placeholder: "At least 8 characters", maxlength: 72, class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :password_confirmation, "Confirm password", class: "fieldset-legend" %><%= form.password_field :password_confirmation, required: true, minlength: 8, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "input input-bordered w-full" %></fieldset>
+      <%= form.submit "Save password", class: "btn btn-primary w-full" %>
     <% end %>
   </div>
 </section>

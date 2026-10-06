@@ -2,7 +2,7 @@ class StorefrontController < ApplicationController
   allow_unauthenticated_access
 
   def home
-    @featured_wines = Wine.available.limit(4)
+    @featured_wines = Wine.with_attached_photo.available.limit(4)
   end
 
   def index
@@ -19,8 +19,12 @@ class StorefrontController < ApplicationController
     @wines = Wine.filter(
       type: @selected_type, region: @selected_region, price_max: @selected_price_max,
       availability: @selected_availability, sort: @selected_sort
-    ).search(@query)
+    ).search(@query).with_attached_photo
     region_scope = @selected_availability == "all" ? Wine.all : Wine.where("stock > 0")
     @regions = region_scope.distinct.order(:region).pluck(:region)
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 end

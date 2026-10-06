@@ -1,11 +1,11 @@
-<section class="auth-shell shell">
-  <div class="auth-card auth-card--wide">
-    <p class="auth-card__eyebrow">A place for your bottles</p>
+<section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
+  <div class="card card-body w-full max-w-2xl bg-base-100 shadow">
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">A place for your bottles</p>
     <h1>Make yourself at home</h1>
-    <p class="auth-card__intro">Create an account to keep your orders together and return to the bottles you love.</p>
+    <p class="text-base-content/70">Create an account to keep your orders together and return to the bottles you love.</p>
 
   <% if @user.errors.any? %>
-    <div id="registration-errors" role="alert" class="form-errors" aria-labelledby="registration-errors-title">
+    <div id="registration-errors" role="alert" class="alert alert-error" aria-labelledby="registration-errors-title">
       <h2 id="registration-errors-title" class="font-medium"><%= pluralize(@user.errors.count, "error") %> prevented your account from being created</h2>
       <ul class="mt-2 list-disc pl-5">
         <% @user.errors.full_messages.each do |message| %>
@@ -15,31 +15,25 @@
     </div>
   <% end %>
 
-  <%= form_with model: @user, url: users_path, class: "auth-form", aria: { describedby: ("registration-errors" if @user.errors.any?) } do |form| %>
-    <div class="auth-form__field">
-      <%= form.label :name, "Name" %>
-      <%= form.text_field :name, required: true, autocomplete: "name", placeholder: "Your name", class: "input" %>
+  <%= form_with model: @user, url: users_path, class: "space-y-4", aria: { describedby: ("registration-errors" if @user.errors.any?) } do |form| %>
+    <fieldset class="fieldset">
+      <%= form.label :name, "Name", class: "fieldset-legend" %>
+      <%= form.text_field :name, required: true, autocomplete: "name", placeholder: "Your name", class: "input input-bordered w-full" %>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
+      <%= form.email_field :email_address, required: true, autocomplete: "email", placeholder: "you@example.com", class: "input input-bordered w-full" %>
+    </fieldset>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      <fieldset class="fieldset"><%= form.label :password, "Password", class: "fieldset-legend" %><%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "At least 8 characters", class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :password_confirmation, "Confirm password", class: "fieldset-legend" %><%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Repeat your password", class: "input input-bordered w-full" %></fieldset>
     </div>
 
-    <div class="auth-form__field">
-      <%= form.label :email_address, "Email address" %>
-      <%= form.email_field :email_address, required: true, autocomplete: "email", placeholder: "you@example.com", class: "input" %>
-    </div>
-
-    <div class="auth-form__row">
-      <div class="auth-form__field">
-        <%= form.label :password, "Password" %>
-        <%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "At least 8 characters", class: "input" %>
-      </div>
-      <div class="auth-form__field">
-        <%= form.label :password_confirmation, "Confirm password" %>
-        <%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Repeat your password", class: "input" %>
-      </div>
-    </div>
-
-    <%= form.submit "Create account", class: "button button--primary auth-form__submit" %>
+    <%= form.submit "Create account", class: "btn btn-primary w-full" %>
   <% end %>
 
-  <p class="auth-card__footer">Already have an account? <%= link_to "Sign in", new_session_path, class: "text-link" %>.</p>
+  <p class="mt-6 text-center text-sm text-base-content/70">Already have an account? <%= link_to "Sign in", new_session_path, class: "link link-primary" %>.</p>
   </div>
 </section>

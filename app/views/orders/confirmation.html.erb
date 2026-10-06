@@ -1,31 +1,22 @@
 <% content_for :title, "Order confirmed — Noble" %>
-
-<section class="confirmation shell" data-order-confirmation>
-  <div class="confirmation__mark" aria-hidden="true">✓</div>
-  <p class="eyebrow">Thank you for choosing well</p>
-  <h1>Order confirmed.</h1>
-  <p class="confirmation__intro">Your bottles are being gathered with care. This is a simulated order for the Noble mockup.</p>
-  <p class="confirmation__intro confirmation__status-message" data-order-status-message role="status"><%= @order.status_message %></p>
-  <div class="confirmation__card">
-    <div class="confirmation__header" data-order-reference><span>Order reference<small>Keep this reference to check your order later.</small></span><strong><%= @order.reference %></strong></div>
-    <div class="confirmation__status" data-order-status><span>Current status</span><strong><%= @order.status_label %></strong></div>
-    <ol class="order-status-timeline" data-order-status-timeline aria-label="Order status">
-      <% current_index = Order::STATUSES.index(@order.status) || 0 %>
-      <% Order::STATUSES.each_with_index do |status, index| %>
-        <li class="<%= "is-complete" if index < current_index %> <%= "is-current" if index == current_index %>"<%= " aria-current=\"step\"" if index == current_index %>>
-          <span class="order-status-timeline__marker"><%= index + 1 %></span>
-          <span><%= Order::STATUS_LABELS.fetch(status) %></span>
-        </li>
+<section class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14" data-order-confirmation>
+  <div class="card bg-base-100 shadow"><div class="card-body p-5 sm:p-8">
+    <p class="badge badge-success badge-outline">Order confirmed</p><h1 class="mt-2 text-4xl font-semibold">Thank you for choosing well.</h1>
+    <p>Your bottles are being gathered with care. This is a simulated order for the Noble mockup.</p>
+    <p class="alert alert-info mt-2" data-order-status-message role="status"><span><%= @order.status_message %></span></p>
+    <div class="mt-4 flex flex-wrap justify-between gap-2 rounded-box bg-base-200 p-4" data-order-reference><span><strong class="block">Order reference</strong><small>Keep this reference to check your order later.</small></span><strong class="text-lg"><%= @order.reference %></strong></div>
+    <div class="mt-4 flex justify-between gap-4"><span>Current status</span><strong data-order-status><%= @order.status_label %></strong></div>
+    <ul class="steps steps-horizontal my-4 w-full" data-order-status-timeline aria-label="Order status">
+      <% current_index = Order::STATUSES.index(@order.status) || 0 %><% Order::STATUSES.each_with_index do |status, index| %>
+        <li class="step <%= "step-primary" if index <= current_index %> text-xs"<%= " aria-current=step" if index == current_index %>><%= Order::STATUS_LABELS.fetch(status) %></li>
       <% end %>
-    </ol>
-    <div class="confirmation__items"><% @order.items.each do |item| %><div><span><%= item.quantity %> × <%= item.name %><small><%= item.producer %></small></span><strong><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div><% end %></div>
-    <div class="confirmation__header"><span>Subtotal</span><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
-    <div class="confirmation__header"><span>Delivery</span><strong><%= @order.delivery_label %></strong></div>
-    <div class="confirmation__header"><span>Delivery for</span><strong><%= @order.name %><br><%= @order.city %></strong></div>
-  </div>
-  <%= link_to "Return to the collection", wines_path, class: "button button--primary" %>
-  <div data-order-follow-up>
-    <%= link_to "Check your order later", order_lookup_path, class: "button button--secondary" %>
-    <%= link_to "Find another order", order_lookup_path, class: "text-link" %>
-  </div>
+    </ul>
+    <div class="divide-y divide-base-300 border-y border-base-300">
+      <% @order.items.each do |item| %><div class="flex justify-between gap-4 py-3"><span><%= item.quantity %> × <%= item.name %><small class="block text-base-content/70"><%= item.producer %></small></span><strong><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div><% end %>
+      <div class="flex justify-between py-3"><span>Subtotal</span><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
+      <div class="flex justify-between py-3"><span>Delivery</span><strong><%= @order.delivery_label %></strong></div>
+      <div class="flex justify-between py-3"><span>Delivery for</span><strong><%= @order.name %>, <%= @order.city %></strong></div>
+    </div>
+    <div class="card-actions mt-5 flex-col sm:flex-row"><%= link_to "Return to the collection", wines_path, class: "btn btn-primary" %><%= link_to "Check your order later", order_lookup_path, class: "btn btn-outline" %></div>
+  </div></div>
 </section>

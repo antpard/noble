@@ -19,4 +19,26 @@ wines = [
   { name: "Quiet Geometry", producer: "Field Notes", slug: "quiet-geometry", wine_type: "Orange", region: "Styria", country: "Austria", vintage: 2021, price_cents: 3600, stock: 5, tasting_notes: "Dried apricot, chamomile, and gentle tannin.", pairing: "Spiced lentils and hard cheese", occasion: "An adventurous table", visual_tone: "ochre" }
 ]
 
-wines.each { |attributes| Wine.find_or_initialize_by(slug: attributes[:slug]).tap { |wine| wine.update!(attributes) } }
+photo_files = {
+  "crianza-de-la-tierra" => "crianza-de-la-tierra.png",
+  "limestone-current" => "limestone-current.png",
+  "sunset-on-the-terrace" => "sunset-on-the-terrace.png",
+  "midnight-petal" => "midnight-petal.png",
+  "nocturne-orange" => "nocturne-orange.png",
+  "granite-and-smoke" => "granite-and-smoke.png",
+  "alba-meadow" => "alba-meadow.png",
+  "quiet-geometry" => "quiet-geometry.png"
+}
+
+wines.each do |attributes|
+  wine = Wine.find_or_initialize_by(slug: attributes[:slug])
+  wine.update!(attributes)
+  if wine.photo.attached?
+    next if wine.photo.blob.service.exist?(wine.photo.blob.key)
+
+    wine.photo.purge
+  end
+
+  filename = photo_files.fetch(wine.slug)
+  wine.photo.attach(io: File.open(Rails.root.join("app/assets/images/wines", filename)), filename:, content_type: "image/png", identify: false)
+end

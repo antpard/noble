@@ -1,0 +1,7 @@
+<aside id="cart_summary" class="card bg-base-200 lg:sticky lg:top-6">
+  <div class="card-body"><p class="text-sm font-semibold uppercase tracking-wide text-secondary">Order summary</p><h2 class="card-title">Make room at the table.</h2>
+    <dl class="my-2 flex justify-between border-t border-base-300 pt-4"><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></dl>
+    <p class="text-sm text-base-content/70">Delivery calculated at checkout.</p>
+    <% if @unavailable_items.any? %><p class="text-sm text-error" role="status">Remove unavailable bottles before continuing.</p><% else %><%= link_to "Continue to checkout", checkout_path, class: "btn btn-primary mt-2" %><% end %>
+  </div>
+</aside>
