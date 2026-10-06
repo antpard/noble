@@ -19,9 +19,9 @@ El storefront público queda fuera de alcance en esta iteración.
 
 ## Enfoque visual
 
-Se usará daisyUI como lenguaje de componentes y Tailwind como sistema de layout. El back office utilizará el tema incorporado `coffee` de daisyUI, aplicado mediante `data-theme="coffee"` en el shell administrativo.
+Se usará daisyUI como lenguaje de componentes y Tailwind como sistema de layout. El back office utilizará el tema incorporado `autumn` de daisyUI, aplicado mediante `data-theme="autumn"` en el shell administrativo.
 
-El tema `coffee` pasa a ser la fuente de colores, radios y estados de los componentes administrativos. El layout se resolverá con clases de daisyUI y utilidades Tailwind, sin reglas visuales propias en `admin.css`.
+El tema `autumn` pasa a ser la fuente de colores, radios y estados de los componentes administrativos. El layout se resolverá con clases de daisyUI y utilidades Tailwind, sin reglas visuales propias en `admin.css`.
 
 ## Integración de assets
 
@@ -32,7 +32,7 @@ Se añadirá el archivo local `app/assets/tailwind/daisyui.mjs`, siguiendo la va
 @source not "./daisyui{,*}.mjs";
 @plugin "./daisyui.mjs";
 @plugin "./daisyui.mjs" {
-  themes: coffee --default;
+  themes: autumn --default;
 }
 ```
 
