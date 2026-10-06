@@ -1,9 +1,9 @@
-<main class="admin-shell" data-admin-shell>
-  <nav class="admin-nav" data-admin-nav aria-label="Admin sections">
-    <%= link_to "Dashboard", admin_path %>
-    <%= link_to "Wines", admin_wines_path %>
-    <%= link_to "Orders", admin_orders_path %>
-    <%= link_to "Activity", admin_audit_events_path %>
+<main class="admin-shell" data-admin-shell data-theme="coffee">
+  <nav class="admin-nav navbar" data-admin-nav aria-label="Admin sections">
+    <%= link_to "Dashboard", admin_path, class: "btn btn-ghost" %>
+    <%= link_to "Wines", admin_wines_path, class: "btn btn-ghost" %>
+    <%= link_to "Orders", admin_orders_path, class: "btn btn-ghost" %>
+    <%= link_to "Activity", admin_audit_events_path, class: "btn btn-ghost" %>
   </nav>
   <%= render "admin/page_header", title: local_assigns[:title], eyebrow: local_assigns[:eyebrow], description: local_assigns[:description], actions: local_assigns[:actions] %>
   <%= yield %>

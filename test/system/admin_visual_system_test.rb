@@ -8,6 +8,8 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     visit admin_path
 
     assert_selector "[data-admin-shell]"
+    assert_selector "[data-admin-shell][data-theme='coffee']"
+    assert_selector "[data-admin-shell] .btn"
     assert_selector "[data-admin-nav]"
     assert_selector "[data-admin-page-header] h1", count: 1
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
