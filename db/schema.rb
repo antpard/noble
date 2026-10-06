@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_06_200342) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_07_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -87,16 +87,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_06_200342) do
     t.string "delivery_method", null: false
     t.string "email", null: false
     t.string "name", null: false
+    t.datetime "paid_at"
+    t.string "payment_status", default: "paid", null: false
     t.string "phone", null: false
     t.string "postal_code", null: false
     t.string "reference", null: false
+    t.datetime "reservation_expires_at"
+    t.integer "shipping_cents", default: 0, null: false
     t.string "status", default: "received", null: false
+    t.datetime "stock_released_at"
+    t.string "stripe_checkout_session_id"
+    t.string "stripe_payment_intent_id"
     t.integer "subtotal_cents", null: false
+    t.integer "total_cents", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
+    t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true
+    t.index ["stripe_payment_intent_id"], name: "index_orders_on_stripe_payment_intent_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
-    t.check_constraint "status::text = ANY (ARRAY['received'::character varying, 'preparing'::character varying, 'shipped'::character varying]::text[])", name: "orders_status_valid"
+    t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying, 'paid'::character varying, 'failed'::character varying, 'expired'::character varying, 'refunded'::character varying]::text[])", name: "orders_payment_status_valid"
+    t.check_constraint "shipping_cents >= 0 AND total_cents >= 0 AND total_cents = (subtotal_cents + shipping_cents)", name: "orders_totals_non_negative"
+    t.check_constraint "status::text = ANY (ARRAY['awaiting_payment'::character varying, 'received'::character varying, 'preparing'::character varying, 'shipped'::character varying, 'cancelled'::character varying]::text[])", name: "orders_status_valid"
     t.check_constraint "subtotal_cents >= 0", name: "orders_subtotal_cents_non_negative"
   end
 
