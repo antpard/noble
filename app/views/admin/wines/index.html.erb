@@ -1,16 +1,16 @@
 <%= render "admin/shell", title: "Wine catalog", eyebrow: "Back office", description: nil, actions: link_to("Add wine", new_admin_wine_path, class: "btn btn-primary") do %>
 <div class="space-y-4" data-admin-wines>
   <%= form_with url: admin_wines_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin wines" } }, local: true do |form| %>
-    <%= form.label :q, "Search wines", class: "sr-only" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered w-full xl:col-span-2" %>
-    <%= form.label :status, "Visibility", class: "sr-only" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "select select-bordered w-full" %>
-    <%= form.label :stock_status, "Stock", class: "sr-only" %><%= form.select :stock_status, [["All stock", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "select select-bordered w-full" %>
+    <%= form.label :q, "Search wines", class: "sr-only" %><%= form.search_field :q, value: params[:q], placeholder: "Name, producer, region, country or slug", class: "input input-bordered !bg-base-100 !text-base-content w-full xl:col-span-2" %>
+    <%= form.label :status, "Visibility", class: "sr-only" %><%= form.select :status, [["All visibility", "all"], ["Active", "active"], ["Hidden", "inactive"]], { selected: params[:status].presence || "all" }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
+    <%= form.label :stock_status, "Stock", class: "sr-only" %><%= form.select :stock_status, [["All stock", "all"], ["In stock", "in_stock"], ["Low stock", "low_stock"], ["Out of stock", "out_of_stock"]], { selected: params[:stock_status].presence || "all" }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
     <%= form.submit "Filter", class: "btn btn-primary" %><%= link_to "Clear", admin_wines_path, class: "btn btn-ghost" if params.values_at(:q, :status, :stock_status).any?(&:present?) %>
   <% end %>
   <%= form_with url: bulk_update_admin_wines_path, method: :patch, id: "bulk-wines-form", class: "card flex flex-col gap-3 bg-base-100 p-4 shadow md:flex-row md:items-center", data: { admin_bulk_panel: true, turbo_confirm: "Apply this action to the selected wines?" } do |form| %>
     <%= form.label :bulk_action, "Bulk action", class: "label" %>
     <%= form.select :bulk_action, [["Choose action", ""], ["Publish", "publish"], ["Hide", "hide"], ["Set stock", "set_stock"]], {}, class: "select select-bordered" %>
     <%= form.label :stock, "Stock quantity", class: "label" %>
-    <%= form.number_field :stock, min: 0, class: "input input-bordered", placeholder: "Stock quantity" %>
+    <%= form.number_field :stock, min: 0, class: "input input-bordered !bg-base-100 !text-base-content", placeholder: "Stock quantity" %>
     <%= form.submit "Apply to selected", class: "btn btn-neutral" %>
   <% end %>
   <% if @wines.any? %>

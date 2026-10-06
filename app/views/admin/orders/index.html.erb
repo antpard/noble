@@ -1,10 +1,10 @@
 <%= render "admin/shell", title: "Orders", eyebrow: "Back office", actions: link_to("Wine catalog", admin_wines_path, class: "btn btn-outline") do %>
   <div class="space-y-4" data-admin-orders>
     <%= form_with url: admin_orders_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin orders" } }, local: true do |form| %>
-      <%= form.label :q, "Search orders", class: "sr-only" %><%= form.search_field :q, value: @query, class: "input input-bordered w-full xl:col-span-2" %>
-      <%= form.label :status, "Status", class: "sr-only" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |s| [s.humanize, s] }], { selected: @selected_status }, class: "select select-bordered w-full" %>
-      <%= form.label :from, "From", class: "sr-only" %><%= form.date_field :from, value: params[:from], class: "input input-bordered w-full" %>
-      <%= form.label :to, "To", class: "sr-only" %><%= form.date_field :to, value: params[:to], class: "input input-bordered w-full" %>
+      <%= form.label :q, "Search orders", class: "sr-only" %><%= form.search_field :q, value: @query, class: "input input-bordered !bg-base-100 !text-base-content w-full xl:col-span-2" %>
+      <%= form.label :status, "Status", class: "sr-only" %><%= form.select :status, [["All statuses", ""], *Order::STATUSES.map { |s| [s.humanize, s] }], { selected: @selected_status }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
+      <%= form.label :from, "From", class: "sr-only" %><%= form.date_field :from, value: params[:from], class: "input input-bordered !bg-base-100 !text-base-content w-full" %>
+      <%= form.label :to, "To", class: "sr-only" %><%= form.date_field :to, value: params[:to], class: "input input-bordered !bg-base-100 !text-base-content w-full" %>
       <%= form.submit "Filter", class: "btn btn-primary" %>
     <% end %>
     <div class="flex flex-wrap items-center justify-between gap-3"><span class="text-base-content/70"><%= @total_orders %> orders</span><%= link_to "Export CSV", admin_orders_path(request.query_parameters.merge(format: :csv)), class: "btn btn-outline" %></div>

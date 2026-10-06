@@ -1,7 +1,7 @@
 <div class="card max-w-3xl bg-base-100 shadow">
 <%= form_with url: stock_admin_wine_path(wine.id), method: :patch, html: { class: "card-body space-y-4" } do |form| %>
   <fieldset class="fieldset"><%= form.label :stock, "Stock for #{wine.name}", class: "fieldset-legend" %>
-  <%= form.number_field :stock, value: wine.stock, min: 0, class: "input input-bordered w-full" %></fieldset>
+  <%= form.number_field :stock, value: wine.stock, min: 0, class: "input input-bordered !bg-base-100 !text-base-content w-full" %></fieldset>
   <%= form.submit "Update stock", class: "btn btn-secondary" %>
 <% end %>
 </div>

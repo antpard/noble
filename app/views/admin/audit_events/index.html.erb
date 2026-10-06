@@ -1,10 +1,10 @@
 <%= render "admin/shell", title: "Activity", eyebrow: "Back office", actions: link_to("Admin", admin_path, class: "btn btn-outline") do %>
   <div class="space-y-4" data-admin-audit-events>
     <%= form_with url: admin_audit_events_path, method: :get, class: "admin-filter-bar card grid gap-3 bg-base-100 p-4 shadow md:grid-cols-2 xl:grid-cols-5", html: { aria: { label: "Filter admin activity" } }, local: true do |form| %>
-      <%= form.label :event_action, "Action", class: "sr-only" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "select select-bordered w-full" %>
-      <%= form.label :user_id, "Administrator", class: "sr-only" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "select select-bordered w-full" %>
-      <%= form.label :from, "From", class: "sr-only" %><%= form.date_field :from, value: params[:from], class: "input input-bordered w-full" %>
-      <%= form.label :to, "To", class: "sr-only" %><%= form.date_field :to, value: params[:to], class: "input input-bordered w-full" %>
+      <%= form.label :event_action, "Action", class: "sr-only" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
+      <%= form.label :user_id, "Administrator", class: "sr-only" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "select select-bordered !bg-base-100 !text-base-content w-full" %>
+      <%= form.label :from, "From", class: "sr-only" %><%= form.date_field :from, value: params[:from], class: "input input-bordered !bg-base-100 !text-base-content w-full" %>
+      <%= form.label :to, "To", class: "sr-only" %><%= form.date_field :to, value: params[:to], class: "input input-bordered !bg-base-100 !text-base-content w-full" %>
       <%= form.submit "Filter", class: "btn btn-primary" %>
     <% end %>
     <% if @audit_events.any? %>

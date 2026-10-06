@@ -29,7 +29,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body<%= ' data-theme="coffee"' if controller_path.start_with?("admin/") %>>
     <%= render "shared/site_header" %>
     <% if flash[:alert] %>
       <% admin_feedback = authenticated? && Current.user&.admin? %>

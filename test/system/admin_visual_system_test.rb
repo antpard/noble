@@ -36,6 +36,8 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     assert_selector "form.admin-filter-bar"
     assert_selector "[data-admin-bulk-panel]"
     assert_equal true, page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth")
+    assert_equal true, page.evaluate_script("getComputedStyle(document.body).backgroundColor != 'rgb(248, 243, 235)'")
+    assert_equal true, page.evaluate_script("!['rgb(255, 255, 255)', 'rgb(255, 253, 249)'].includes(getComputedStyle(document.querySelector('[data-admin-wines] input.input')).backgroundColor)")
     assert_equal true, page.evaluate_script("Array.from(document.querySelectorAll('input, select, button')).every((element) => element.getBoundingClientRect().right <= window.innerWidth)")
   end
 
