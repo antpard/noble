@@ -34,6 +34,7 @@ Rails.application.routes.draw do
   get "checkout", to: "checkout#show", as: :checkout
   post "checkout", to: "checkout#create"
   get "orders/lookup", to: "orders#lookup", as: :order_lookup
+  post "orders/:id/payment-attempt", to: "orders#payment_attempt", as: :order_payment_attempt
   get "orders/:id/confirmation", to: "orders#confirmation", as: :order_confirmation
   get "robots.txt", to: "seo#robots", as: :robots, defaults: { format: :text }
   get "sitemap.xml", to: "seo#sitemap", as: :sitemap, defaults: { format: :xml }

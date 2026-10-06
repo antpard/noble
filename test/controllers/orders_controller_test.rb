@@ -95,4 +95,64 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "[role='alert']", /could not find that order/
   end
+
+  test "payment retry requires an authenticated customer" do
+    order = failed_order_for(users(:one))
+
+    post order_payment_attempt_path(order)
+
+    assert_redirected_to new_session_path
+    assert_equal "failed", order.reload.payment_status
+    assert_equal 3, wines(:rioja).reload.stock
+  end
+
+  test "payment retry reserves stock and redirects the owner to Stripe" do
+    user = users(:one)
+    order = failed_order_for(user)
+    sign_in_as(user)
+
+    with_stripe_session do
+      post order_payment_attempt_path(order)
+    end
+
+    assert_redirected_to "https://checkout.stripe.com/c/pay/cs_test_noble_123"
+    assert_equal "pending", order.reload.payment_status
+    assert_equal "awaiting_payment", order.status
+    assert_equal 2, wines(:rioja).reload.stock
+  end
+
+  test "a customer cannot retry another customer's payment" do
+    order = failed_order_for(users(:one))
+    sign_in_as(users(:two))
+
+    post order_payment_attempt_path(order)
+
+    assert_response :not_found
+    assert_equal "failed", order.reload.payment_status
+    assert_equal 3, wines(:rioja).reload.stock
+  end
+
+  private
+
+  def failed_order_for(user)
+    order = Order.create!(
+      reference: "NBL-RETRY-#{SecureRandom.hex(4).upcase}", user:, name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle del Vino 7", city: "Madrid", postal_code: "28001",
+      delivery_method: "standard", subtotal_cents: 1850, shipping_cents: 495, total_cents: 2345,
+      status: "cancelled", payment_status: "failed", stock_released_at: Time.current
+    )
+    wine = wines(:rioja)
+    order.items.create!(wine:, name: wine.name, producer: wine.producer, quantity: 1,
+                        unit_price_cents: 1850, line_total_cents: 1850)
+    order
+  end
+
+  def with_stripe_session
+    singleton = StripeCheckoutSession.singleton_class
+    original = singleton.instance_method(:create)
+    singleton.define_method(:create) { |order:| Struct.new(:url).new("https://checkout.stripe.com/c/pay/cs_test_noble_123") }
+    yield
+  ensure
+    singleton.define_method(:create, original)
+  end
 end

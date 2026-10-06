@@ -23,6 +23,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[aria-label='Checkout progress'] [aria-current='step']", count: 1
+    assert_select "main", /Payment is completed securely on Stripe/
   end
 
   test "invalid checkout preserves form values and renders errors" do
@@ -53,40 +54,70 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name='order[phone]'][value='+34 600 000 000']"
   end
 
-  test "valid checkout persists the order and clears cart" do
-    assert_difference [ "Order.count", "OrderItem.count", -> { FunnelEvent.where(event_name: "order_completed").count } ], 1 do
-      post checkout_path, params: { order: valid_order_attributes }
+  test "valid checkout persists a pending order and preserves the cart" do
+    with_stripe_session do
+      assert_difference [ "Order.count", "OrderItem.count" ], 1 do
+        post checkout_path, params: { order: valid_order_attributes }
+      end
     end
 
     order = Order.order(:created_at).last
-    assert_equal order.reference, response.location.split("/").last(2).first
+    assert_redirected_to "https://checkout.stripe.com/c/pay/cs_test_noble_123"
     assert_equal "Ana García", order.name
     assert_equal 1, order.items.first.quantity
     assert_equal wines(:rioja).price_cents, order.items.first.unit_price_cents
     assert_equal Current.user, order.user
-    assert_nil session["cart"]
-
-    follow_redirect!
-    assert_response :success
-    assert_select "[data-order-confirmation]"
+    assert_equal "pending", order.payment_status
+    assert_equal "awaiting_payment", order.status
+    assert_equal 2345, order.total_cents
+    assert_equal 1, session["cart"][wines(:rioja).id.to_s]
+    assert_equal 0, FunnelEvent.where(event_name: "order_completed").count
   end
 
   test "valid checkout associates the order with the signed in user" do
     user = User.create!(name: "Buyer", email_address: "buyer-checkout@example.com", password: "secret123", password_confirmation: "secret123")
     sign_in_as(user)
-    post checkout_path, params: { order: valid_order_attributes.merge(email: "buyer-checkout@example.com") }
+    with_stripe_session do
+      post checkout_path, params: { order: valid_order_attributes.merge(email: "buyer-checkout@example.com") }
+    end
 
     assert_response :redirect
     assert_equal user, Order.order(:created_at).last.user
   end
 
   test "valid checkout saves customer details for the next purchase" do
-    post checkout_path, params: { order: valid_order_attributes.merge(name: "Lucía", email: "lucia@example.com", phone: "+34 600 000 111") }
+    with_stripe_session do
+      post checkout_path, params: { order: valid_order_attributes.merge(name: "Lucía", email: "lucia@example.com", phone: "+34 600 000 111") }
+    end
 
     assert_response :redirect
     assert_equal "Lucía", @user.reload.name
     assert_equal "lucia@example.com", @user.email_address
     assert_equal "+34 600 000 111", @user.phone
+  end
+
+  test "Stripe session failure releases reserved stock and preserves the cart" do
+    with_stripe_create(->(_order) { raise StripeCheckoutSession::Error, "Stripe unavailable" }) do
+      post checkout_path, params: { order: valid_order_attributes }
+    end
+
+    order = Order.order(:created_at).last
+    assert_response :unprocessable_entity
+    assert_equal "failed", order.payment_status
+    assert_equal "cancelled", order.status
+    assert_equal 3, wines(:rioja).reload.stock
+    assert_equal 1, session["cart"][wines(:rioja).id.to_s]
+    assert_select "[data-checkout-error]", /cart is still available/
+  end
+
+  test "checkout rejects delivery outside Península and Baleares" do
+    assert_no_difference "Order.count" do
+      post checkout_path, params: { order: valid_order_attributes.merge(postal_code: "35001") }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "[data-checkout-error]", /outside our coverage/
+    assert_equal 3, wines(:rioja).reload.stock
   end
 
   test "invalid checkout does not change saved customer details" do
@@ -99,9 +130,9 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "valid checkout decrements the purchased wine stock" do
-    post checkout_path, params: { order: valid_order_attributes }
+    with_stripe_session { post checkout_path, params: { order: valid_order_attributes } }
 
-    assert_redirected_to order_confirmation_path(Order.order(:created_at).last.reference)
+    assert_redirected_to "https://checkout.stripe.com/c/pay/cs_test_noble_123"
     assert_equal 2, wines(:rioja).reload.stock
   end
 
@@ -126,14 +157,11 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to cart_path
   end
 
-  test "valid checkout redirects to confirmation" do
-    post checkout_path, params: { order: valid_order_attributes }
+  test "valid checkout redirects to the hosted payment page" do
+    with_stripe_session { post checkout_path, params: { order: valid_order_attributes } }
 
     assert_response :redirect
-    assert_match %r{/orders/.+/confirmation}, response.location
-    follow_redirect!
-    assert_response :success
-    assert_select "[data-order-confirmation]"
+    assert_equal "https://checkout.stripe.com/c/pay/cs_test_noble_123", response.location
   end
 
   private
@@ -143,5 +171,18 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
       name: "Ana García", email: "ana@example.com", phone: "+34 600 000 000",
       address: "Calle del Vino 7", city: "Madrid", postal_code: "28001", delivery_method: "standard"
     }
+  end
+
+  def with_stripe_session(stripe_session = Struct.new(:url).new("https://checkout.stripe.com/c/pay/cs_test_noble_123"))
+    with_stripe_create(->(_order) { stripe_session }) { yield }
+  end
+
+  def with_stripe_create(implementation)
+    singleton = StripeCheckoutSession.singleton_class
+    original = singleton.instance_method(:create)
+    singleton.define_method(:create) { |order:| implementation.call(order) }
+    yield
+  ensure
+    singleton.define_method(:create, original)
   end
 end

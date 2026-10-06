@@ -4,6 +4,13 @@
 # and recreated between test runs. Don't rely on the data there!
 
 Rails.application.configure do
+  ENV["STRIPE_SECRET_KEY"] ||= "sk_test_noble_placeholder"
+  ENV["STRIPE_WEBHOOK_SECRET"] ||= "whsec_test_noble_placeholder"
+  ENV["NOBLE_BASE_URL"] ||= "https://noble.example.test"
+  ENV["NOBLE_STANDARD_DELIVERY_CENTS"] ||= "495"
+  ENV["NOBLE_EXPRESS_DELIVERY_CENTS"] ||= "995"
+  ENV["NOBLE_CHECKOUT_RESERVATION_MINUTES"] ||= "30"
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # While tests run files are not watched, reloading is not necessary.
