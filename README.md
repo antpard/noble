@@ -60,6 +60,8 @@ NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
 
 Noble does not supply production delivery prices or a reservation duration. Choose and configure them before testing checkout. Production requires an HTTPS `NOBLE_BASE_URL` and live-mode Stripe credentials supplied through the deployment secret manager.
 
+Kamal passes `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as container secrets. Store their live-mode values in the deployment secret source (never in Git); configure `NOBLE_BASE_URL`, both delivery-price variables, and `NOBLE_CHECKOUT_RESERVATION_MINUTES` as destination-specific clear environment values in `config/deploy.yml` after deciding the production domain, prices, and reservation duration.
+
 For local webhook delivery, start Rails, then run the Stripe CLI listener in another terminal:
 
 ```bash
