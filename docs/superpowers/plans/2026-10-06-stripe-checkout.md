@@ -157,8 +157,12 @@
 
 - [x] **Step 1: Add/adjust system coverage** for pending state before webhook, paid state after webhook, preserved cart after cancellation and no duplicate order/stock effects after webhook retry.
 - [x] **Step 2: Run the focused system test and full `bin/ci`**; expected: checkout, account, admin, and existing security/style checks pass.
-- [ ] **Step 3: Configure sandbox webhook endpoint** for Noble and subscribe only to the required checkout session events; store the endpoint signing secret outside Git.
-- [ ] **Step 4: Perform sandbox scenarios** using Stripe's test payment methods; record event IDs, resulting Noble payment state, stock changes, and user-visible status without logging secrets.
+- [x] **Step 3: Configure sandbox webhook endpoint** for Noble and subscribe only to the required checkout session events; store the endpoint signing secret outside Git.
+    - Sandbox account `acct_1UNfy0R3rrkfoP3h`; `stripe listen` subscribes only to `checkout.session.completed/async_payment_succeeded/async_payment_failed/expired` + `charge.refunded`, forwarding to `localhost:3000/stripe/webhooks` (HTTP 200 in listener log). Signing secret is the ephemeral listen value held only in the git-ignored `.env`, never committed.
+- [x] **Step 4: Perform sandbox scenarios** using Stripe's test payment methods; record event IDs, resulting Noble payment state, stock changes, and user-visible status without logging secrets.
+    - success: card 4242… → `checkout.session.completed` `evt_1UO4AbR3rrkfoP3hLKGKlFLI`; order `pending`→`paid` (`received`), storefront "Payment received", stock 9→8, 1 stored event.
+    - declined: card 4000…0002 → hosted "declined" notice; order stays `pending`, stock held (before−1), session stays `open`, 0 stored events.
+    - expired + retry: API-expire → expired event → order `expired`/`cancelled`, stock released; "Try payment again" created a distinct new open session, re-expired cleanly. Full runbook in README / SDD ledger (local).
 - [x] **Step 5: Update README and MVP status** to distinguish sandbox-ready from production-ready and document required environment variables, delivery-price configuration, test steps, and operational reconciliation.
 - [ ] **Step 6: Review deployment prerequisites separately.** Confirm live Stripe approval, real delivery rates, production domain/HTTPS, outbound email, PostgreSQL backups/restores and monitoring before any live-mode activation.
 - [x] **Step 7: Commit** as `docs: document Stripe checkout verification`.
