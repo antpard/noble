@@ -9,8 +9,8 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to cart_path
     follow_redirect!
     assert_select "[data-cart-line]", count: 1
-    assert_select "[data-cart-total]", /37.00 €/
-    assert_select "[data-cart-quantity='2']"
+    assert_select "#cart_summary", /37.00 €/
+    assert_select "input[aria-label='Quantity for Crianza de la Tierra'][value='2']"
     assert_select "a[aria-label='Cart, 2 items']"
   end
 
@@ -39,7 +39,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to cart_path
     follow_redirect!
-    assert_select "[data-cart-quantity='3']"
+    assert_select "input[aria-label='Quantity for Crianza de la Tierra'][value='3']"
   end
 
   test "invalid cart quantity preserves the current line and explains the error" do
@@ -50,7 +50,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to cart_path
     follow_redirect!
     assert_select "[role='alert']", /Quantity must be at least 1/
-    assert_select "[data-cart-quantity='2']"
+    assert_select "input[aria-label='Quantity for Crianza de la Tierra'][value='2']"
   end
 
   test "cart explains when a requested quantity is capped by stock" do
@@ -61,7 +61,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to cart_path
     follow_redirect!
     assert_select "[role='status']", /Only 3 available/
-    assert_select "[data-cart-quantity='3']"
+    assert_select "input[aria-label='Quantity for Crianza de la Tierra'][value='3']"
   end
 
   test "cart explains when a saved line is no longer available" do
@@ -71,16 +71,16 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     get cart_path
 
     assert_response :success
-    assert_select "[data-cart-warning]", /no longer available/
+    assert_select "[role='alert']", /no longer available/
     assert_select "a[aria-label='Cart, 1 item']"
-    assert_select "[data-unavailable-line]", count: 1
-    assert_select "[data-unavailable-line] form[action='#{cart_item_path(wines(:rioja))}']"
+    assert_select "body", /Crianza de la Tierra is no longer available/
+    assert_select "form[action='#{cart_item_path(wines(:rioja))}'][method='post']"
 
     delete cart_item_path(wines(:rioja))
 
     assert_redirected_to cart_path
     follow_redirect!
-    assert_select "[data-cart-warning]", count: 0
+    assert_select "[role='alert']", count: 0
   end
 
   test "blocks checkout and offers recovery when a cart has an unavailable line" do
@@ -92,9 +92,9 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     get cart_path
 
     assert_response :success
-    assert_select "[data-checkout-blocked]", /Remove unavailable bottles/
+    assert_select "[role='alert']", /Remove them before continuing/
     assert_select "a[href='#{checkout_path}']", count: 0
-    assert_select "[data-cart-recovery] a[href='#{wines_path}']"
+    assert_select "button", "Remove"
   end
 
   test "missing wine feedback uses an alert region" do

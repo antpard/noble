@@ -1,7 +1,4 @@
 class OrdersController < ApplicationController
-  allow_unauthenticated_access
-  before_action :require_authentication, only: :payment_attempt
-
   def lookup
     return if params[:reference].blank?
 
@@ -11,7 +8,7 @@ class OrdersController < ApplicationController
       return render :lookup, status: :unprocessable_entity
     end
 
-    order = Order.find_by(reference: @reference)
+    order = Current.user.orders.find_by(reference: @reference)
     return redirect_to order_confirmation_path(order.reference) if order
 
     @lookup_error = "We could not find that order reference."
@@ -19,8 +16,10 @@ class OrdersController < ApplicationController
   end
 
   def confirmation
-    @order = Order.includes(:items).find_by(reference: params[:id])
-    redirect_to order_lookup_path, alert: "We could not find that order." unless @order
+    @order = Current.user.orders.includes(:items).find_by(reference: params[:id])
+    return head :not_found unless @order
+
+    session.delete(:cart) if @order.payment_status == "paid" && cart_matches_order?
   end
 
   def payment_attempt
@@ -34,5 +33,13 @@ class OrdersController < ApplicationController
   rescue StripeCheckoutSession::Error, Stripe::StripeError
     @order.fail_payment!
     redirect_to order_confirmation_path(@order.reference), alert: "We could not open secure checkout. Please try again."
+  end
+
+  private
+
+  def cart_matches_order?
+    cart = session["cart"] || {}
+    expected = @order.items.index_with(&:quantity).transform_keys { |item| item.wine_id.to_s }
+    cart.stringify_keys == expected
   end
 end

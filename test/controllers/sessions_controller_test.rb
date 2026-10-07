@@ -8,11 +8,11 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     get new_session_path
     assert_response :success
     assert_select "form[action*='/session']"
-    assert_select "main .auth-card"
-    assert_select "main .auth-card__eyebrow", /Welcome back/
-    assert_select "main form.auth-form"
-    assert_select "main form.auth-form input.input"
-    assert_select "main form.auth-form input.button.button--primary"
+    assert_select "main .card"
+    assert_select "main", /Welcome back/
+    assert_select "main form"
+    assert_select "main form input.input"
+    assert_select "main form input.btn-primary"
     assert_select "input[name='email_address']"
     assert_select "input[name='password']"
     assert_select "label[for='email_address']", /Email address/

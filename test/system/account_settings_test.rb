@@ -31,9 +31,9 @@ class AccountSettingsTest < ApplicationSystemTestCase
     fill_in "Password", with: "secret123"
     fill_in "Confirm password", with: "secret123"
     click_button "Create account"
-    assert_selector "a[href='#{account_path}']", text: "Account", visible: :all
-    find("[data-mobile-nav-toggle]").click
-    click_link "Account"
+    assert_selector "a[href='#{account_path}']", text: "My account", visible: :all
+    find("[data-mobile-nav-target='toggle']").click
+    click_link "My account"
   end
 
   def assert_mobile_form_fits

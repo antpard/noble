@@ -11,7 +11,7 @@ class MobileFormsTest < ApplicationSystemTestCase
 
     visit new_user_path
     assert_mobile_form_fits
-    assert_equal 1, page.evaluate_script("getComputedStyle(document.querySelector('.auth-form__row')).gridTemplateColumns.split(' ').length")
+    assert_equal 1, page.evaluate_script("getComputedStyle(document.querySelector('form .grid')).gridTemplateColumns.split(' ').length")
   end
 
   test "password recovery forms fit the mobile viewport" do

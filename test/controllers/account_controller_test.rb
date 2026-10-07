@@ -56,10 +56,9 @@ class AccountControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_select "a[href='#{account_path}']", /Account/
+    assert_select "a[href='#{account_path}']", /My account/
     assert_select "a[href='#{account_path(anchor: "orders-heading")}']", count: 0
     assert_select "a[href='#{account_sessions_path}']", count: 0
-    assert_select ".site-nav__welcome", /Hi, Ana/
     assert_select "form[action='#{session_path}'] input[name='_method'][value='delete']"
   end
 

@@ -8,7 +8,8 @@
           <% @orders_needing_attention.each do |order| %>
             <li class="list-row flex flex-wrap items-center justify-between gap-3">
               <div><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %><div><%= order.name %></div></div>
-              <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
+              <%= render "admin/status_badge", label: order.payment_status_label, tone: payment_status_tone(order.payment_status) %>
+              <% if order.payment_status == "paid" %><%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %><% end %>
             </li>
           <% end %>
         </ul>

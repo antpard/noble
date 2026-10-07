@@ -13,7 +13,8 @@
               <p><%= order.name %> · <%= order.email %></p>
               <p><%= l(order.created_at, format: :short) %></p>
             </div>
-            <p><strong><%= number_to_currency(order.subtotal_cents / 100.0, unit: "€") %></strong></p>
+            <div class="text-right"><p><strong><%= number_to_currency(order.total_cents / 100.0, unit: "€") %></strong></p><p class="text-xs text-base-content/60">Total incl. delivery</p></div>
+            <%= render "admin/status_badge", label: order.payment_status_label, tone: payment_status_tone(order.payment_status) %>
             <%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %>
           </li>
         <% end %>

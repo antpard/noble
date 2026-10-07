@@ -78,8 +78,11 @@ module Admin
 
     def orders_csv(orders)
       CSV.generate(headers: true) do |csv|
-        csv << %w[reference status customer email subtotal_cents created_at]
-        orders.each { |order| csv << [ order.reference, order.status, order.name, order.email, order.subtotal_cents, order.created_at.iso8601 ] }
+        csv << %w[reference status payment_status customer email subtotal_cents shipping_cents total_cents created_at]
+        orders.each do |order|
+          csv << [ order.reference, order.status, order.payment_status, order.name, order.email,
+                   order.subtotal_cents, order.shipping_cents, order.total_cents, order.created_at.iso8601 ]
+        end
       end
     end
   end

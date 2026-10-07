@@ -27,6 +27,7 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
     received = Order.create!(reference: "NBL-DASH-RECEIVED", name: "Ana García", email: "ana@example.com", phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001", delivery_method: "standard", subtotal_cents: 1850)
     preparing = Order.create!(reference: "NBL-DASH-PREPARING", name: "Luis García", email: "luis@example.com", phone: "+34 600 000 001", address: "Calle 8", city: "Madrid", postal_code: "28002", delivery_method: "standard", subtotal_cents: 1950)
     preparing.update!(status: "preparing")
+    pending = Order.create!(reference: "NBL-DASH-PENDING", name: "Marta García", email: "marta@example.com", phone: "+34 600 000 002", address: "Calle 9", city: "Madrid", postal_code: "28003", delivery_method: "standard", subtotal_cents: 1850, shipping_cents: 495, total_cents: 2345, status: "awaiting_payment", payment_status: "pending")
     wines(:rioja).update!(stock: 1)
     sign_in_as(users(:admin))
 
@@ -35,6 +36,8 @@ class AdminDashboardControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-admin-orders-queue]", text: /#{received.reference}/
     assert_select "[data-admin-orders-queue]", text: /#{preparing.reference}/
+    assert_select "[data-admin-orders-queue]", text: /#{pending.reference}/
+    assert_select "[data-admin-orders-queue]", text: /Payment pending/
     assert_select "[data-admin-orders-queue] a[href='#{admin_orders_path}']", text: "View all", count: 1
     assert_select "[data-admin-stock-queue]", text: /Crianza de la Tierra/
     assert_select "[data-admin-stock-queue] a[href='#{admin_wines_path(stock_status: "low_stock") }']", text: "View all", count: 1

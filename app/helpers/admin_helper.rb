@@ -31,4 +31,8 @@ module AdminHelper
   def order_status_tone(status)
     { "received" => "neutral", "preparing" => "warning", "shipped" => "success" }.fetch(status.to_s, "neutral")
   end
+
+  def payment_status_tone(status)
+    { "paid" => "success", "pending" => "warning", "failed" => "danger", "expired" => "danger", "refunded" => "neutral" }.fetch(status.to_s, "neutral")
+  end
 end

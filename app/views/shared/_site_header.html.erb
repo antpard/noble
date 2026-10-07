@@ -31,7 +31,7 @@
         <%= link_to "Create account", new_user_path, class: "btn btn-primary btn-sm hidden lg:inline-flex" %>
       <% end %>
       <%= render "shared/cart_count", count: cart_item_count %>
-      <button type="button" class="btn btn-square btn-ghost btn-sm hidden lg:hidden" data-mobile-nav-target="toggle" data-action="click->mobile-nav#toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+      <button type="button" class="btn btn-square btn-ghost btn-sm lg:hidden" data-mobile-nav-target="toggle" data-action="click->mobile-nav#toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>

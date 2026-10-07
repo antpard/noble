@@ -7,9 +7,9 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "new" do
     get new_password_path
     assert_response :success
-    assert_select "main .auth-card"
-    assert_select "main form.auth-form input.input"
-    assert_select "main form.auth-form input.button.button--primary"
+    assert_select "main .card"
+    assert_select "main form input.input"
+    assert_select "main form input.btn-primary"
     assert_select "form[action='#{passwords_path}']"
     assert_select "input[name='email_address']"
     assert_select "label[for='email_address']", /Email address/
@@ -36,8 +36,8 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "edit" do
     get edit_password_path(@user.password_reset_token)
     assert_response :success
-    assert_select "main .auth-card"
-    assert_select "main form.auth-form input.input"
+    assert_select "main .card"
+    assert_select "main form input.input"
   end
 
   test "edit with invalid password reset token" do

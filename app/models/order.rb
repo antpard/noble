@@ -25,6 +25,20 @@ class Order < ApplicationRecord
     "cancelled" => "This order is no longer active."
   }.freeze
   PAYMENT_STATUSES = %w[pending paid failed expired refunded].freeze
+  PAYMENT_STATUS_LABELS = {
+    "pending" => "Payment pending",
+    "paid" => "Paid",
+    "failed" => "Payment failed",
+    "expired" => "Payment expired",
+    "refunded" => "Refunded"
+  }.freeze
+  PAYMENT_STATUS_MESSAGES = {
+    "pending" => "Payment has not been confirmed yet. This page will update after Stripe confirms it.",
+    "paid" => "Payment received. We’ll begin preparing your order shortly.",
+    "failed" => "Payment was not completed. You can try again securely.",
+    "expired" => "This payment session expired. You can start a new secure payment.",
+    "refunded" => "This order has been refunded. Contact Noble if you need help."
+  }.freeze
 
   validates :name, :email, :phone, :address, :city, :postal_code, :delivery_method, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
@@ -47,6 +61,14 @@ class Order < ApplicationRecord
 
   def status_message
     STATUS_MESSAGES.fetch(status, STATUS_MESSAGES.fetch(STATUSES.first))
+  end
+
+  def payment_status_label
+    PAYMENT_STATUS_LABELS.fetch(payment_status, payment_status)
+  end
+
+  def payment_status_message
+    PAYMENT_STATUS_MESSAGES.fetch(payment_status, "Payment status is being checked.")
   end
 
   def advance!

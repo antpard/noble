@@ -6,11 +6,11 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "form[action*='/users']"
-    assert_select "main .auth-card"
-    assert_select "main .auth-card__eyebrow", /A place for your bottles/
-    assert_select "main form.auth-form"
-    assert_select "main form.auth-form input.input"
-    assert_select "main form.auth-form input.button.button--primary"
+    assert_select "main .card"
+    assert_select "main", /A place for your bottles/
+    assert_select "main form"
+    assert_select "main form input.input"
+    assert_select "main form input.btn-primary"
     assert_select "input[name='user[name]']"
     assert_select "input[name='user[email_address]']"
     assert_select "input[name='user[password]']"

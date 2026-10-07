@@ -23,6 +23,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-order-row]", text: /Ana García/
     assert_select "[data-admin-order-row]", text: /ana@example.com/
     assert_select "[data-admin-order-row]", text: /€18\.50/
+    assert_select "[data-admin-order-row]", text: /Paid/
   end
 
   test "orders frame request includes filtered rows and the current CSV download URL" do
@@ -59,7 +60,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal "text/csv", response.media_type
     assert_includes response.body, "NBL-ADMIN"
-    assert_includes response.body, "reference,status,customer,email,subtotal_cents,created_at"
+    assert_includes response.body, "reference,status,payment_status,customer,email,subtotal_cents,shipping_cents,total_cents,created_at"
   end
 
   test "admin sees order detail and advances only to next status" do
@@ -71,7 +72,9 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-order-detail] .badge"
     assert_select "[data-admin-order-detail]", text: /Crianza de la Tierra/
     assert_select "[data-admin-order-detail]", text: /Total/
-    assert_select "[data-admin-order-detail] .badge", count: 1
+    assert_select "[data-admin-order-payment-status]", /Paid/
+    assert_select "[data-admin-order-detail]", text: /Delivery/
+    assert_select "[data-admin-order-detail] .badge", count: 3
 
     patch update_status_admin_order_path(@order.id), params: { status: "preparing" }
     assert_redirected_to admin_order_path(@order.id)
@@ -92,6 +95,22 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     patch update_status_admin_order_path(@order.id), params: { status: "shipped" }
     assert_response :unprocessable_entity
     assert_equal "received", @order.reload.status
+  end
+
+  test "admin cannot advance an unpaid order" do
+    unpaid = Order.create!(
+      reference: "NBL-UNPAID-ADMIN", name: "Ana García", email: "ana@example.com",
+      phone: "+34 600 000 000", address: "Calle 7", city: "Madrid", postal_code: "28001",
+      delivery_method: "standard", subtotal_cents: 1850, shipping_cents: 495, total_cents: 2345,
+      status: "awaiting_payment", payment_status: "pending"
+    )
+    sign_in_as(users(:admin))
+
+    patch update_status_admin_order_path(unpaid.id), params: { status: "preparing" }
+
+    assert_response :unprocessable_entity
+    assert_equal "pending", unpaid.reload.payment_status
+    assert_equal "awaiting_payment", unpaid.status
   end
 
   test "Turbo status update replaces the status panel, latest audit event and feedback" do

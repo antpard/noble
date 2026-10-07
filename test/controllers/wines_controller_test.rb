@@ -13,9 +13,12 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']", /Crianza de la Tierra/
     assert_select "script[type='application/ld+json']", /InStock/
     assert_select "h1", "Crianza de la Tierra"
-    assert_select "[data-product-occasion]", /Weeknight table/
+    assert_select "dt", "Good for"
+    assert_select "dt", text: "Good for" do
+      assert_select "+ dd", /Weeknight table/
+    end
     assert_select "[data-add-to-cart]"
-    assert_select "[data-product-availability]", /Only 3 left|In stock/
+    assert_select ".badge-success", /In stock/
     assert_select "input[name='quantity'][max='3']"
   end
 
@@ -23,7 +26,7 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     get wine_path(wines(:out_of_stock))
 
     assert_response :success
-    assert_select "[data-product-unavailable]", /Unavailable/
+    assert_select "body", /This bottle is currently unavailable/
     assert_select "[data-add-to-cart]", count: 0
     assert_select "form[action='#{cart_items_path}']", count: 0
   end
@@ -36,7 +39,7 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
     get wine_path(wines(:rioja))
 
     assert_response :success
-    assert_select "[data-related-wines] [data-wine-card]", count: 1
+    assert_select "[data-related-wines] article", count: 1
     assert_select "[data-related-wines]", /Rioja Companion/
   end
 

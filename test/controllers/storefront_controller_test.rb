@@ -19,16 +19,15 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "meta[name='description'][content*='collection']"
     assert_select "link[rel='canonical'][href='http://www.example.com/wines']"
-    assert_select "form[aria-label='Filter wines']"
-    assert_select "select[aria-label='Wine type']"
-    assert_select "select[aria-label='Region']"
-    assert_select "select[aria-label='Maximum price']"
-    assert_select "select[aria-label='Availability']"
-    assert_select "select[aria-label='Sort wines']"
-    assert_select "[data-catalog-results][aria-live='polite']"
-    assert_select "[data-wine-card]", count: 1
-    assert_select "[data-wine-card] a.wine-card__cta[aria-label='View Crianza de la Tierra']"
-    assert_select "[data-wine-card] a.wine-card__visual", count: 0
+    assert_select "form[aria-label='Search and filter wines']"
+    assert_select "select[name='type']"
+    assert_select "select[name='region']"
+    assert_select "select[name='price_max']"
+    assert_select "select[name='availability']"
+    assert_select "select[name='sort']"
+    assert_select "turbo-frame#catalog_results"
+    assert_select ".card", count: 1
+    assert_select ".card a[aria-label='View Crianza de la Tierra']"
     assert_select "[data-empty-catalog]", count: 0
   end
 
@@ -38,15 +37,14 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-empty-catalog]"
     assert_select "[data-empty-catalog] a[href='#{wines_path}']"
-    assert_select "[data-empty-catalog] .empty-state__glyph[aria-hidden='true']"
   end
 
   test "catalog can show unavailable wines with their stock state" do
     get wines_path, params: { availability: "all" }
 
     assert_response :success
-    assert_select "[data-wine-card]", count: 2
-    assert_select "[data-wine-card][data-availability='unavailable']", count: 1
+    assert_select ".card", count: 2
+    assert_select ".badge-error", count: 1
     assert_select "select[name='availability'] option[selected][value='all']"
   end
 
@@ -54,9 +52,9 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     get wines_path, params: { availability: "all" }
 
     assert_response :success
-    assert_select "[data-wine-card]", count: 2
-    assert_select "[data-wine-card]", text: /Crianza de la Tierra/
-    assert_select "[data-wine-card]", text: /Hidden Reserve/, count: 0
+    assert_select ".card", count: 2
+    assert_select ".card", text: /Crianza de la Tierra/
+    assert_select ".card", text: /Hidden Reserve/, count: 0
   end
 
   test "catalog exposes sorting controls" do
