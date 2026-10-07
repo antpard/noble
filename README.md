@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/antpard/noble/actions/workflows/ci.yml/badge.svg)](https://github.com/antpard/noble/actions/workflows/ci.yml)
 
-Noble is a Rails wine-store mockup with a local catalog, a session-backed guest cart, and a simulated checkout flow.
+Noble is a Rails wine store for customers in Spain, with a local catalog, a session-backed cart, customer accounts, and Stripe-hosted card checkout. Noble never handles card details; a signed Stripe webhook confirms payment before an order can be fulfilled.
 
 ## Requirements
 
@@ -44,6 +44,38 @@ bin/dev
 ```
 
 The application is available at <http://localhost:3000>.
+
+## Stripe sandbox checkout
+
+Checkout uses Stripe test mode in development. Set these variables in the Rails process environment before starting the app; keep the secret key and webhook signing secret outside Git:
+
+```text
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+NOBLE_BASE_URL=http://localhost:3000
+NOBLE_STANDARD_DELIVERY_CENTS=<approved standard delivery price in cents>
+NOBLE_EXPRESS_DELIVERY_CENTS=<approved express delivery price in cents>
+NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
+```
+
+Noble does not supply production delivery prices or a reservation duration. Choose and configure them before testing checkout. Production requires an HTTPS `NOBLE_BASE_URL` and live-mode Stripe credentials supplied through the deployment secret manager.
+
+For local webhook delivery, start Rails, then run the Stripe CLI listener in another terminal:
+
+```bash
+stripe listen --forward-to localhost:3000/stripe/webhooks
+```
+
+Copy the listener's `whsec_...` value into `STRIPE_WEBHOOK_SECRET` for the Rails process and restart Rails. The webhook endpoint handles `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, and `charge.refunded`.
+
+Use Stripe's test mode to exercise these scenarios:
+
+1. Complete a card payment. Confirm the order stays pending until the webhook arrives, then becomes paid and the reserved stock stays reduced.
+2. Use a Stripe test payment method that is declined. Confirm Stripe reports the failure in hosted Checkout and allows another attempt there.
+3. Abandon/cancel that session or let it expire. Once Stripe reports expiry, confirm the order becomes retryable, the cart remains available and stock is restored once.
+4. Replay a webhook event and verify it does not create a second order or change stock twice.
+
+Review the event ID, Noble payment state, fulfilment state, stock and customer-facing confirmation for each scenario. Do not copy secret values into issue reports or logs.
 
 ## Cloudflare Tunnel development
 
@@ -107,16 +139,16 @@ For a read-only browser report during local development, open:
 
 The browser report accepts a `days` query parameter between 1 and 90, for example `/internal/funnel?days=7`. This route returns `404` outside development and test. The report shows raw event counts, conversion between consecutive steps, and consistency warnings; it does not silently deduplicate events.
 
-The current scope is a simulated guest purchase. Accounts, real payments, shipping integrations, email delivery, inventory synchronization, and back-office tooling are intentionally out of scope.
+The sandbox checkout and authenticated order history are implemented. Sandbox purchases still require account credentials, configured delivery prices and webhook forwarding. Production launch remains separate: confirm Stripe live-mode approval for wine sales, VAT and invoice handling, actual delivery pricing, a production domain and HTTPS, email delivery, database backup/restore, monitoring, and refund support before enabling live payments.
 
 The current MVP status and prioritized backlog are documented in [`docs/mvp-status.md`](docs/mvp-status.md).
 
 ## Demo order scenarios
 
-After loading the catalog, create reproducible order states for local review with:
+After loading the catalog, create reproducible demo orders for local review with:
 
 ```bash
 RAILS_ENV=development bin/rails demo:reset
 ```
 
-This creates or refreshes only `NBL-DEMO-RECEIVED`, `NBL-DEMO-PREPARING`, and `NBL-DEMO-SHIPPED`. Look them up at <http://localhost:3000/orders/lookup> to review the confirmation and status timeline. The task is development-only and does not modify the catalog or stock.
+This creates or refreshes only `NBL-DEMO-RECEIVED`, `NBL-DEMO-PREPARING`, and `NBL-DEMO-SHIPPED` for admin workflow review. Order lookup requires a signed-in account and only shows that customer's orders, so these unowned demo records are not visible through customer lookup. The task is development-only and does not modify the catalog or stock.

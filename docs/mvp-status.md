@@ -2,14 +2,19 @@
 
 ## Estado actual
 
-Noble es una tienda de vinos de desarrollo con compra como invitado y datos de catálogo locales. El recorrido principal está implementado y verificado:
+Noble es una tienda de vinos para España con catálogo local, cuentas de cliente, pago alojado por Stripe y back office administrativo. La integración está preparada para pruebas en sandbox; todavía faltan la validación operativa del sandbox y las decisiones comerciales necesarias para activar producción.
+
+## Implementado
 
 - Catálogo con búsqueda, filtros por tipo, región, precio y disponibilidad, y ordenación.
 - Fichas de vino con productor, región, cosecha, notas de cata, maridaje y ocasión recomendada.
 - Carrito en sesión con cantidades limitadas por stock y recuperación de líneas obsoletas.
-- Checkout de invitado con validación, selección de entrega y protección ante cambios de stock.
-- Pedido simulado con estados `received`, `preparing` y `shipped`.
-- Confirmación con referencia, resumen, timeline de estado y consulta posterior.
+- Checkout autenticado con validación postal para Península y Baleares, selección de entrega, reserva de stock y totales calculados en servidor.
+- Checkout alojado por Stripe en EUR; Noble no recibe ni almacena datos de tarjeta.
+- Webhooks Stripe con firma, idempotencia, verificación de importe/moneda/pedido y recuperación de reservas caducadas.
+- Confirmación y consulta de pedidos privadas por cuenta; el retorno del navegador no confirma el pago.
+- Estados separados de pago (`pending`, `paid`, `failed`, `expired`, `refunded`) y preparación (`received`, `preparing`, `shipped`).
+- Historial de pedidos, reintento de pagos fallidos/caducados y controles administrativos que solo permiten preparar pedidos pagados.
 - Funnel agregado local y reporte interno disponible solo en desarrollo/test.
 - SEO básico: títulos, descripciones, canonical, Open Graph, JSON-LD, robots y sitemap.
 - Diseño responsive y cobertura de accesibilidad en los recorridos principales.
@@ -34,25 +39,34 @@ RAILS_ENV=development bin/rails demo:reset
 
 La revisión manual debe cubrir catálogo, ficha, carrito, checkout, confirmación y lookup en móvil y escritorio. La checklist detallada está en [`docs/development-quality-checklist.md`](development-quality-checklist.md).
 
+## Estado de lanzamiento
+
+- **Sandbox:** integración implementada y CI verificado. La prueba manual real de pago, rechazo y caducidad en la cuenta Stripe todavía está pendiente de configurar las claves y el endpoint webhook del entorno.
+- **Producción:** no activar pagos live hasta completar la lista de decisiones y operaciones de abajo.
+
+Configuración requerida: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NOBLE_BASE_URL`, `NOBLE_STANDARD_DELIVERY_CENTS`, `NOBLE_EXPRESS_DELIVERY_CENTS` y `NOBLE_CHECKOUT_RESERVATION_MINUTES`. Los secretos deben residir fuera de Git; producción exige un dominio HTTPS. Los pasos de sandbox están en el [README](../README.md#stripe-sandbox-checkout).
+
+Antes de producción, confirmar: aprobación live de Stripe para vender vino, tratamiento de IVA/facturas, importes reales de entrega, proveedor de email, contacto y proceso de reembolsos, restauración de copias PostgreSQL y alertas operativas.
+
 ## Fuera de alcance
 
 Estas capacidades no forman parte del MVP actual:
 
-- Pagos reales o integración con un proveedor de pagos.
 - Gestión de usuarios y asignación de roles desde la interfaz.
 - Integración con transportistas, cálculo real de portes o seguimiento externo.
-- Envío de emails o notificaciones.
+- Envío de emails o notificaciones de pedido.
 - Sincronización de inventario con proveedores externos.
 - Importación/exportación de catálogo y eliminación física de vinos.
-- Deploy o configuración de producción.
+- Activación de pagos live y configuración de producción.
 
 ## Backlog priorizado
 
-### Prioridad alta
+### Pendiente para sandbox y producción
 
-- Revisar la dirección de producto y validar el contenido comercial con ejemplos reales.
-- Confirmar reglas de stock, entrega y precios antes de conectar servicios externos.
-- Mantener la suite `bin/ci` verde al ampliar el catálogo o el flujo de compra.
+- Configurar las claves de test y webhook endpoint en el entorno de sandbox.
+- Completar y registrar una compra aprobada, una rechazada y una cancelada/caducada; comprobar eventos duplicados.
+- Decidir importes y tratamiento fiscal de la entrega antes de cobrar a clientes.
+- Confirmar los requisitos de producción indicados arriba antes de activar credenciales live.
 
 ### Prioridad media
 
@@ -65,7 +79,3 @@ Estas capacidades no forman parte del MVP actual:
 - Evaluar pagos y operaciones adicionales solo después de definir requisitos de negocio.
 - Diseñar integraciones de inventario, entrega y notificaciones con contratos explícitos.
 - Preparar una estrategia de producción únicamente cuando el MVP de desarrollo esté aprobado.
-
-## Criterio para la siguiente iteración
-
-No se debe iniciar una integración externa por inercia. La siguiente iteración debe comenzar con una decisión de producto concreta, criterios de aceptación y una revisión del impacto en el checkout de invitado.

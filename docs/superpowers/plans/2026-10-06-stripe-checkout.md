@@ -155,13 +155,13 @@
 - Consumes: complete hosted-checkout and webhook flow from Tasks 1–4.
 - Produces: reproducible instructions and verification evidence for one successful, one declined, and one expired/cancelled sandbox purchase.
 
-- [ ] **Step 1: Add/adjust system coverage** for pending state before webhook, paid state after webhook, preserved cart after cancellation and no duplicate order/stock effects after webhook retry.
-- [ ] **Step 2: Run the focused system test and full `bin/ci`**; expected: checkout, account, admin, and existing security/style checks pass.
+- [x] **Step 1: Add/adjust system coverage** for pending state before webhook, paid state after webhook, preserved cart after cancellation and no duplicate order/stock effects after webhook retry.
+- [x] **Step 2: Run the focused system test and full `bin/ci`**; expected: checkout, account, admin, and existing security/style checks pass.
 - [ ] **Step 3: Configure sandbox webhook endpoint** for Noble and subscribe only to the required checkout session events; store the endpoint signing secret outside Git.
 - [ ] **Step 4: Perform sandbox scenarios** using Stripe's test payment methods; record event IDs, resulting Noble payment state, stock changes, and user-visible status without logging secrets.
-- [ ] **Step 5: Update README and MVP status** to distinguish sandbox-ready from production-ready and document required environment variables, delivery-price configuration, test steps, and operational reconciliation.
+- [x] **Step 5: Update README and MVP status** to distinguish sandbox-ready from production-ready and document required environment variables, delivery-price configuration, test steps, and operational reconciliation.
 - [ ] **Step 6: Review deployment prerequisites separately.** Confirm live Stripe approval, real delivery rates, production domain/HTTPS, outbound email, PostgreSQL backups/restores and monitoring before any live-mode activation.
-- [ ] **Step 7: Commit** as `docs: document Stripe checkout verification`.
+- [x] **Step 7: Commit** as `docs: document Stripe checkout verification`.
 
 ## Unresolved release inputs
 
