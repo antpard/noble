@@ -22,6 +22,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
+    assert_select "form[action='#{checkout_path}'][data-turbo='false']"
     assert_select "[aria-label='Checkout progress'] [aria-current='step']", count: 1
     assert_select "main", /Payment is completed securely on Stripe/
   end

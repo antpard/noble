@@ -20,6 +20,7 @@ class StripeCheckoutSessionTest < ActiveSupport::TestCase
       assert_equal "cs_test_noble_123", session.id
       assert_equal "https://checkout.stripe.com/c/pay/cs_test_noble_123", session.url
       assert_equal "payment", client.payload.fetch(:mode)
+      refute client.payload.key?(:payment_method_types)
       assert_equal "ana@example.com", client.payload.fetch(:customer_email)
       assert_equal order.id.to_s, client.payload.fetch(:client_reference_id)
       assert_equal({ order_id: order.id.to_s }, client.payload.fetch(:metadata))

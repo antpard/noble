@@ -47,7 +47,6 @@ class StripeCheckoutSession
   def payload
     {
       mode: "payment",
-      payment_method_types: [ "card" ],
       customer_email: @order.email,
       client_reference_id: @order.id.to_s,
       metadata: { order_id: @order.id.to_s },
