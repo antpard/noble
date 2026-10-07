@@ -165,6 +165,7 @@
     - expired + retry: API-expire → expired event → order `expired`/`cancelled`, stock released; "Try payment again" created a distinct new open session, re-expired cleanly. Full runbook in README / SDD ledger (local).
 - [x] **Step 5: Update README and MVP status** to distinguish sandbox-ready from production-ready and document required environment variables, delivery-price configuration, test steps, and operational reconciliation.
 - [ ] **Step 6: Review deployment prerequisites separately.** Confirm live Stripe approval, real delivery rates, production domain/HTTPS, outbound email, PostgreSQL backups/restores and monitoring before any live-mode activation.
+    - Review documented 2026-10-08 in the "Checklist de producción" of `docs/mvp-status.md` with the current status per item. Everything depends on external decisions/confirmations (Stripe live approval for wine sales, delivery amounts and labels, VAT/invoicing, HTTPS domain via `config/deploy.yml` proxy SSL, email provider, PostgreSQL backup/restore, monitoring, and operational refund contact); code poses no blocker. Keep this checkbox open until those items are confirmed.
 - [x] **Step 7: Commit** as `docs: document Stripe checkout verification`.
 
 ## Unresolved release inputs

@@ -79,6 +79,8 @@ Use Stripe's test mode to exercise these scenarios:
 
 Review the event ID, Noble payment state, fulfilment state, stock and customer-facing confirmation for each scenario. Do not copy secret values into issue reports or logs.
 
+These scenarios were executed against the Noble sandbox account on 2026-10-08: approved card payment (4242…), declined payment (4000…0002), and expired session with retry; each transitioned stock and payment state as described above. The status summary and the production-release checklist are in [docs/mvp-status.md](docs/mvp-status.md).
+
 ## Cloudflare Tunnel development
 
 For a temporary public URL, use two terminals. Start Rails first:

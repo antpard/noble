@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-Noble es una tienda de vinos para España con catálogo local, cuentas de cliente, pago alojado por Stripe y back office administrativo. La integración está preparada para pruebas en sandbox; todavía faltan la validación operativa del sandbox y las decisiones comerciales necesarias para activar producción.
+Noble es una tienda de vinos para España con catálogo local, cuentas de cliente, pago alojado por Stripe y back office administrativo. La integración está preparada para pruebas en sandbox y esas pruebas se han verificado con la cuenta de test; todavía faltan las decisiones comerciales y operativas necesarias para activar producción.
 
 ## Implementado
 
@@ -41,12 +41,27 @@ La revisión manual debe cubrir catálogo, ficha, carrito, checkout, confirmaci�
 
 ## Estado de lanzamiento
 
-- **Sandbox:** integración implementada y CI verificado. La prueba manual real de pago, rechazo y caducidad en la cuenta Stripe todavía está pendiente de configurar las claves y el endpoint webhook del entorno.
-- **Producción:** no activar pagos live hasta completar la lista de decisiones y operaciones de abajo.
+- **Sandbox:** verificado el 2026-10-08 en la cuenta de test (`acct_1UNfy0R3rrkfoP3h`) con `stripe listen` reenviando solo los eventos de checkout requeridos a `localhost:3000/stripe/webhooks` y las claves de prueba solo en el `.env` local ignorado por Git. Escenarios con tarjetas de prueba:
+  - Compra aprobada (4242…): `checkout.session.completed` → pedido `pending`→`paid` (preparación `received`), storefront "Payment received", stock 9→8.
+  - Pago rechazado (4000…0002): aviso de declinación en la página alojada, pedido `pending` con stock retenido, sesión Stripe `open`.
+  - Caducado + reintento: expiración → pedido `expired`/`cancelled`, stock liberado; "Try payment again" abre una sesión nueva y re-expira limpio.
+  Evidencia (event IDs, estados y variaciones de stock) en el ledger SDD local; runbook en el [README](../README.md#stripe-sandbox-checkout).
+- **Producción:** no activar pagos live hasta cerrar la checklist de producción (Task 5 Step 6) de abajo.
 
 Configuración requerida: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NOBLE_BASE_URL`, `NOBLE_STANDARD_DELIVERY_CENTS`, `NOBLE_EXPRESS_DELIVERY_CENTS` y `NOBLE_CHECKOUT_RESERVATION_MINUTES`. Los secretos deben residir fuera de Git; producción exige un dominio HTTPS. Los pasos de sandbox están en el [README](../README.md#stripe-sandbox-checkout).
 
-Antes de producción, confirmar: aprobación live de Stripe para vender vino, tratamiento de IVA/facturas, importes reales de entrega, proveedor de email, contacto y proceso de reembolsos, restauración de copias PostgreSQL y alertas operativas.
+### Checklist de producción (Task 5 Step 6)
+
+Revisión documentada de prerrequisitos antes de activar pagos live. Todos dependen de decisiones o confirmaciones externas; el código no bloquea ninguna:
+
+- [ ] Aprobación live de Stripe para la venta de vino: confirmarla con Stripe; el sandbox no equivale a capacidad de procesar pagos reales.
+- [ ] Importes reales y etiquetas de entrega: fijar `NOBLE_STANDARD_DELIVERY_CENTS` / `NOBLE_EXPRESS_DELIVERY_CENTS` y sus etiquetas públicas (hoy 495/995 de prueba, sin decidir).
+- [ ] Tratamiento de IVA y facturas del catálogo y de los portes.
+- [ ] Dominio y HTTPS de producción: definir `NOBLE_BASE_URL` (HTTPS), activar el proxy SSL de `config/deploy.yml` y `config.force_ssl`/`assume_ssl` en `production.rb`.
+- [ ] Email saliente: proveedor y proceso de notificaciones (fuera de alcance del MVP actual; el mailer apunta a `example.com`).
+- [ ] Copias y restauración PostgreSQL: sin backups ni restore auditado configurados (solo acceso a la base); decidir destino y probar la restauración.
+- [ ] Monitorización y alertas operativas: sin observabilidad de producción configurada.
+- [ ] Contacto operativo y proceso de reembolsos: definir quién responde y cómo; los reembolsos vía webhook `charge.refunded` ya están implementados y verificados en sandbox.
 
 ## Fuera de alcance
 
@@ -61,12 +76,11 @@ Estas capacidades no forman parte del MVP actual:
 
 ## Backlog priorizado
 
-### Pendiente para sandbox y producción
+### Pendiente para producción
 
-- Configurar las claves de test y webhook endpoint en el entorno de sandbox.
-- Completar y registrar una compra aprobada, una rechazada y una cancelada/caducada; comprobar eventos duplicados.
+- Completado en sandbox (2026-10-08): claves de test y webhook (`stripe listen`), compra aprobada/rechazada/caducada, reintento y eventos duplicados; ver README y evidencia en el ledger SDD local.
 - Decidir importes y tratamiento fiscal de la entrega antes de cobrar a clientes.
-- Confirmar los requisitos de producción indicados arriba antes de activar credenciales live.
+- Cerrar la checklist de producción del Task 5 Step 6 antes de activar credenciales live.
 
 ### Prioridad media
 
