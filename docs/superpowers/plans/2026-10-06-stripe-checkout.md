@@ -141,7 +141,7 @@
 - [x] **Step 5: Rework admin order operations.** Include payment state and totals in list/detail/CSV; ensure only paid orders can be advanced; show unpaid/cancelled states and prevent preparing/shipping actions. Include pending payments requiring attention in dashboard.
 - [x] **Step 6: Update existing order lookup routes/views and their tests** to preserve an authenticated account recovery/status path without exposing existence or PII by reference. Show a pending state and a safe way to recheck status after returning from Stripe; do not treat the return URL as payment evidence.
 - [x] **Step 7: Run focused order/account/admin/system tests and `bin/rubocop`; expected: order data is isolated and admin lifecycle reflects payment state.**
-- [ ] **Step 8: Commit** as `feat: secure paid order status and operations`.
+- [x] **Step 8: Commit** as `feat: secure paid order status and operations`.
 
 ### Task 5: Stripe sandbox purchase and release readiness checks
 
