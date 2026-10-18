@@ -43,7 +43,7 @@ Start Rails and the asset watcher with:
 bin/dev
 ```
 
-The application is available at <http://localhost:3000>.
+The application is available at <http://localhost:4500>.
 
 ## Stripe sandbox checkout
 
@@ -52,7 +52,7 @@ Checkout uses Stripe test mode in development. Set these variables in the Rails 
 ```text
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
-NOBLE_BASE_URL=http://localhost:3000
+NOBLE_BASE_URL=http://localhost:4500
 NOBLE_STANDARD_DELIVERY_CENTS=<approved standard delivery price in cents>
 NOBLE_EXPRESS_DELIVERY_CENTS=<approved express delivery price in cents>
 NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
@@ -65,7 +65,7 @@ Kamal passes `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as container secret
 For local webhook delivery, start Rails, then run the Stripe CLI listener in another terminal:
 
 ```bash
-stripe listen --forward-to localhost:3000/stripe/webhooks
+stripe listen --forward-to localhost:4500/stripe/webhooks
 ```
 
 Copy the listener's `whsec_...` value into `STRIPE_WEBHOOK_SECRET` for the Rails process and restart Rails. The webhook endpoint handles `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, and `charge.refunded`.
@@ -92,7 +92,7 @@ bin/dev
 In a second terminal, start the tunnel:
 
 ```bash
-cloudflared tunnel --url http://127.0.0.1:3000
+cloudflared tunnel --url http://127.0.0.1:4500
 ```
 
 Then restart Rails with the hostname from the tunnel URL, without the `https://` prefix:
@@ -139,7 +139,7 @@ bin/rails 'funnel:report[30]'
 
 For a read-only browser report during local development, open:
 
-<http://localhost:3000/internal/funnel>
+<http://localhost:4500/internal/funnel>
 
 The browser report accepts a `days` query parameter between 1 and 90, for example `/internal/funnel?days=7`. This route returns `404` outside development and test. The report shows raw event counts, conversion between consecutive steps, and consistency warnings; it does not silently deduplicate events.
 

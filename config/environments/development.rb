@@ -12,7 +12,8 @@ Rails.application.configure do
   # Show full error reports.
   config.consider_all_requests_local = true
 
-  # Allow the current Cloudflare Tunnel hostname when it is provided.
+  # Allow the development hostname and the current Cloudflare Tunnel hostname.
+  config.hosts << "noble.spluca.org"
   cloudflare_tunnel_host = ENV["CLOUDFLARE_TUNNEL_HOST"]
   config.hosts << cloudflare_tunnel_host if cloudflare_tunnel_host.present?
 
@@ -42,7 +43,7 @@ Rails.application.configure do
   config.action_mailer.perform_caching = false
 
   # Set localhost to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+  config.action_mailer.default_url_options = { host: "localhost", port: 4500 }
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
