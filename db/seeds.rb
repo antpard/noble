@@ -16,7 +16,17 @@ wines = [
   { name: "Nocturne Orange", producer: "Luna Cellars", slug: "nocturne-orange", wine_type: "Orange", region: "Catalonia", country: "Spain", vintage: 2022, price_cents: 2400, stock: 0, tasting_notes: "Apricot skin, tea, and a dry herbal edge.", pairing: "Roasted squash and aged cheese", occasion: "Slow Sunday cooking", visual_tone: "apricot" },
   { name: "Granite & Smoke", producer: "Domaine Vieux", slug: "granite-and-smoke", wine_type: "Red", region: "Douro", country: "Portugal", vintage: 2020, price_cents: 3100, stock: 7, tasting_notes: "Black plum, graphite, and baking spice.", pairing: "Charred aubergine and slow-cooked beans", occasion: "Dinner with depth", visual_tone: "ink" },
   { name: "Alba Meadow", producer: "Tenuta Alba", slug: "alba-meadow", wine_type: "White", region: "Piedmont", country: "Italy", vintage: 2023, price_cents: 1700, stock: 20, tasting_notes: "Green apple, almond blossom, and soft salinity.", pairing: "Risotto and roasted fennel", occasion: "A bright first course", visual_tone: "butter" },
-  { name: "Quiet Geometry", producer: "Field Notes", slug: "quiet-geometry", wine_type: "Orange", region: "Styria", country: "Austria", vintage: 2021, price_cents: 3600, stock: 5, tasting_notes: "Dried apricot, chamomile, and gentle tannin.", pairing: "Spiced lentils and hard cheese", occasion: "An adventurous table", visual_tone: "ochre" }
+  { name: "Quiet Geometry", producer: "Field Notes", slug: "quiet-geometry", wine_type: "Orange", region: "Styria", country: "Austria", vintage: 2021, price_cents: 3600, stock: 5, tasting_notes: "Dried apricot, chamomile, and gentle tannin.", pairing: "Spiced lentils and hard cheese", occasion: "An adventurous table", visual_tone: "ochre" },
+  { name: "Valle Seco", producer: "Viñedos del Ruedo", slug: "valle-seco", wine_type: "White", region: "Rueda", country: "Spain", vintage: 2023, price_cents: 1900, stock: 15, tasting_notes: "Pale straw with fresh citrus, green apple and a crisp, stony finish.", pairing: "Tapas, olives and grilled white fish", occasion: "Easy aperitif", visual_tone: "wheat" },
+  { name: "Picos Altos", producer: "Bodega Picos", slug: "picos-altos", wine_type: "Red", region: "Ribera del Duero", country: "Spain", vintage: 2020, price_cents: 3200, stock: 10, tasting_notes: "Dark berries, cedar, tobacco and fine-grained tannins.", pairing: "Roasted lamb, wild mushrooms and aged cheese", occasion: "Special dinner", visual_tone: "ink" },
+  { name: "Flor de Costa", producer: "Costa Viva", slug: "flor-de-costa", wine_type: "Rosé", region: "Navarra", country: "Spain", vintage: 2023, price_cents: 1700, stock: 24, tasting_notes: "Bright strawberry, raspberry and a clean, dry finish.", pairing: "Gazpacho, rice salads and charred prawns", occasion: "Sunny lunch", visual_tone: "coral" },
+  { name: "Bruma Brut", producer: "Cava Bruma", slug: "bruma-brut", wine_type: "Sparkling", region: "Penedès", country: "Spain", vintage: 2022, price_cents: 2400, stock: 12, tasting_notes: "Green apple, lemon peel, brioche and fine bubbles.", pairing: "Oysters, croquettes and almond pastries", occasion: "Celebration", visual_tone: "butter" },
+  { name: "Raíces Naranjas", producer: "Adegas Raíces", slug: "raices-naranjas", wine_type: "Orange", region: "Ribeiro", country: "Spain", vintage: 2021, price_cents: 2600, stock: 6, tasting_notes: "Dried apricot, orange peel, chamomile and gentle tannins.", pairing: "Spiced vegetables, tofu and hard cheeses", occasion: "Adventurous table", visual_tone: "apricot" },
+  { name: "Côte Sombre", producer: "Domaine des Collines", slug: "cote-sombre", wine_type: "Red", region: "Languedoc", country: "France", vintage: 2022, price_cents: 2100, stock: 16, tasting_notes: "Black cherry, herbs de Provence, pepper and supple tannins.", pairing: "Grilled sausages, ratatouille and lentils", occasion: "Casual dinner", visual_tone: "clay" },
+  { name: "Garten Weiss", producer: "Weingut Garten", slug: "garten-weiss", wine_type: "White", region: "Mosel", country: "Germany", vintage: 2023, price_cents: 1900, stock: 18, tasting_notes: "Ripe pear, white peach, slate minerality and bright acidity.", pairing: "Asparagus, trout and mild cheeses", occasion: "Spring table", visual_tone: "sage" },
+  { name: "Rosa di Collina", producer: "Agricola Collina", slug: "rosa-di-collina", wine_type: "Rosé", region: "Abruzzo", country: "Italy", vintage: 2023, price_cents: 1800, stock: 14, tasting_notes: "Wild cherry, citrus zest and a fresh, savoury finish.", pairing: "Seafood pasta, bruschetta and roasted peppers", occasion: "Al fresco", visual_tone: "coral" },
+  { name: "Solstizio", producer: "Cantina Solstizio", slug: "solstizio", wine_type: "Sparkling", region: "Trentino", country: "Italy", vintage: 2021, price_cents: 2900, stock: 7, tasting_notes: "Golden apple, hazelnut, brioche and persistent bubbles.", pairing: "Risotto, fried vegetables and fruit tarts", occasion: "Small celebration", visual_tone: "plum" },
+  { name: "Amanecer Dorado", producer: "Adegas Amanecer", slug: "amanecer-dorado", wine_type: "White", region: "Galicia", country: "Spain", vintage: 2023, price_cents: 2000, stock: 22, tasting_notes: "Lime, white flowers, sea spray and a zesty finish.", pairing: "Galician octopus, mussels and leafy salads", occasion: "Coastal feast", visual_tone: "butter" }
 ]
 
 photo_files = {
@@ -27,7 +37,17 @@ photo_files = {
   "nocturne-orange" => "nocturne-orange.png",
   "granite-and-smoke" => "granite-and-smoke.png",
   "alba-meadow" => "alba-meadow.png",
-  "quiet-geometry" => "quiet-geometry.png"
+  "quiet-geometry" => "quiet-geometry.png",
+  "valle-seco" => "valle-seco.png",
+  "picos-altos" => "picos-altos.png",
+  "flor-de-costa" => "flor-de-costa.png",
+  "bruma-brut" => "bruma-brut.png",
+  "raices-naranjas" => "raices-naranjas.png",
+  "cote-sombre" => "cote-sombre.png",
+  "garten-weiss" => "garten-weiss.png",
+  "rosa-di-collina" => "rosa-di-collina.png",
+  "solstizio" => "solstizio.png",
+  "amanecer-dorado" => "amanecer-dorado.png"
 }
 
 wines.each do |attributes|
