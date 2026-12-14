@@ -3,3 +3,33 @@
 @plugin "./daisyui.mjs" {
   themes: autumn --default;
 }
+
+/* Noble's public storefront theme: warm paper, ink, and a layered garnet palette. */
+@layer base {
+  body[data-theme="noble"] {
+    color-scheme: light;
+    --color-base-100: oklch(97% 0.018 84);
+    --color-base-200: oklch(93% 0.026 82);
+    --color-base-300: oklch(86% 0.035 18);
+    --color-base-content: oklch(25% 0.025 15);
+    --color-primary: oklch(43% 0.15 15);
+    --color-primary-content: oklch(97% 0.018 84);
+    --color-secondary: oklch(34% 0.12 8);
+    --color-secondary-content: oklch(97% 0.018 84);
+    --color-accent: oklch(78% 0.075 8);
+    --color-accent-content: oklch(29% 0.07 12);
+    --color-neutral: oklch(27% 0.035 12);
+    --color-neutral-content: oklch(97% 0.018 84);
+    --color-info: oklch(47% 0.085 355);
+    --color-info-content: oklch(97% 0.018 84);
+    --color-success: oklch(43% 0.095 8);
+    --color-success-content: oklch(97% 0.018 84);
+    --color-warning: oklch(73% 0.09 28);
+    --color-warning-content: oklch(29% 0.07 12);
+    --color-error: oklch(46% 0.15 18);
+    --color-error-content: oklch(97% 0.018 84);
+    --radius-selector: 0.35rem;
+    --radius-field: 0.35rem;
+    --radius-box: 0.65rem;
+  }
+}

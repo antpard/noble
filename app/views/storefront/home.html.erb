@@ -1,21 +1,29 @@
 <% content_for :title, "Noble — wines for the table" %>
 <% content_for :meta_description, "A considered collection of expressive wines for long lunches, late dinners, and good company." %>
 
-<section class="hero min-h-[28rem] overflow-hidden bg-neutral text-neutral-content sm:min-h-[34rem]">
-  <div class="hero-content flex-col w-full max-w-7xl items-center justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row lg:py-16">
-    <div class="max-w-xl">
-      <p class="mb-3 text-sm font-semibold uppercase tracking-[.18em] text-primary-content">Small producers · Good company</p>
-      <h1 class="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Wine with a little more <em class="font-serif font-normal">character.</em></h1>
-      <p class="mt-5 max-w-lg text-lg leading-relaxed text-neutral-content/80">A considered collection of bottles for long lunches, late dinners, and the stories in between.</p>
-      <div class="mt-7"><%= link_to "Explore the collection", wines_path, class: "btn btn-primary" %></div>
+<section class="relative isolate overflow-hidden bg-secondary text-secondary-content">
+  <div class="absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-accent/70 blur-3xl" aria-hidden="true"></div>
+  <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-20">
+    <div class="max-w-2xl py-3">
+      <p class="mb-5 text-xs font-bold uppercase tracking-[.24em] text-accent">Noble journal · Issue no. 01</p>
+      <h1 class="font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl">A table set for <em class="text-accent">discovery.</em></h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-secondary-content/85">Independent wines with a sense of place. Pick a bottle, pull up a chair, and see where the evening goes.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <%= link_to "Explore the collection", wines_path, class: "btn border-0 bg-accent text-accent-content hover:bg-accent/90" %>
+        <span class="text-sm font-medium text-secondary-content/75">Selected from small producers</span>
+      </div>
     </div>
-    <%= image_tag "storefront/table.png", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[4/3] w-full max-w-xl rounded-box object-cover shadow-2xl" %>
+    <figure class="relative ml-auto w-full max-w-2xl">
+      <div class="absolute -bottom-4 -left-4 -z-10 h-2/3 w-2/3 bg-primary sm:-bottom-6 sm:-left-6" aria-hidden="true"></div>
+      <%= image_tag "storefront/table.png", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[5/4] w-full object-cover shadow-xl" %>
+      <figcaption class="absolute bottom-3 right-3 bg-base-100 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content sm:bottom-5 sm:right-5">The long lunch edit</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16" id="our-table">
-  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-    <div><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">The edit</p><h2 class="mt-2 text-3xl font-semibold">For tonight, or whenever it arrives.</h2></div>
+  <div class="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-5">
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">01 / The edit</p><h2 class="mt-2 max-w-2xl font-serif text-3xl font-medium sm:text-4xl">For tonight, or whenever it arrives.</h2></div>
     <%= link_to "View all wines", wines_path, class: "link link-primary font-semibold" %>
   </div>
   <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -23,10 +31,10 @@
   </div>
 </section>
 
-<section class="bg-base-200 px-5 py-12 sm:px-8 sm:py-16">
-  <div class="mx-auto max-w-3xl text-center">
-    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">How we choose</p>
-    <h2 class="mt-2 text-3xl font-semibold">Honest bottles, made by people who care about the soil.</h2>
-    <p class="mt-4 leading-relaxed text-base-content/75">We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p>
+<section class="bg-accent px-5 py-12 text-accent-content sm:px-8 sm:py-16">
+  <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-[.7fr_1.3fr] md:items-end">
+    <p class="text-xs font-bold uppercase tracking-[.2em]">02 / How we choose</p>
+    <div><h2 class="max-w-3xl font-serif text-3xl font-medium leading-tight sm:text-4xl">Honest bottles, made by people who care about the soil.</h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-accent-content/80">We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p></div>
   </div>
 </section>

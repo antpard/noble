@@ -37,11 +37,7 @@ module Admin
 
     def update_status
       @order = Order.find(params[:id])
-      Order.transaction do
-        before = @order.status
-        @order.advance_to!(status_params)
-        AdminAuditEvent.record!(actor: Current.user, action: "order.status_changed", record: @order, before: { status: before }, after: { status: @order.status })
-      end
+      Admin::AdvanceOrderStatus.call!(actor: Current.user, order: @order, target_status: status_params)
       respond_to do |format|
         format.html { redirect_to admin_order_path(@order.id), notice: "Order status updated." }
         format.turbo_stream do
