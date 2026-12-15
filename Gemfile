@@ -70,6 +70,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
+  # Chrome 158+ rejects the wildcard storage origin used by Capybara 3.40.0.
+  # Use the merged upstream fix until it is released to RubyGems.
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb"
   gem "selenium-webdriver"
 end

@@ -2,12 +2,12 @@
 service: noble
 
 # Name of the container image (use your-user/app-name on external registries).
-image: noble
+image: ghcr.io/antpard/noble
 
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - <%= ENV.fetch("NOBLE_SERVER_IP") %>
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -20,21 +20,16 @@ servers:
 #
 # Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
 #
-# proxy:
-#   ssl: true
-#   host: app.example.com
+proxy:
+  ssl: true
+  host: <%= ENV.fetch("NOBLE_DOMAIN") %>
 
 # Where you keep your container images.
 registry:
-  # Alternatives: hub.docker.com / registry.digitalocean.com / ghcr.io / ...
-  server: localhost:5555
-
-  # Needed for authenticated registries.
-  # username: your-user
-
-  # Always use an access token rather than real password when possible.
-  # password:
-  #   - KAMAL_REGISTRY_PASSWORD
+  server: ghcr.io
+  username: antpard
+  password:
+    - KAMAL_REGISTRY_PASSWORD
 
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 env:
@@ -42,27 +37,26 @@ env:
     - RAILS_MASTER_KEY
     - STRIPE_SECRET_KEY
     - STRIPE_WEBHOOK_SECRET
+    - NOBLE_DATABASE_PASSWORD
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
     SOLID_QUEUE_IN_PUMA: true
 
-    # Set these per production destination before deploying. Checkout fails closed
-    # when delivery prices or the reservation duration are missing.
-    # NOBLE_BASE_URL: https://shop.example.com
-    # NOBLE_STANDARD_DELIVERY_CENTS: <standard delivery price in cents>
-    # NOBLE_EXPRESS_DELIVERY_CENTS: <express delivery price in cents>
-    # NOBLE_CHECKOUT_RESERVATION_MINUTES: <reservation duration>
+    NOBLE_BASE_URL: <%= ENV.fetch("NOBLE_BASE_URL") %>
+    NOBLE_STANDARD_DELIVERY_CENTS: <%= ENV.fetch("NOBLE_STANDARD_DELIVERY_CENTS") %>
+    NOBLE_EXPRESS_DELIVERY_CENTS: <%= ENV.fetch("NOBLE_EXPRESS_DELIVERY_CENTS") %>
+    NOBLE_CHECKOUT_RESERVATION_MINUTES: <%= ENV.fetch("NOBLE_CHECKOUT_RESERVATION_MINUTES") %>
+    NOBLE_DATABASE_HOST: <%= ENV.fetch("NOBLE_DATABASE_HOST") %>
+    NOBLE_DATABASE_PORT: <%= ENV.fetch("NOBLE_DATABASE_PORT", "5432") %>
+    NOBLE_DATABASE_USERNAME: <%= ENV.fetch("NOBLE_DATABASE_USERNAME", "noble") %>
+    NOBLE_DATABASE_SSLMODE: require
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
 
     # Set number of cores available to the application on each server (default: 1).
     # WEB_CONCURRENCY: 2
-
-    # Match this to any external database server to configure Active Record correctly
-    # Use noble-db for a db accessory server on same machine via local kamal docker network.
-    # DB_HOST: 192.168.0.2
 
     # Log everything from Rails
     # RAILS_LOG_LEVEL: debug
@@ -94,7 +88,7 @@ builder:
   #
   # # Pass arguments and secrets to the Docker build process
   # args:
-  #   RUBY_VERSION: 4.0.6
+  #   RUBY_VERSION: 4.0.10
   # secrets:
   #   - GITHUB_TOKEN
   #   - RAILS_MASTER_KEY

@@ -18,7 +18,7 @@ class WinesControllerTest < ActionDispatch::IntegrationTest
       assert_select "+ dd", /Weeknight table/
     end
     assert_select "[data-add-to-cart]"
-    assert_select ".badge-success", /In stock/
+    assert_select ".text-success", /In stock/
     assert_select "input[name='quantity'][max='3']"
   end
 

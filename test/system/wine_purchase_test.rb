@@ -5,7 +5,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(390, 844)
     visit wines_path
 
-    assert_selector ".card a[aria-label='View Crianza de la Tierra']"
+    assert_selector "article a[aria-label='View Crianza de la Tierra']"
     find("summary[aria-label='Wine filters']").click
     assert_selector "form[aria-label='Search and filter wines'] select[name='type']"
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
