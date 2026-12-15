@@ -26,8 +26,8 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='availability']"
     assert_select "select[name='sort']"
     assert_select "turbo-frame#catalog_results"
-    assert_select ".card", count: 1
-    assert_select ".card a[aria-label='View Crianza de la Tierra']"
+    assert_select "turbo-frame#catalog_results article", count: 1
+    assert_select "turbo-frame#catalog_results article a[aria-label='View Crianza de la Tierra']"
     assert_select "[data-empty-catalog]", count: 0
   end
 
@@ -43,8 +43,8 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     get wines_path, params: { availability: "all" }
 
     assert_response :success
-    assert_select ".card", count: 2
-    assert_select ".badge-error", count: 1
+    assert_select "turbo-frame#catalog_results article", count: 2
+    assert_select "turbo-frame#catalog_results .text-error", count: 1
     assert_select "select[name='availability'] option[selected][value='all']"
   end
 
@@ -52,9 +52,9 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     get wines_path, params: { availability: "all" }
 
     assert_response :success
-    assert_select ".card", count: 2
-    assert_select ".card", text: /Crianza de la Tierra/
-    assert_select ".card", text: /Hidden Reserve/, count: 0
+    assert_select "turbo-frame#catalog_results article", count: 2
+    assert_select "turbo-frame#catalog_results article", text: /Crianza de la Tierra/
+    assert_select "turbo-frame#catalog_results article", text: /Hidden Reserve/, count: 0
   end
 
   test "catalog exposes sorting controls" do

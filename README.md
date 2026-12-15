@@ -6,22 +6,22 @@ Noble is a Rails wine store for customers in Spain, with a local catalog, a sess
 
 ## Requirements
 
-- Ruby and Bundler compatible with the versions in `Gemfile.lock`
+- Ruby `4.0.10` from `.ruby-version` and its bundled Bundler
 - Docker with Docker Compose
 - PostgreSQL is provided by the project Compose file
 
 ## Local setup
 
-Start the development and test databases:
+Install Ruby `4.0.10` with your Ruby version manager, then start PostgreSQL:
 
 ```bash
 docker compose up -d
 ```
 
-Prepare the development database and load the catalog:
+Install gems and prepare the database, then load the wine catalog:
 
 ```bash
-bin/rails db:migrate
+bin/setup
 bin/rails db:seed
 ```
 
@@ -60,7 +60,7 @@ NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
 
 Noble does not supply production delivery prices or a reservation duration. Choose and configure them before testing checkout. Production requires an HTTPS `NOBLE_BASE_URL` and live-mode Stripe credentials supplied through the deployment secret manager.
 
-Kamal passes `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as container secrets. Store their live-mode values in the deployment secret source (never in Git); configure `NOBLE_BASE_URL`, both delivery-price variables, and `NOBLE_CHECKOUT_RESERVATION_MINUTES` as destination-specific clear environment values in `config/deploy.yml` after deciding the production domain, prices, and reservation duration.
+Production uses live-mode Stripe credentials stored outside Git. Set `NOBLE_BASE_URL`, the delivery prices and `NOBLE_CHECKOUT_RESERVATION_MINUTES` in the deployment environment after deciding the production domain, prices and reservation duration. See [Production deployment with Kamal](#production-deployment-with-kamal) for the full setup.
 
 For local webhook delivery, start Rails, then run the Stripe CLI listener in another terminal:
 
@@ -80,6 +80,50 @@ Use Stripe's test mode to exercise these scenarios:
 Review the event ID, Noble payment state, fulfilment state, stock and customer-facing confirmation for each scenario. Do not copy secret values into issue reports or logs.
 
 These scenarios were executed against the Noble sandbox account on 2026-10-08: approved card payment (4242…), declined payment (4000…0002), and expired session with retry; each transitioned stock and payment state as described above. The status summary and the production-release checklist are in [docs/mvp-status.md](docs/mvp-status.md).
+
+## Production deployment with Kamal
+
+The Kamal configuration targets one Ubuntu/AMD64 server, GitHub Container Registry and an external managed PostgreSQL server. It enables Kamal's Let's Encrypt proxy and HTTPS. The production database user must be able to access four databases: `noble_production`, `noble_production_cache`, `noble_production_queue` and `noble_production_cable`. Database connections use TLS.
+
+Before the first deployment, prepare:
+
+- A server with Docker installed, SSH access for the current user, and inbound ports 22, 80 and 443 open.
+- An `A` record for the production domain pointing to that server.
+- A managed PostgreSQL endpoint and the four databases above.
+- A GitHub CLI login for `antpard` with permission to publish and pull packages (`gh auth refresh --hostname github.com --scopes read:packages,write:packages`).
+- The Rails master key, production Stripe keys, database password, delivery prices and stock-reservation duration. Keep credentials in a password manager or secret manager, never in Git.
+
+Set these variables in the deployment shell or secret manager:
+
+```text
+NOBLE_SERVER_IP=<server IPv4 address>
+NOBLE_DOMAIN=<production hostname>
+NOBLE_BASE_URL=https://<production hostname>
+NOBLE_DATABASE_HOST=<managed PostgreSQL hostname>
+NOBLE_DATABASE_PORT=5432
+NOBLE_DATABASE_USERNAME=noble
+NOBLE_DATABASE_PASSWORD=<database password>
+NOBLE_STANDARD_DELIVERY_CENTS=<standard delivery price in cents>
+NOBLE_EXPRESS_DELIVERY_CENTS=<express delivery price in cents>
+NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
+KAMAL_REGISTRY_PASSWORD=<GitHub token with write:packages>
+STRIPE_SECRET_KEY=<production Stripe secret key>
+STRIPE_WEBHOOK_SECRET=<production webhook signing secret>
+```
+
+After refreshing the GitHub CLI permissions, load its package token without printing it:
+
+```bash
+export KAMAL_REGISTRY_PASSWORD="$(gh auth token)"
+```
+
+`.kamal/secrets` reads these secrets from the environment and reads `RAILS_MASTER_KEY` from `config/master.key`. After the server, DNS, database, delivery policy and Stripe live approval are ready, build and deploy with:
+
+```bash
+bin/kamal setup
+```
+
+The container entrypoint prepares the Rails databases during startup. Check the release with `bin/kamal details` and inspect logs with `bin/kamal logs`. Do not run `kamal setup` until the infrastructure and production values above are set; they are not yet present in this repository.
 
 ## Cloudflare Tunnel development
 
@@ -122,6 +166,8 @@ Run all checks used by CI, including style and security audits:
 ```bash
 bin/ci
 ```
+
+The system tests require a local Chrome/Chromium installation.
 
 ## Funnel report
 
