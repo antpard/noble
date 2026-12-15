@@ -1,6 +1,7 @@
 class AdminAuditEvent < ApplicationRecord
   ACTIONS = %w[
     wine.created wine.updated wine.stock_changed wine.visibility_changed order.status_changed
+    journal_article.created journal_article.updated journal_article.deleted
   ].freeze
 
   belongs_to :user

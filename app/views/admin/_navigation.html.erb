@@ -5,6 +5,7 @@
   <ul class="menu menu-horizontal flex-wrap sm:ml-auto">
     <li><%= link_to "Dashboard", admin_path, class: (current_page?(admin_path) ? "menu-active" : nil) %></li>
     <li><%= link_to "Wines", admin_wines_path, class: (current_page?(admin_wines_path) ? "menu-active" : nil) %></li>
+    <li><%= link_to "Journal", admin_journal_articles_path, class: (controller_path.start_with?("admin/journal_articles") ? "menu-active" : nil) %></li>
     <li><%= link_to "Orders", admin_orders_path, class: (current_page?(admin_orders_path) || controller_path.start_with?("admin/orders") ? "menu-active" : nil) %></li>
     <li><%= link_to "Activity", admin_audit_events_path, class: (current_page?(admin_audit_events_path) ? "menu-active" : nil) %></li>
   </ul>

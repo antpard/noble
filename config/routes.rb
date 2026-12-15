@@ -19,6 +19,7 @@ Rails.application.routes.draw do
       end
       collection { patch :bulk_update }
     end
+    resources :journal_articles, except: :show
     resources :orders, only: %i[index show] do
       member { patch :update_status }
     end

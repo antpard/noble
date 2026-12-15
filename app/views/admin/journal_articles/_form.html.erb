@@ -1,0 +1,18 @@
+<%= form_with model: [:admin, article], html: { class: "mt-5 grid gap-5" } do |form| %>
+  <% if article.errors.any? %><div class="alert alert-error" role="alert"><span><%= article.errors.full_messages.to_sentence %></span></div><% end %>
+  <section class="card bg-base-100 shadow"><div class="card-body">
+    <h2 class="card-title">Story</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <fieldset class="fieldset md:col-span-2"><%= form.label :title, class: "fieldset-legend" %><%= form.text_field :title, required: true, class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :slug, "URL slug", class: "fieldset-legend" %><%= form.text_field :slug, required: true, pattern: "[a-z0-9]+(-[a-z0-9]+)*", class: "input input-bordered w-full" %><p class="text-xs text-base-content/60">Lowercase letters, numbers and hyphens.</p></fieldset>
+      <fieldset class="fieldset"><%= form.label :category, class: "fieldset-legend" %><%= form.text_field :category, required: true, placeholder: "At the table", class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset md:col-span-2"><%= form.label :excerpt, "Short introduction", class: "fieldset-legend" %><%= form.text_area :excerpt, required: true, rows: 3, class: "textarea textarea-bordered w-full" %></fieldset>
+      <fieldset class="fieldset md:col-span-2"><%= form.label :body, "Article body", class: "fieldset-legend" %><%= form.text_area :body, required: true, rows: 16, class: "textarea textarea-bordered w-full" %><p class="text-xs text-base-content/60">Separate paragraphs with a blank line.</p></fieldset>
+    </div>
+  </div></section>
+  <section class="card bg-base-100 shadow"><div class="card-body">
+    <h2 class="card-title">Publication</h2>
+    <fieldset class="fieldset max-w-md"><%= form.label :published_at, "Publish at", class: "fieldset-legend" %><%= form.datetime_local_field :published_at, value: article.published_at&.strftime("%Y-%m-%dT%H:%M"), class: "input input-bordered w-full" %><p class="text-xs text-base-content/60">Choose a past time to publish now, a future time to schedule, or leave blank to save as a draft.</p></fieldset>
+    <div class="card-actions justify-end"><%= link_to "Cancel", admin_journal_articles_path, class: "btn btn-ghost" %><%= form.submit "Save article", class: "btn btn-primary" %></div>
+  </div></section>
+<% end %>

@@ -5,7 +5,7 @@ module Admin
     def index
       @selected_action = AdminAuditEvent::ACTIONS.include?(params[:event_action].to_s) ? params[:event_action].to_s : ""
       @selected_user_id = valid_user_id(params[:user_id])
-      @selected_auditable_type = %w[Wine Order].include?(params[:auditable_type].to_s) ? params[:auditable_type].to_s : ""
+      @selected_auditable_type = %w[Wine Order JournalArticle].include?(params[:auditable_type].to_s) ? params[:auditable_type].to_s : ""
       @selected_auditable_id = valid_auditable_id(params[:auditable_id])
       @from_date = parse_date(params[:from])
       @to_date = parse_date(params[:to])
