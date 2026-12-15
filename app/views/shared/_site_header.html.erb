@@ -10,6 +10,7 @@
       <ul class="menu menu-vertical w-full gap-1 px-0 lg:menu-horizontal lg:items-center lg:justify-center lg:gap-2 lg:px-2">
         <li><%= link_to "Shop wines", wines_path, class: ("menu-active" if current_page?(wines_path)), aria: ({ current: "page" } if current_page?(wines_path)) %></li>
         <li><%= link_to "Our table", root_path(anchor: "our-table") %></li>
+        <li><%= link_to "Journal", journal_path, class: ("menu-active" if current_page?(journal_path) || request.path.start_with?("/journal/")), aria: ({ current: "page" } if current_page?(journal_path) || request.path.start_with?("/journal/")) %></li>
         <% if authenticated? %>
           <li class="lg:hidden"><%= link_to "My account", account_path, aria: ({ current: "page" } if current_page?(account_path)) %></li>
           <% if Current.user&.admin? %><li class="lg:hidden"><%= link_to "Admin", admin_path %></li><% end %>

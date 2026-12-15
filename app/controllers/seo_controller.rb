@@ -14,6 +14,7 @@ class SeoController < ApplicationController
 
   def sitemap
     @wines = Wine.available
+    @journal_articles = JournalArticle.published
     render formats: :xml
   end
 

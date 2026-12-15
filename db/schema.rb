@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "journal_articles", force: :cascade do |t|
+    t.string "category", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.string "excerpt", null: false
+    t.datetime "published_at", null: false
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index ["published_at"], name: "index_journal_articles_on_published_at"
+    t.index ["slug"], name: "index_journal_articles_on_slug", unique: true
+  end
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false

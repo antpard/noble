@@ -195,6 +195,10 @@ The sandbox checkout and authenticated order history are implemented. Sandbox pu
 
 The current MVP status and prioritized backlog are documented in [`docs/mvp-status.md`](docs/mvp-status.md).
 
+## Noble Journal
+
+The public journal is available at `/journal`. Articles are stored in `journal_articles`; only articles whose `published_at` time has arrived are shown. Load the sample journal stories together with the wine catalog using `bin/rails db:seed`. To add an article, create a `JournalArticle` in the Rails console with a unique URL-friendly `slug`, a short `excerpt`, and a `body` whose paragraphs are separated by blank lines. Set `published_at` to a future time to schedule publication. Article editing is currently done through the Rails console; there is no admin editor yet.
+
 ## Demo order scenarios
 
 After loading the catalog, create reproducible demo orders for local review with:
