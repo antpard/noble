@@ -33,6 +33,8 @@ username: noble
 password: noble
 ```
 
+Local development checkout uses a standard delivery price of €4.95, express delivery of €9.95, and a 30-minute stock reservation. These are development-only defaults and can be overridden with `NOBLE_STANDARD_DELIVERY_CENTS`, `NOBLE_EXPRESS_DELIVERY_CENTS`, and `NOBLE_CHECKOUT_RESERVATION_MINUTES` in the Rails process environment. They do not configure production prices.
+
 The test database is `noble_test`. The first PostgreSQL initialization creates it automatically; Rails creates and migrates its test schema when the test suite runs.
 
 ## Run the application
