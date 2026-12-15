@@ -25,12 +25,12 @@ class OrdersController < ApplicationController
   def payment_attempt
     @order = Current.user.orders.includes(:items).find(params[:id])
     OrderCheckout.retry!(order: @order)
-    stripe_session = StripeCheckoutSession.create(order: @order)
+    payment_session = Payments::Gateway.default.create_checkout_session(order: @order)
 
-    redirect_to stripe_session.url, allow_other_host: true
+    redirect_to payment_session.url, allow_other_host: true
   rescue OrderCheckout::Unavailable => error
     redirect_to order_confirmation_path(@order.reference), alert: error.message
-  rescue StripeCheckoutSession::Error, Stripe::StripeError
+  rescue Payments::Gateway::Error
     @order.fail_payment!
     redirect_to order_confirmation_path(@order.reference), alert: "We could not open secure checkout. Please try again."
   end

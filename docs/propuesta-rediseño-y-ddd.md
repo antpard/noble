@@ -81,6 +81,8 @@ Estos términos describen el comportamiento que ya implementa la aplicación; si
 
 El límite de consistencia del pedido cubre sus líneas históricas y sus importes (`total = subtotal + envío`). `OrderCheckout` coordina ese agregado con el bloqueo y la reserva de stock del catálogo; el cambio mantiene una transacción para evitar ventas por encima del inventario. Los webhooks pasan por `Payments::ProcessWebhookEvent`, que traduce eventos externos a transiciones del pedido y persiste la idempotencia.
 
+El límite de pagos queda implementado con `Payments::Gateway` como puerto y `Payments::StripeGateway` como adaptador. El adaptador convierte sesiones y webhooks firmados de Stripe en `Payments::CheckoutSession` y `Payments::Event`; el procesador de aplicación recibe tipos neutrales como `checkout_completed`, `checkout_expired` y `refund_updated`. Los controladores y el job de reconciliación dependen del puerto y manejan sus errores comunes, no excepciones del SDK.
+
 ### Secuencia
 
 1. **Acordar lenguaje y transiciones.** Documentar términos, reglas y tabla de estados para pedido y pago; identificar invariantes de stock y permisos. No cambiar comportamiento.

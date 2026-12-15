@@ -3,26 +3,16 @@ class StripeWebhooksController < ApplicationController
   skip_forgery_protection
 
   def create
-    event = Stripe::Webhook.construct_event(
-      request.raw_post,
-      request.get_header("HTTP_STRIPE_SIGNATURE"),
-      webhook_secret
+    event = Payments::Gateway.default.parse_webhook_event(
+      raw_body: request.raw_post,
+      signature: request.get_header("HTTP_STRIPE_SIGNATURE")
     )
     Payments::ProcessWebhookEvent.call(event:)
     head :ok
-  rescue Stripe::SignatureVerificationError, JSON::ParserError, ArgumentError
+  rescue Payments::Gateway::InvalidWebhook, JSON::ParserError, ArgumentError
     head :bad_request
   rescue StandardError => error
     Rails.logger.error("Stripe webhook processing failed: #{error.class}")
     head :internal_server_error
-  end
-
-  private
-
-  def webhook_secret
-    secret = ENV["STRIPE_WEBHOOK_SECRET"]
-    raise StripeCheckoutSession::ConfigurationError, "STRIPE_WEBHOOK_SECRET must be configured" if secret.blank?
-
-    secret
   end
 end

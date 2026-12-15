@@ -133,8 +133,8 @@ class WinePurchaseTest < ApplicationSystemTestCase
     order = begin_checkout_through_stub
     event = checkout_event(order, "evt_system_paid_#{order.id}", "checkout.session.completed", payment_status: "paid")
 
-    StripeWebhookProcessor.call(event:)
-    StripeWebhookProcessor.call(event:)
+    Payments::ProcessWebhookEvent.call(event:)
+    Payments::ProcessWebhookEvent.call(event:)
     visit order_confirmation_path(order.reference)
 
     assert_selector "[data-order-payment-status]", text: "Paid"
@@ -150,8 +150,8 @@ class WinePurchaseTest < ApplicationSystemTestCase
     order = begin_checkout_through_stub
     event = checkout_event(order, "evt_system_expired_#{order.id}", "checkout.session.expired", payment_status: "unpaid", session_status: "expired")
 
-    StripeWebhookProcessor.call(event:)
-    StripeWebhookProcessor.call(event:)
+    Payments::ProcessWebhookEvent.call(event:)
+    Payments::ProcessWebhookEvent.call(event:)
     visit order_confirmation_path(order.reference)
 
     assert_selector "[data-order-payment-status]", text: "Payment expired"
@@ -199,34 +199,26 @@ class WinePurchaseTest < ApplicationSystemTestCase
   end
 
   def with_stripe_checkout_stub
-    singleton = StripeCheckoutSession.singleton_class
-    original = singleton.instance_method(:create)
-    singleton.define_method(:create) do |order:|
+    gateway = Object.new
+    gateway.define_singleton_method(:create_checkout_session) do |order:|
       order.update!(stripe_checkout_session_id: "cs_system_#{order.id}")
-      Struct.new(:url).new("/orders/#{order.reference}/confirmation")
+      Payments::CheckoutSession.new(
+        id: order.stripe_checkout_session_id, url: "/orders/#{order.reference}/confirmation",
+        status: "open", payment_status: "unpaid"
+      )
     end
-    yield
-  ensure
-    singleton.define_method(:create, original)
+    with_payment_gateway(gateway) { yield }
   end
 
   def checkout_event(order, event_id, event_type, payment_status:, session_status: "complete")
-    Stripe::Webhook.construct_event_without_verification(JSON.generate(
-      id: event_id,
-      object: "event",
-      type: event_type,
-      data: { object: {
-        id: order.stripe_checkout_session_id,
-        object: "checkout.session",
-        status: session_status,
-        payment_status:,
-        amount_total: order.total_cents,
-        currency: "eur",
-        client_reference_id: order.id.to_s,
-        metadata: { order_id: order.id.to_s },
-        payment_intent: "pi_system_#{order.id}"
-      } }
-    ))
+    normalized_type = event_type == "checkout.session.completed" ? :checkout_completed : :checkout_expired
+    Payments::Event.new(
+      id: event_id, type: normalized_type, resource_type: "checkout.session",
+      resource_id: order.stripe_checkout_session_id, order_id: order.id.to_s,
+      metadata_order_id: order.id.to_s, status: session_status, payment_status:,
+      amount_cents: order.total_cents, currency: "eur", payment_intent_id: "pi_system_#{order.id}",
+      refunded: nil, amount_refunded_cents: nil
+    )
   end
 
   def register_for_purchase

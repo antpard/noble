@@ -3,14 +3,14 @@ require "test_helper"
 class ExpirePendingOrdersJobTest < ActiveJob::TestCase
   test "expires an open Stripe Session before releasing due reserved stock" do
     order, wine = pending_order("NBL-JOB-EXPIRE", "cs_job_expire_1", reservation_expires_at: 1.minute.ago)
-    stripe_open = Struct.new(:status, :payment_status).new("open", "unpaid")
-    stripe_expired = Struct.new(:status, :payment_status).new("expired", "unpaid")
+    payment_open = Payments::CheckoutSession.new(id: "cs_job_expire_1", url: nil, status: "open", payment_status: "unpaid")
+    payment_expired = Payments::CheckoutSession.new(id: "cs_job_expire_1", url: nil, status: "expired", payment_status: "unpaid")
     expired_ids = []
     retrieved_ids = []
 
     with_stripe_session_methods(
-      retrieve: ->(session_id:) { retrieved_ids << session_id; stripe_open },
-      expire: ->(session_id:) { expired_ids << session_id; stripe_expired }
+      retrieve: ->(session_id:) { retrieved_ids << session_id; payment_open },
+      expire: ->(session_id:) { expired_ids << session_id; payment_expired }
     ) do
       perform_expiry_job
     end
@@ -24,12 +24,12 @@ class ExpirePendingOrdersJobTest < ActiveJob::TestCase
 
   test "does not release stock when Stripe reports the Session already paid" do
     order, wine = pending_order("NBL-JOB-PAID", "cs_job_paid_1", reservation_expires_at: 1.minute.ago)
-    stripe_complete = Struct.new(:status, :payment_status).new("complete", "paid")
+    payment_complete = Payments::CheckoutSession.new(id: "cs_job_paid_1", url: nil, status: "complete", payment_status: "paid")
     expire_called = false
 
     with_stripe_session_methods(
-      retrieve: ->(session_id:) { stripe_complete },
-      expire: ->(session_id:) { expire_called = true; stripe_complete }
+      retrieve: ->(session_id:) { payment_complete },
+      expire: ->(session_id:) { expire_called = true; payment_complete }
     ) do
       perform_expiry_job
     end
@@ -43,7 +43,7 @@ class ExpirePendingOrdersJobTest < ActiveJob::TestCase
     order, wine = pending_order("NBL-JOB-OUTAGE", "cs_job_outage_1", reservation_expires_at: 1.minute.ago)
 
     with_stripe_session_methods(
-      retrieve: ->(session_id:) { raise Stripe::APIConnectionError.new("offline") },
+      retrieve: ->(session_id:) { raise Payments::Gateway::Error, "offline" },
       expire: ->(session_id:) { flunk "an unreachable Stripe Session must not be expired" }
     ) do
       perform_expiry_job
@@ -76,17 +76,9 @@ class ExpirePendingOrdersJobTest < ActiveJob::TestCase
   end
 
   def with_stripe_session_methods(retrieve:, expire:)
-    singleton = StripeCheckoutSession.singleton_class
-    originals = {}
-    %i[retrieve expire].each do |name|
-      originals[name] = singleton.instance_method(name) if singleton.method_defined?(name)
-    end
-    singleton.define_method(:retrieve, retrieve)
-    singleton.define_method(:expire, expire)
-    yield
-  ensure
-    %i[retrieve expire].each do |name|
-      originals.key?(name) ? singleton.define_method(name, originals.fetch(name)) : singleton.remove_method(name)
-    end
+    gateway = Object.new
+    gateway.define_singleton_method(:retrieve_checkout_session, retrieve)
+    gateway.define_singleton_method(:expire_checkout_session, expire)
+    with_payment_gateway(gateway) { yield }
   end
 end
