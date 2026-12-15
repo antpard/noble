@@ -4,7 +4,7 @@
     <div class="card-body grid gap-3 md:grid-cols-2 xl:grid-cols-7">
       <fieldset class="fieldset"><%= form.label :event_action, "Action", class: "fieldset-legend" %><%= form.select :event_action, [["All actions", ""], *AdminAuditEvent::ACTIONS.map { |action| [event_action_label(action), action] }], { selected: @selected_action }, class: "select select-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :user_id, "Administrator", class: "fieldset-legend" %><%= form.select :user_id, [["All administrators", ""], *@admin_users.map { |user| [user.name, user.id] }], { selected: @selected_user_id }, class: "select select-bordered w-full" %></fieldset>
-      <fieldset class="fieldset"><%= form.label :auditable_type, "Record type", class: "fieldset-legend" %><%= form.select :auditable_type, [["All records", ""], ["Wine", "Wine"], ["Order", "Order"]], { selected: @selected_auditable_type }, class: "select select-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :auditable_type, "Record type", class: "fieldset-legend" %><%= form.select :auditable_type, [["All records", ""], ["Wine", "Wine"], ["Order", "Order"], ["Journal article", "JournalArticle"]], { selected: @selected_auditable_type }, class: "select select-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :auditable_id, "Record ID", class: "fieldset-legend" %><%= form.number_field :auditable_id, value: @selected_auditable_id, min: 1, class: "input input-bordered w-full" %></fieldset>
       <%= render "admin/date_picker", form: form, field: :from, label: "From", value: @from_date&.iso8601 %>
       <%= render "admin/date_picker", form: form, field: :to, label: "To", value: @to_date&.iso8601 %>

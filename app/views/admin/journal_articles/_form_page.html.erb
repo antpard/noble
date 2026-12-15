@@ -1,0 +1,8 @@
+<div id="admin-journal-article-form">
+  <% if article.persisted? %>
+    <%= render "admin/page_header", title: "Edit article", breadcrumbs: [["Journal", admin_journal_articles_path], [article.title, nil]] %>
+  <% else %>
+    <%= render "admin/page_header", title: "Write an article", breadcrumbs: [["Journal", admin_journal_articles_path], ["New article", nil]] %>
+  <% end %>
+  <%= render "admin/journal_articles/form", article: article %>
+</div>

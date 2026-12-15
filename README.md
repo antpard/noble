@@ -197,7 +197,7 @@ The current MVP status and prioritized backlog are documented in [`docs/mvp-stat
 
 ## Noble Journal
 
-The public journal is available at `/journal`. Articles are stored in `journal_articles`; only articles whose `published_at` time has arrived are shown. Load the sample journal stories together with the wine catalog using `bin/rails db:seed`. To add an article, create a `JournalArticle` in the Rails console with a unique URL-friendly `slug`, a short `excerpt`, and a `body` whose paragraphs are separated by blank lines. Set `published_at` to a future time to schedule publication. Article editing is currently done through the Rails console; there is no admin editor yet.
+The public journal is available at `/journal`. Admins can create and edit stories from **Admin → Journal**. Leave the publication time blank to save a draft, choose a future time to schedule it, or choose a current or past time to publish it. Each article needs a unique URL-friendly slug, a short excerpt, and a body with paragraphs separated by blank lines. The public journal only shows articles whose publication time has arrived. Load the sample stories with `bin/rails db:seed`.
 
 ## Demo order scenarios
 

@@ -10,22 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
-
-  create_table "journal_articles", force: :cascade do |t|
-    t.string "category", null: false
-    t.text "body", null: false
-    t.datetime "created_at", null: false
-    t.string "excerpt", null: false
-    t.datetime "published_at", null: false
-    t.string "slug", null: false
-    t.string "title", null: false
-    t.datetime "updated_at", null: false
-    t.index ["published_at"], name: "index_journal_articles_on_published_at"
-    t.index ["slug"], name: "index_journal_articles_on_slug", unique: true
-  end
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
@@ -76,6 +63,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
     t.index ["event_name"], name: "index_funnel_events_on_event_name"
   end
 
+  create_table "journal_articles", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "slug", null: false
+    t.string "category", null: false
+    t.string "excerpt", null: false
+    t.text "body", null: false
+    t.datetime "published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["published_at"], name: "index_journal_articles_on_published_at"
+    t.index ["slug"], name: "index_journal_articles_on_slug", unique: true
+  end
+
   create_table "order_items", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "line_total_cents", null: false
@@ -119,9 +119,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
     t.index ["stripe_checkout_session_id"], name: "index_orders_on_stripe_checkout_session_id", unique: true
     t.index ["stripe_payment_intent_id"], name: "index_orders_on_stripe_payment_intent_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
-    t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying, 'paid'::character varying, 'failed'::character varying, 'expired'::character varying, 'refunded'::character varying]::text[])", name: "orders_payment_status_valid"
+    t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying::text, 'paid'::character varying::text, 'failed'::character varying::text, 'expired'::character varying::text, 'refunded'::character varying::text])", name: "orders_payment_status_valid"
     t.check_constraint "shipping_cents >= 0 AND total_cents >= 0 AND total_cents = (subtotal_cents + shipping_cents)", name: "orders_totals_non_negative"
-    t.check_constraint "status::text = ANY (ARRAY['awaiting_payment'::character varying, 'received'::character varying, 'preparing'::character varying, 'shipped'::character varying, 'cancelled'::character varying]::text[])", name: "orders_status_valid"
+    t.check_constraint "status::text = ANY (ARRAY['awaiting_payment'::character varying::text, 'received'::character varying::text, 'preparing'::character varying::text, 'shipped'::character varying::text, 'cancelled'::character varying::text])", name: "orders_status_valid"
     t.check_constraint "subtotal_cents >= 0", name: "orders_subtotal_cents_non_negative"
   end
 
@@ -147,7 +147,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
     t.index ["order_id"], name: "index_stripe_webhook_events_on_order_id"
     t.index ["stripe_event_id"], name: "index_stripe_webhook_events_on_stripe_event_id", unique: true
     t.index ["stripe_resource_id"], name: "index_stripe_webhook_events_on_stripe_resource_id"
-    t.check_constraint "processing_status::text = ANY (ARRAY['pending'::character varying, 'processed'::character varying, 'ignored'::character varying]::text[])", name: "stripe_webhook_events_processing_status_valid"
+    t.check_constraint "processing_status::text = ANY (ARRAY['pending'::character varying::text, 'processed'::character varying::text, 'ignored'::character varying::text])", name: "stripe_webhook_events_processing_status_valid"
   end
 
   create_table "users", force: :cascade do |t|

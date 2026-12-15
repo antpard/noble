@@ -5,7 +5,10 @@ module AdminHelper
       "wine.updated" => "Wine updated",
       "wine.stock_changed" => "Wine stock changed",
       "wine.visibility_changed" => "Wine visibility changed",
-      "order.status_changed" => "Order status changed"
+      "order.status_changed" => "Order status changed",
+      "journal_article.created" => "Journal article created",
+      "journal_article.updated" => "Journal article updated",
+      "journal_article.deleted" => "Journal article deleted"
     }.fetch(action, action.humanize)
   end
 
@@ -15,6 +18,8 @@ module AdminHelper
 
     if subject.respond_to?(:reference)
       "Order #{subject.reference}"
+    elsif subject.is_a?(JournalArticle)
+      "Article #{subject.title}"
     elsif subject.respond_to?(:name)
       "Wine #{subject.name}"
     else
