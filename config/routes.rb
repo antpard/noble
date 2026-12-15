@@ -27,6 +27,8 @@ Rails.application.routes.draw do
   root "storefront#home"
   get "wines", to: "storefront#index", as: :wines
   get "wines/:id", to: "wines#show", as: :wine
+  get "journal", to: "journal#index", as: :journal
+  get "journal/:id", to: "journal#show", as: :journal_article
   get "cart", to: "cart#show", as: :cart
   post "cart/items", to: "cart#add", as: :cart_items
   patch "cart/items/:id", to: "cart#update", as: :cart_item

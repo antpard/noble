@@ -70,3 +70,59 @@ wines.each do |attributes|
 
   wine.photo.attach(io: File.open(Rails.root.join("app/assets/images/wines", filename)), filename:, content_type: "image/png", identify: false)
 end
+
+journal_articles = [
+  {
+    title: "A little salt air in every glass",
+    slug: "a-little-salt-air-in-every-glass",
+    category: "Places & people",
+    excerpt: "Along Spain's Atlantic edge, bright, coastal wines make a natural companion to the simplest seafood lunch.",
+    body: <<~BODY,
+      The best seaside lunches rarely need much planning. A plate of good anchovies, a bowl of clams, potatoes still warm from the pan: the sea has already done most of the work.
+
+      In Galicia, vines grow beneath a sky that seems to change its mind by the hour. Rain, wind and Atlantic light leave their mark on wines with a brisk, salty freshness. They are made to be poured generously, while the food is still arriving.
+
+      Put the bottle in an ice bucket, bring out whatever is good at the market, and let lunch take the time it takes. A lively white from Rías Baixas or Ribeiro will meet shellfish beautifully, but the best pairing is often the next bite.
+
+      This is wine at its most companionable: rooted in a place, easy at the table, and better for being shared.
+    BODY
+    published_at: Time.zone.parse("2026-10-12 10:00")
+  },
+  {
+    title: "The generous art of opening the right bottle",
+    slug: "the-generous-art-of-opening-the-right-bottle",
+    category: "At the table",
+    excerpt: "A relaxed guide to choosing wine for dinner, without turning a lovely meal into a test you have to pass.",
+    body: <<~BODY,
+      Choosing a bottle can feel like a small performance: remember the grape, the region, the vintage, the rules. At home, you can leave the performance behind. Start with the food and the feeling you want around the table.
+
+      For a bright, salty first course, reach for a fresh white or sparkling wine. Slow-cooked beans, roast vegetables and mushrooms welcome a red with gentle tannins. A dry rosé is an excellent bridge when dinner includes a little of everything.
+
+      Temperature matters more than ceremony. A light red can spend a short while in the fridge; a white tastes more expressive when it is cool rather than icy. Open the bottle as people arrive and give it a little air while you finish cooking.
+
+      Most of all, choose something you want to drink. The right bottle is the one that makes everyone settle in for another story.
+    BODY
+    published_at: Time.zone.parse("2026-10-19 10:00")
+  },
+  {
+    title: "Small growers, big sense of place",
+    slug: "small-growers-big-sense-of-place",
+    category: "Behind the bottle",
+    excerpt: "Why the people tending a vineyard can tell you as much about a wine as the name of its region.",
+    body: <<~BODY,
+      A region gives a wine its backdrop: the weather, the soils, the local grapes and the habits built over generations. But a grower gives that place a voice.
+
+      Small producers spend their days noticing details that are easy to miss from a map. Which slope holds the morning sun? Where does the rain linger after a storm? When is the fruit ready to taste like itself? Their answers shape the wine long before it reaches the cellar.
+
+      That attention often makes for bottles that feel particular rather than polished into sameness. One vintage may carry a little more freshness, another a deeper savoury edge. The variation is part of the pleasure: a record of a season and the people who worked through it.
+
+      When we look for a wine, we ask who made it and what they care about. The bottle is more interesting when you can picture the hands, the hillside and the choices behind it.
+    BODY
+    published_at: Time.zone.parse("2026-10-26 10:00")
+  }
+]
+
+journal_articles.each do |attributes|
+  article = JournalArticle.find_or_initialize_by(slug: attributes[:slug])
+  article.update!(attributes)
+end
