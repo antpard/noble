@@ -14,17 +14,18 @@ class ExpirePendingOrdersJob < ApplicationJob
     return unless order.reservation_expires_at && order.reservation_expires_at <= Time.current
     return unless order.payment_status == "pending" && order.status == "awaiting_payment"
 
-    stripe_session = StripeCheckoutSession.retrieve(session_id: order.stripe_checkout_session_id)
-    return if stripe_session.status == "complete" || stripe_session.payment_status == "paid"
+    gateway = Payments::Gateway.default
+    payment_session = gateway.retrieve_checkout_session(session_id: order.stripe_checkout_session_id)
+    return if payment_session.status == "complete" || payment_session.payment_status == "paid"
 
-    if stripe_session.status == "open"
-      stripe_session = StripeCheckoutSession.expire(session_id: order.stripe_checkout_session_id)
+    if payment_session.status == "open"
+      payment_session = gateway.expire_checkout_session(session_id: order.stripe_checkout_session_id)
     end
-    return unless stripe_session.status == "expired" && stripe_session.payment_status != "paid"
+    return unless payment_session.status == "expired" && payment_session.payment_status != "paid"
 
     order.reload
     order.expire_payment! if order.payment_status == "pending" && order.status == "awaiting_payment"
-  rescue Stripe::StripeError
+  rescue Payments::Gateway::Error
     Rails.logger.warn("Could not reconcile Stripe Checkout Session for order #{order.id}")
   end
 end

@@ -1,6 +1,6 @@
 require "test_helper"
 
-class StripeCheckoutSessionTest < ActiveSupport::TestCase
+class PaymentsStripeGatewayCheckoutTest < ActiveSupport::TestCase
   test "creates EUR payment lines from persisted order snapshots and saves the Stripe session" do
     user = users(:one)
     wine = wines(:rioja)
@@ -15,7 +15,7 @@ class StripeCheckoutSessionTest < ActiveSupport::TestCase
     client = FakeStripeClient.new
 
     with_base_url("https://shop.example.test") do
-      session = StripeCheckoutSession.create(order:, client:)
+      session = Payments::StripeGateway.new(client:).create_checkout_session(order:)
 
       assert_equal "cs_test_noble_123", session.id
       assert_equal "https://checkout.stripe.com/c/pay/cs_test_noble_123", session.url
@@ -51,7 +51,9 @@ class StripeCheckoutSessionTest < ActiveSupport::TestCase
     client = FakeStripeClient.new
 
     with_base_url("https://shop.example.test") do
-      assert_raises(StripeCheckoutSession::Error) { StripeCheckoutSession.create(order:, client:) }
+      assert_raises(Payments::Gateway::Error) do
+        Payments::StripeGateway.new(client:).create_checkout_session(order:)
+      end
     end
 
     assert_nil client.payload

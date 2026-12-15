@@ -98,7 +98,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "Stripe session failure releases reserved stock and preserves the cart" do
-    with_stripe_create(->(_order) { raise StripeCheckoutSession::Error, "Stripe unavailable" }) do
+    with_payment_gateway_create(->(_order) { raise Payments::Gateway::Error, "payment provider unavailable" }) do
       post checkout_path, params: { order: valid_order_attributes }
     end
 
@@ -174,16 +174,15 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     }
   end
 
-  def with_stripe_session(stripe_session = Struct.new(:url).new("https://checkout.stripe.com/c/pay/cs_test_noble_123"))
-    with_stripe_create(->(_order) { stripe_session }) { yield }
+  def with_stripe_session(payment_session = Payments::CheckoutSession.new(
+    id: "cs_test_noble_123", url: "https://checkout.stripe.com/c/pay/cs_test_noble_123", status: "open", payment_status: "unpaid"
+  ))
+    with_payment_gateway_create(->(_order) { payment_session }) { yield }
   end
 
-  def with_stripe_create(implementation)
-    singleton = StripeCheckoutSession.singleton_class
-    original = singleton.instance_method(:create)
-    singleton.define_method(:create) { |order:| implementation.call(order) }
-    yield
-  ensure
-    singleton.define_method(:create, original)
+  def with_payment_gateway_create(implementation)
+    gateway = Object.new
+    gateway.define_singleton_method(:create_checkout_session) { |order:| implementation.call(order) }
+    with_payment_gateway(gateway) { yield }
   end
 end

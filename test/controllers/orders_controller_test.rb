@@ -240,11 +240,13 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
   end
 
   def with_stripe_session
-    singleton = StripeCheckoutSession.singleton_class
-    original = singleton.instance_method(:create)
-    singleton.define_method(:create) { |order:| Struct.new(:url).new("https://checkout.stripe.com/c/pay/cs_test_noble_123") }
-    yield
-  ensure
-    singleton.define_method(:create, original)
+    gateway = Object.new
+    gateway.define_singleton_method(:create_checkout_session) do |order:|
+      Payments::CheckoutSession.new(
+        id: "cs_test_noble_123", url: "https://checkout.stripe.com/c/pay/cs_test_noble_123",
+        status: "open", payment_status: "unpaid"
+      )
+    end
+    with_payment_gateway(gateway) { yield }
   end
 end

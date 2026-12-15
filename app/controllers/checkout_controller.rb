@@ -21,13 +21,13 @@ class CheckoutController < ApplicationController
     end
 
     order = OrderCheckout.call!(user: Current.user, attributes: order_attributes, cart_state: @cart_state)
-    stripe_session = StripeCheckoutSession.create(order:)
+    payment_session = Payments::Gateway.default.create_checkout_session(order:)
 
-    redirect_to stripe_session.url, allow_other_host: true
+    redirect_to payment_session.url, allow_other_host: true
   rescue OrderCheckout::Unavailable => error
     @order.errors.add(:base, error.message)
     render :show, status: :unprocessable_entity
-  rescue StripeCheckoutSession::Error, Stripe::StripeError
+  rescue Payments::Gateway::Error
     order&.fail_payment!
     @order.errors.add(:base, "We could not open secure checkout. Your cart is still available; please try again.")
     render :show, status: :unprocessable_entity
