@@ -26,7 +26,13 @@ wines = [
   { name: "Garten Weiss", producer: "Weingut Garten", slug: "garten-weiss", wine_type: "White", region: "Mosel", country: "Germany", vintage: 2023, price_cents: 1900, stock: 18, tasting_notes: "Ripe pear, white peach, slate minerality and bright acidity.", pairing: "Asparagus, trout and mild cheeses", occasion: "Spring table", visual_tone: "sage" },
   { name: "Rosa di Collina", producer: "Agricola Collina", slug: "rosa-di-collina", wine_type: "Rosé", region: "Abruzzo", country: "Italy", vintage: 2023, price_cents: 1800, stock: 14, tasting_notes: "Wild cherry, citrus zest and a fresh, savoury finish.", pairing: "Seafood pasta, bruschetta and roasted peppers", occasion: "Al fresco", visual_tone: "coral" },
   { name: "Solstizio", producer: "Cantina Solstizio", slug: "solstizio", wine_type: "Sparkling", region: "Trentino", country: "Italy", vintage: 2021, price_cents: 2900, stock: 7, tasting_notes: "Golden apple, hazelnut, brioche and persistent bubbles.", pairing: "Risotto, fried vegetables and fruit tarts", occasion: "Small celebration", visual_tone: "plum" },
-  { name: "Amanecer Dorado", producer: "Adegas Amanecer", slug: "amanecer-dorado", wine_type: "White", region: "Galicia", country: "Spain", vintage: 2023, price_cents: 2000, stock: 22, tasting_notes: "Lime, white flowers, sea spray and a zesty finish.", pairing: "Galician octopus, mussels and leafy salads", occasion: "Coastal feast", visual_tone: "butter" }
+  { name: "Amanecer Dorado", producer: "Adegas Amanecer", slug: "amanecer-dorado", wine_type: "White", region: "Galicia", country: "Spain", vintage: 2023, price_cents: 2000, stock: 22, tasting_notes: "Lime, white flowers, sea spray and a zesty finish.", pairing: "Galician octopus, mussels and leafy salads", occasion: "Coastal feast", visual_tone: "butter" },
+  { name: "Ladera de Niebla", producer: "Viñas del Alto", slug: "ladera-de-niebla", wine_type: "Red", region: "Bierzo", country: "Spain", vintage: 2022, price_cents: 2350, stock: 11, tasting_notes: "Red cherry, wild herbs and a fresh mineral finish, with fine, gentle tannins.", pairing: "Roast chicken, lentils and grilled mushrooms", occasion: "A relaxed Sunday lunch", visual_tone: "clay" },
+  { name: "Piedra de Sal", producer: "Casa del Saladar", slug: "piedra-de-sal", wine_type: "Red", region: "Jumilla", country: "Spain", vintage: 2021, price_cents: 2150, stock: 9, tasting_notes: "Ripe blackberry, thyme and warm spice meet a savoury, rounded finish.", pairing: "Smoky aubergine, lamb skewers and Manchego", occasion: "A generous dinner", visual_tone: "ink" },
+  { name: "Brisa de Arousa", producer: "Adega Brisa", slug: "brisa-de-arousa", wine_type: "White", region: "Rías Baixas", country: "Spain", vintage: 2024, price_cents: 2250, stock: 16, tasting_notes: "Lemon zest, green pear and coastal herbs, lifted by crisp acidity.", pairing: "Clams, mussels and herb-dressed potatoes", occasion: "A bright seaside lunch", visual_tone: "sage" },
+  { name: "Lluvia Menuda", producer: "Bodega Lur", slug: "lluvia-menuda", wine_type: "White", region: "Getariako Txakolina", country: "Spain", vintage: 2024, price_cents: 2100, stock: 13, tasting_notes: "Green apple, citrus and a light saline edge make for a brisk, refreshing sip.", pairing: "Anchovies, fried fish and salty snacks", occasion: "An easy aperitif", visual_tone: "wheat" },
+  { name: "Tarde de Garnacha", producer: "Viñedos del Cierzo", slug: "tarde-de-garnacha", wine_type: "Rosé", region: "Campo de Borja", country: "Spain", vintage: 2024, price_cents: 1850, stock: 18, tasting_notes: "Wild strawberry, pink grapefruit and a dry finish with a hint of white pepper.", pairing: "Tomato salad, grilled vegetables and prawns", occasion: "A long terrace lunch", visual_tone: "coral" },
+  { name: "Canto de Pizarra", producer: "Paraje Umbrío", slug: "canto-de-pizarra", wine_type: "Red", region: "Priorat", country: "Spain", vintage: 2021, price_cents: 3950, stock: 6, tasting_notes: "Dark plum, blackberry and dried rosemary, carried by a long slate-like finish.", pairing: "Slow-cooked beans, braised beef and aged cheese", occasion: "A special evening", visual_tone: "plum" }
 ]
 
 photo_files = {
@@ -59,6 +65,8 @@ wines.each do |attributes|
     wine.photo.purge
   end
 
-  filename = photo_files.fetch(wine.slug)
+  filename = photo_files[wine.slug]
+  next unless filename
+
   wine.photo.attach(io: File.open(Rails.root.join("app/assets/images/wines", filename)), filename:, content_type: "image/png", identify: false)
 end
