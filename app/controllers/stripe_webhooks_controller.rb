@@ -8,7 +8,7 @@ class StripeWebhooksController < ApplicationController
       request.get_header("HTTP_STRIPE_SIGNATURE"),
       webhook_secret
     )
-    StripeWebhookProcessor.call(event:)
+    Payments::ProcessWebhookEvent.call(event:)
     head :ok
   rescue Stripe::SignatureVerificationError, JSON::ParserError, ArgumentError
     head :bad_request

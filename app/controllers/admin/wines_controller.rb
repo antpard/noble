@@ -50,11 +50,7 @@ module Admin
 
     def toggle_visibility
       wine = Wine.find(params[:id])
-      Wine.transaction do
-        before = wine.active
-        wine.update!(active: !wine.active)
-        AdminAuditEvent.record!(actor: Current.user, action: "wine.visibility_changed", record: wine, before: { active: before }, after: { active: wine.active })
-      end
+      Admin::ChangeWineVisibility.toggle!(actor: Current.user, wine:)
       notice = wine.active? ? "Wine published." : "Wine hidden."
       respond_to do |format|
         format.html { redirect_to admin_wines_path, notice: }
@@ -68,11 +64,7 @@ module Admin
 
     def stock
       wine = Wine.find(params[:id])
-      Wine.transaction do
-        before = wine.stock
-        wine.adjust_stock!(stock_params[:stock])
-        AdminAuditEvent.record!(actor: Current.user, action: "wine.stock_changed", record: wine, before: { stock: before }, after: { stock: wine.stock })
-      end
+      Admin::AdjustWineStock.call!(actor: Current.user, wine:, value: stock_params[:stock])
       respond_to do |format|
         format.html { redirect_to admin_wines_path, notice: "Stock updated." }
         format.turbo_stream do
@@ -167,9 +159,9 @@ module Admin
 
     def update_visibility_in_bulk(wines, active)
       wines.each do |wine|
-        before = wine.active
-        wine.update!(active:)
-        AdminAuditEvent.record!(actor: Current.user, action: "wine.visibility_changed", record: wine, before: { active: before }, after: { active: }) unless before == active
+        next if wine.active? == active
+
+        Admin::ChangeWineVisibility.call!(actor: Current.user, wine:, active:)
       end
     end
 
@@ -178,9 +170,9 @@ module Admin
       raise ArgumentError, "stock must be a non-negative integer" unless stock && stock >= 0
 
       wines.each do |wine|
-        before = wine.stock
-        wine.adjust_stock!(stock)
-        AdminAuditEvent.record!(actor: Current.user, action: "wine.stock_changed", record: wine, before: { stock: before }, after: { stock: }) unless before == stock
+        next if wine.stock == stock
+
+        Admin::AdjustWineStock.call!(actor: Current.user, wine:, value: stock)
       end
     end
   end
