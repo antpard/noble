@@ -32,6 +32,20 @@ class WinePurchaseTest < ApplicationSystemTestCase
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
   end
 
+  test "checkout sign-in page links to account creation" do
+    visit wine_path(wines(:rioja))
+    click_button "Add to cart"
+    find("#cart_count").click
+    click_link "Continue to checkout"
+
+    assert_text "Come back to the table"
+    assert_link "Create an account", href: new_user_path
+    click_link "Create an account"
+
+    assert_selector "form[action='#{users_path}']"
+    assert_selector "#user_name"
+  end
+
   test "desktop checkout keeps the order summary visible" do
     page.driver.browser.manage.window.resize_to(1400, 1400)
     visit wine_path(wines(:rioja))
@@ -216,7 +230,8 @@ class WinePurchaseTest < ApplicationSystemTestCase
   end
 
   def register_for_purchase
-    click_link "Create an account"
+    assert_link "Create an account", href: new_user_path
+    visit new_user_path
     fill_in "Name", with: "Ana García"
     fill_in "Email address", with: "ana-#{SecureRandom.hex(4)}@example.com"
     fill_in "Password", with: "secret123"

@@ -56,6 +56,31 @@ El objetivo es que cada regla tenga un lugar claro, no adoptar capas ceremoniale
 - **Clientes:** `User`, sesiones, perfil e historial propio.
 - **Operaciones:** acciones administrativas y auditoría; depende de los contextos operativos, pero no es dueño de sus reglas.
 
+### Lenguaje y ciclo de vida de pedidos
+
+Estos términos describen el comportamiento que ya implementa la aplicación; sirven como contrato para la refactorización incremental.
+
+| Término | Significado en Noble |
+| --- | --- |
+| Carrito | Intención de compra guardada en la sesión del navegador. No es un pedido persistido ni reserva stock. |
+| Pedido | Registro persistente de la compra. Conserva datos de entrega, importes y líneas como snapshots; `Order` es su raíz de agregado. |
+| Reserva | Descuento temporal del stock disponible al crear el pedido pendiente. El pedido conserva la responsabilidad de liberar esa reserva una sola vez si el pago falla o expira. |
+| Estado de pago | Resultado financiero local: `pending`, `paid`, `failed`, `expired` o `refunded`. Stripe es la fuente externa; Noble solo lo cambia tras validar el evento firmado. |
+| Estado operativo | Progreso interno: `awaiting_payment`, `received`, `preparing`, `shipped` o `cancelled`. No sustituye al estado financiero. |
+| Evento de pago | Notificación Stripe identificada por un ID único. Procesarla repetidamente no repite sus efectos en Noble. |
+
+| Hecho de negocio | Estado operativo | Estado de pago | Stock |
+| --- | --- | --- | --- |
+| Se confirma el checkout y se crea el pedido | `awaiting_payment` | `pending` | Se reserva en la misma transacción |
+| Webhook firmado confirma el pago y concuerda con pedido, importe y moneda | `received` | `paid` | La cantidad descontada queda consumida |
+| Stripe informa fallo definitivo | `cancelled` | `failed` | Se libera una sola vez |
+| Stripe informa expiración | `cancelled` | `expired` | Se libera una sola vez |
+| El cliente reintenta un pedido fallido o expirado con stock suficiente | `awaiting_payment` | `pending` | Se reserva otra vez de forma atómica |
+| Stripe confirma un reembolso completo | Se conserva el estado operativo actual | `refunded` | No se repone automáticamente |
+| Operaciones avanza preparación o envío | Siguiente paso: `received` → `preparing` → `shipped` | Debe ser `paid` | No cambia |
+
+El límite de consistencia del pedido cubre sus líneas históricas y sus importes (`total = subtotal + envío`). `OrderCheckout` coordina ese agregado con el bloqueo y la reserva de stock del catálogo; el cambio mantiene una transacción para evitar ventas por encima del inventario. Los webhooks pasan por `Payments::ProcessWebhookEvent`, que traduce eventos externos a transiciones del pedido y persiste la idempotencia.
+
 ### Secuencia
 
 1. **Acordar lenguaje y transiciones.** Documentar términos, reglas y tabla de estados para pedido y pago; identificar invariantes de stock y permisos. No cambiar comportamiento.

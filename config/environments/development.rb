@@ -1,5 +1,9 @@
 require "active_support/core_ext/integer/time"
 
+ENV["NOBLE_STANDARD_DELIVERY_CENTS"] ||= "495"
+ENV["NOBLE_EXPRESS_DELIVERY_CENTS"] ||= "995"
+ENV["NOBLE_CHECKOUT_RESERVATION_MINUTES"] ||= "30"
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
