@@ -1,7 +1,7 @@
 <% content_for :title, "#{@article.title} — Noble Journal" %>
 <% content_for :meta_description, @article.excerpt %>
+<% content_for :og_type, "article" %>
 <% content_for :head do %>
-  <meta property="og:type" content="article">
   <meta property="article:published_time" content="<%= @article.published_at.iso8601 %>">
 <% end %>
 
