@@ -1,21 +1,32 @@
-<% content_for :title, "#{@wine.name} — Noble" %>
-<% content_for :meta_description, "#{@wine.tasting_notes} #{@wine.producer}, #{@wine.region}." %>
+<% content_for :title, "#{@wine.name} — #{@wine.region} #{@wine.wine_type} Wine | Noble" %>
+<% content_for :meta_description, "#{@wine.producer}'s #{@wine.vintage} #{@wine.wine_type.downcase} wine from #{@wine.region}, #{@wine.country}. #{@wine.tasting_notes}" %>
+<% content_for :og_image, (@wine.photo.attached? ? rails_representation_url(@wine.photo_or_fallback) : asset_url("wines/fallback.svg")) %>
+<% content_for :og_image_type, (@wine.photo.attached? ? "image/webp" : "image/svg+xml") %>
+<% content_for :og_image_alt, "Bottle of #{@wine.name} by #{@wine.producer}" %>
 <% content_for :head do %>
   <%= tag.script type: "application/ld+json" do %>
     <%= raw json_escape({
       "@context" => "https://schema.org",
       "@type" => "Product",
       "name" => @wine.name,
+      "sku" => @wine.slug,
+      "category" => @wine.wine_type,
       "description" => @wine.tasting_notes,
+      "image" => (@wine.photo.attached? ? rails_representation_url(@wine.photo_or_fallback) : asset_url("wines/fallback.svg")),
       "brand" => { "@type" => "Brand", "name" => @wine.producer },
       "offers" => {
         "@type" => "Offer",
         "priceCurrency" => "EUR",
         "price" => format("%.2f", @wine.price),
+        "itemCondition" => "https://schema.org/NewCondition",
         "availability" => "https://schema.org/#{@wine.stock.positive? ? "InStock" : "OutOfStock"}",
-        "url" => wine_url(@wine)
+        "url" => wine_url(@wine),
+        "seller" => { "@type" => "Organization", "name" => "Noble" }
       }
     }.to_json) %>
+  <% end %>
+  <%= tag.script type: "application/ld+json" do %>
+    <%= raw json_escape(breadcrumb_json_ld([["Wines", wines_url], [@wine.name, wine_url(@wine)]]).to_json) %>
   <% end %>
 <% end %>
 

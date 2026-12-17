@@ -5,9 +5,6 @@ class SeoController < ApplicationController
     render plain: <<~ROBOTS, content_type: "text/plain"
       User-agent: *
       Allow: /
-      Disallow: /cart
-      Disallow: /checkout
-      Disallow: /orders
       Sitemap: #{sitemap_url}
     ROBOTS
   end

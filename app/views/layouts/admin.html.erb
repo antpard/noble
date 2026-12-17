@@ -3,6 +3,7 @@
   <head>
     <title><%= content_for(:title) || "Noble Admin" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,follow">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
@@ -10,7 +11,7 @@
     <link rel="icon" href="/noble-icon-v2.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/noble-icon-v2.png">
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= noble_javascript_importmap_tags %>
   </head>
   <body data-theme="autumn">
     <div class="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6 lg:p-8" data-admin-shell>

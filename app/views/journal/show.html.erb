@@ -3,6 +3,23 @@
 <% content_for :og_type, "article" %>
 <% content_for :head do %>
   <meta property="article:published_time" content="<%= @article.published_at.iso8601 %>">
+  <%= tag.script type: "application/ld+json" do %>
+    <%= raw json_escape({
+      "@context" => "https://schema.org",
+      "@type" => "BlogPosting",
+      "mainEntityOfPage" => journal_article_url(@article),
+      "headline" => @article.title,
+      "description" => @article.excerpt,
+      "datePublished" => @article.published_at.iso8601,
+      "dateModified" => @article.updated_at.iso8601,
+      "publisher" => { "@type" => "Organization", "name" => "Noble", "url" => root_url, "logo" => { "@type" => "ImageObject", "url" => asset_url("noble-icon-v2.png") } },
+      "articleSection" => @article.category,
+      "inLanguage" => "en"
+    }.to_json) %>
+  <% end %>
+  <%= tag.script type: "application/ld+json" do %>
+    <%= raw json_escape(breadcrumb_json_ld([["Journal", journal_url], [@article.title, journal_article_url(@article)]]).to_json) %>
+  <% end %>
 <% end %>
 
 <article>

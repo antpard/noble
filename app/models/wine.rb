@@ -25,7 +25,9 @@ class Wine < ApplicationRecord
   end
 
   def photo_or_fallback
-    photo.attached? ? photo : "wines/fallback.svg"
+    return "wines/fallback.svg" unless photo.attached?
+
+    photo.variant(resize_to_limit: [1200, 1200], format: :webp, saver: { quality: 82 })
   end
 
   def self.filter(type: nil, region: nil, price_max: nil, availability: "available", sort: "name")

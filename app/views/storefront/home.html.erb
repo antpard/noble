@@ -1,13 +1,19 @@
-<% content_for :title, "Noble — wines for the table" %>
-<% content_for :meta_description, "A considered collection of expressive wines for long lunches, late dinners, and good company." %>
+<% content_for :title, "Independent Spanish wines for the table | Noble" %>
+<% content_for :meta_description, "Shop expressive Spanish wines from independent small producers. Discover characterful bottles for long lunches, relaxed dinners and good company." %>
+<% content_for :head do %>
+  <%= preload_link_tag "storefront/table.webp", as: "image", fetchpriority: "high" %>
+  <%= tag.script type: "application/ld+json" do %>
+    <%= raw json_escape(website_json_ld.to_json) %>
+  <% end %>
+<% end %>
 
 <section class="relative isolate overflow-hidden bg-secondary text-secondary-content">
   <div class="absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-accent/70 blur-3xl" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-20">
     <div class="max-w-2xl py-3">
       <p class="mb-5 text-xs font-bold uppercase tracking-[.24em] text-accent"><%= link_to "Noble Journal · Stories for the table", journal_path, class: "hover:underline" %></p>
-      <h1 class="font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl">A table set for <em class="text-accent">discovery.</em></h1>
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-secondary-content/85">Independent wines with a sense of place. Pick a bottle, pull up a chair, and see where the evening goes.</p>
+      <h1 class="font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl">Independent Spanish wines, <em class="text-accent">chosen for the table.</em></h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-secondary-content/85">Independent Spanish wines with a sense of place. Pick a bottle, pull up a chair, and see where the evening goes.</p>
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <%= link_to "Explore the collection", wines_path, class: "btn border-0 bg-accent text-accent-content hover:bg-accent/90" %>
         <span class="text-sm font-medium text-secondary-content/75">Selected from small producers</span>
@@ -15,7 +21,7 @@
     </div>
     <figure class="relative ml-auto w-full max-w-2xl">
       <div class="absolute -bottom-4 -left-4 -z-10 h-2/3 w-2/3 bg-primary sm:-bottom-6 sm:-left-6" aria-hidden="true"></div>
-      <%= image_tag "storefront/table.png", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[5/4] w-full object-cover shadow-xl" %>
+      <%= image_tag "storefront/table.webp", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[5/4] w-full object-cover shadow-xl", width: 1672, height: 941, fetchpriority: "high" %>
       <figcaption class="absolute bottom-3 right-3 bg-base-100 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content sm:bottom-5 sm:right-5">The long lunch edit</figcaption>
     </figure>
   </div>
