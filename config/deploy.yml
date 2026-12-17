@@ -2,12 +2,12 @@
 service: noble
 
 # Name of the container image (use your-user/app-name on external registries).
-image: ghcr.io/antpard/noble
+image: antpard/noble
 
 # Deploy to these servers.
 servers:
   web:
-    - <%= ENV.fetch("NOBLE_SERVER_IP") %>
+    - 192.168.122.112
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -21,8 +21,14 @@ servers:
 # Don't use this when deploying to multiple web servers (then you have to terminate SSL at your load balancer).
 #
 proxy:
-  ssl: true
-  host: <%= ENV.fetch("NOBLE_DOMAIN") %>
+  ssl: false
+  host: noble.spluca.org
+  forward_headers: true
+  run:
+    http_port: 8080
+    https_port: 8443
+    bind_ips:
+      - 127.0.0.1
 
 # Where you keep your container images.
 registry:
@@ -34,7 +40,7 @@ registry:
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 env:
   secret:
-    - RAILS_MASTER_KEY
+    - SECRET_KEY_BASE
     - STRIPE_SECRET_KEY
     - STRIPE_WEBHOOK_SECRET
     - NOBLE_DATABASE_PASSWORD
@@ -43,14 +49,14 @@ env:
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
     SOLID_QUEUE_IN_PUMA: true
 
-    NOBLE_BASE_URL: <%= ENV.fetch("NOBLE_BASE_URL") %>
+    NOBLE_BASE_URL: https://noble.spluca.org
     NOBLE_STANDARD_DELIVERY_CENTS: <%= ENV.fetch("NOBLE_STANDARD_DELIVERY_CENTS") %>
     NOBLE_EXPRESS_DELIVERY_CENTS: <%= ENV.fetch("NOBLE_EXPRESS_DELIVERY_CENTS") %>
     NOBLE_CHECKOUT_RESERVATION_MINUTES: <%= ENV.fetch("NOBLE_CHECKOUT_RESERVATION_MINUTES") %>
-    NOBLE_DATABASE_HOST: <%= ENV.fetch("NOBLE_DATABASE_HOST") %>
+    NOBLE_DATABASE_HOST: noble-db
     NOBLE_DATABASE_PORT: <%= ENV.fetch("NOBLE_DATABASE_PORT", "5432") %>
-    NOBLE_DATABASE_USERNAME: <%= ENV.fetch("NOBLE_DATABASE_USERNAME", "noble") %>
-    NOBLE_DATABASE_SSLMODE: require
+    NOBLE_DATABASE_USERNAME: noble_app
+    NOBLE_DATABASE_SSLMODE: disable
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
@@ -79,6 +85,20 @@ volumes:
 # version inside the asset_path.
 asset_path: /rails/public/assets
 
+# PostgreSQL stays on the private Kamal Docker network and persists across deploys.
+accessories:
+  db:
+    image: docker.io/library/postgres:16
+    host: 192.168.122.112
+    env:
+      clear:
+        POSTGRES_USER: noble
+        POSTGRES_DB: noble_production
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql/data
+
 # Configure the image builder.
 builder:
   arch: amd64
@@ -94,8 +114,8 @@ builder:
   #   - RAILS_MASTER_KEY
 
 # Use a different ssh user than root
-# ssh:
-#   user: app
+ssh:
+  user: apardo
 
 # Use accessory services (secrets come from .kamal/secrets).
 # accessories:
