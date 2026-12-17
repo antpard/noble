@@ -12,7 +12,7 @@
       "description" => @article.excerpt,
       "datePublished" => @article.published_at.iso8601,
       "dateModified" => @article.updated_at.iso8601,
-      "publisher" => { "@type" => "Organization", "name" => "Noble", "url" => root_url, "logo" => { "@type" => "ImageObject", "url" => asset_url("noble-icon-v2.png") } },
+      "publisher" => { "@type" => "Organization", "name" => "Noble", "url" => root_url, "logo" => { "@type" => "ImageObject", "url" => "#{request.base_url}/noble-icon-v2.png" } },
       "articleSection" => @article.category,
       "inLanguage" => "en"
     }.to_json) %>

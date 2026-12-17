@@ -25,7 +25,7 @@ module ApplicationHelper
           "@id" => "#{root_url}#organization",
           "name" => "Noble",
           "url" => root_url,
-          "logo" => asset_url("noble-icon-v2.png")
+          "logo" => "#{request.base_url}/noble-icon-v2.png"
         },
         {
           "@type" => "WebSite",
