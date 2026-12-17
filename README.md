@@ -85,26 +85,19 @@ These scenarios were executed against the Noble sandbox account on 2026-10-08: a
 
 ## Production deployment with Kamal
 
-The Kamal configuration targets one Ubuntu/AMD64 server, GitHub Container Registry and an external managed PostgreSQL server. It enables Kamal's Let's Encrypt proxy and HTTPS. The production database user must be able to access four databases: `noble_production`, `noble_production_cache`, `noble_production_queue` and `noble_production_cable`. Database connections use TLS.
+The Kamal configuration targets one AMD64 server and GitHub Container Registry. Cloudflare terminates public HTTPS and the existing Tunnel sends HTTP to Nginx at `http://localhost:80`. Nginx forwards to Kamal Proxy at `http://127.0.0.1:8080`; both listeners are loopback-only. Nginx forwards the public HTTPS scheme and original host to Rails. Remove the Cloudflare Access application for `noble.spluca.org` when the site should be public. PostgreSQL runs as a Kamal accessory on the private Docker network, with persistent data under `/home/apardo/noble-db/data` and no published database port. Database connections use that private network without TLS. The application uses four databases: `noble_production`, `noble_production_cache`, `noble_production_queue` and `noble_production_cable`.
 
 Before the first deployment, prepare:
 
-- A server with Docker installed, SSH access for the current user, and inbound ports 22, 80 and 443 open.
-- An `A` record for the production domain pointing to that server.
-- A managed PostgreSQL endpoint and the four databases above.
+- An AMD64 server with Docker and Nginx installed, SSH access for `apardo`, and port 22 reachable from the deploy machine. The active Cloudflare Tunnel routes `noble.spluca.org` to `http://localhost:80`.
+- Cloudflare DNS/Tunnel for `noble.spluca.org`. Remove the matching Access application to make the website public; Cloudflare Access otherwise continues to require sign-in.
+- A public HTTPS webhook relay to `/stripe/webhooks` if the site is internal-only. Stripe must be able to deliver payment events to Noble for paid orders to be confirmed and fulfilled.
 - A GitHub CLI login for `antpard` with permission to publish and pull packages (`gh auth refresh --hostname github.com --scopes read:packages,write:packages`).
-- The Rails master key, production Stripe keys, database password, delivery prices and stock-reservation duration. Keep credentials in a password manager or secret manager, never in Git.
+- Production Stripe keys, delivery prices and stock-reservation duration. Keep credentials in a password manager or secret manager, never in Git. The deploy setup keeps generated `SECRET_KEY_BASE` and PostgreSQL passwords in ignored local files under `.kamal/`.
 
 Set these variables in the deployment shell or secret manager:
 
 ```text
-NOBLE_SERVER_IP=<server IPv4 address>
-NOBLE_DOMAIN=<production hostname>
-NOBLE_BASE_URL=https://<production hostname>
-NOBLE_DATABASE_HOST=<managed PostgreSQL hostname>
-NOBLE_DATABASE_PORT=5432
-NOBLE_DATABASE_USERNAME=noble
-NOBLE_DATABASE_PASSWORD=<database password>
 NOBLE_STANDARD_DELIVERY_CENTS=<standard delivery price in cents>
 NOBLE_EXPRESS_DELIVERY_CENTS=<express delivery price in cents>
 NOBLE_CHECKOUT_RESERVATION_MINUTES=<reservation duration>
@@ -119,7 +112,7 @@ After refreshing the GitHub CLI permissions, load its package token without prin
 export KAMAL_REGISTRY_PASSWORD="$(gh auth token)"
 ```
 
-`.kamal/secrets` reads these secrets from the environment and reads `RAILS_MASTER_KEY` from `config/master.key`. After the server, DNS, database, delivery policy and Stripe live approval are ready, build and deploy with:
+`.kamal/secrets` reads the Stripe credentials from the deployment environment and reads generated `SECRET_KEY_BASE` and database passwords from ignored local files. Stripe webhooks must be reachable through the public HTTPS hostname so Stripe can reach `/stripe/webhooks` if live payments are enabled. Back up `noble-db/data` regularly and verify restoration before relying on the production database. After the server, tunnel, delivery policy and Stripe live approval are ready, build and deploy with:
 
 ```bash
 bin/kamal setup

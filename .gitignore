@@ -35,6 +35,8 @@
 
 # Local implementation worktrees.
 /.worktrees/
+/.kamal/noble-db-password
+/.kamal/noble-secret-key-base
 
 
 /app/assets/builds/*
