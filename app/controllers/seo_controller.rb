@@ -13,7 +13,7 @@ class SeoController < ApplicationController
   end
 
   def sitemap
-    @wines = Wine.available
+    @wines = Wine.published.order(updated_at: :desc)
     @journal_articles = JournalArticle.published
     render formats: :xml
   end
