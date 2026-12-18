@@ -9,4 +9,7 @@
     <li><%= link_to "Orders", admin_orders_path, class: (current_page?(admin_orders_path) || controller_path.start_with?("admin/orders") ? "menu-active" : nil) %></li>
     <li><%= link_to "Activity", admin_audit_events_path, class: (current_page?(admin_audit_events_path) ? "menu-active" : nil) %></li>
   </ul>
+  <div class="flex justify-end sm:ml-2">
+    <%= render "shared/theme_toggle" %>
+  </div>
 </nav>

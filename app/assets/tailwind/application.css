@@ -32,4 +32,35 @@
     --radius-field: 0.35rem;
     --radius-box: 0.65rem;
   }
+
+  html[data-noble-theme="dark"] body {
+    color-scheme: dark;
+    --color-base-100: oklch(20% 0.018 20);
+    --color-base-200: oklch(24% 0.023 20);
+    --color-base-300: oklch(32% 0.03 18);
+    --color-base-content: oklch(92% 0.015 82);
+    --color-primary: oklch(74% 0.11 16);
+    --color-primary-content: oklch(22% 0.025 15);
+    --color-secondary: oklch(36% 0.09 12);
+    --color-secondary-content: oklch(94% 0.015 82);
+    --color-accent: oklch(76% 0.08 10);
+    --color-accent-content: oklch(23% 0.03 15);
+    --color-neutral: oklch(29% 0.025 18);
+    --color-neutral-content: oklch(91% 0.015 82);
+    --color-info: oklch(72% 0.11 230);
+    --color-info-content: oklch(22% 0.035 230);
+    --color-success: oklch(72% 0.12 150);
+    --color-success-content: oklch(22% 0.04 150);
+    --color-warning: oklch(80% 0.12 80);
+    --color-warning-content: oklch(25% 0.04 55);
+    --color-error: oklch(73% 0.14 20);
+    --color-error-content: oklch(23% 0.04 20);
+  }
+
+}
+
+@layer utilities {
+  html[data-noble-theme="dark"] .text-secondary {
+    color: oklch(76% 0.09 14);
+  }
 }
