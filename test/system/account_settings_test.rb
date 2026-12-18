@@ -30,7 +30,7 @@ class AccountSettingsTest < ApplicationSystemTestCase
     fill_in "Email address", with: "mobile-#{SecureRandom.hex(4)}@example.com"
     fill_in "Password", with: "secret123"
     fill_in "Confirm password", with: "secret123"
-    click_button "Create account"
+    click_button "Create an account"
     assert_selector "a[href='#{account_path}']", text: "My account", visible: :all
     find("[data-mobile-nav-target='toggle']").click
     click_link "My account"

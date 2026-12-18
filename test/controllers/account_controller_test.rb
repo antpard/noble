@@ -46,7 +46,7 @@ class AccountControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "a[href='#{new_session_path}']", /Sign in/
-    assert_select "a[href='#{new_user_path}']", /Create account/
+    assert_select "a[href='#{new_user_path}']", /Create an account/
   end
 
   test "authenticated header offers account and sign out" do

@@ -16,7 +16,7 @@
             <div><p class="text-xs font-semibold uppercase tracking-wide text-secondary"><%= wine.wine_type_label %> · <%= wine.region %></p><h2 class="card-title text-lg"><%= link_to wine.name, wine_path(id: wine), class: "link-hover" %></h2><p class="text-sm text-base-content/70"><%= wine.producer %></p>
               <div class="mt-3 flex flex-wrap items-center gap-2">
                 <%= form_with url: cart_item_path(id: wine), method: :patch, class: "flex gap-2", local: true do |form| %>
-                  <%= form.number_field :quantity, value: item.quantity, min: 1, max: wine.stock, class: "input input-bordered input-sm w-20", aria: { label: t("wine.quantity") } %><%= form.submit t("cart.update"), class: "btn btn-sm btn-outline" %>
+                  <%= form.number_field :quantity, value: item.quantity, min: 1, max: wine.stock, class: "input input-bordered input-sm w-20", aria: { label: t("wine.quantity_for", name: wine.name) } %><%= form.submit t("cart.update"), class: "btn btn-sm btn-outline" %>
                 <% end %>
                 <%= button_to t("cart.remove"), cart_item_path(id: wine), method: :delete, class: "btn btn-sm btn-ghost text-error", data: { action: "click->cart-focus#rememberRemoval", cart_focus_target: "remove" } %>
               </div>

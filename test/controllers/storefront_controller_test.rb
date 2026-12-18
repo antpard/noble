@@ -5,10 +5,10 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_select "meta[name='description'][content*='expressive wines']"
+    assert_select "meta[name='description'][content=?]", I18n.t("seo.home_description")
     assert_select "link[rel='canonical'][href='http://www.example.com/']"
-    assert_select "meta[property='og:title'][content='Noble — wines for the table']"
-    assert_select "meta[property='og:description'][content*='expressive wines']"
+    assert_select "meta[property='og:title'][content=?]", I18n.t("seo.home_title")
+    assert_select "meta[property='og:description'][content=?]", I18n.t("seo.home_description")
   end
 
   test "catalog filters by type and renders matching wines" do
@@ -17,7 +17,7 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
-    assert_select "meta[name='description'][content*='collection']"
+    assert_select "meta[name='description'][content=?]", I18n.t("seo.catalog_description")
     assert_select "link[rel='canonical'][href='http://www.example.com/wines']"
     assert_select "form[aria-label='Search and filter wines']"
     assert_select "select[name='type']"
@@ -27,7 +27,7 @@ class StorefrontControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='sort']"
     assert_select "turbo-frame#catalog_results"
     assert_select "turbo-frame#catalog_results article", count: 1
-    assert_select "turbo-frame#catalog_results article a[aria-label='View Crianza de la Tierra']"
+    assert_select "turbo-frame#catalog_results article a[aria-label='Bottle of Crianza de la Tierra']"
     assert_select "[data-empty-catalog]", count: 0
   end
 

@@ -57,6 +57,7 @@ en:
     pairs: "Pairs well with"
     price: "Price per bottle"
     quantity: Quantity
+    quantity_for: "Quantity for %{name}"
     add: "Add to cart"
     explore_available: "Explore available wines"
     unavailable_copy: "This bottle is currently unavailable. Browse the collection to find another."

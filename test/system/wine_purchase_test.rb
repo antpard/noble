@@ -5,7 +5,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(390, 844)
     visit wines_path
 
-    assert_selector "article a[aria-label='View Crianza de la Tierra']"
+    assert_selector "article a[aria-label='Bottle of Crianza de la Tierra']"
     find("summary[aria-label='Wine filters']").click
     assert_selector "form[aria-label='Search and filter wines'] select[name='type']"
     assert_equal page.evaluate_script("document.documentElement.scrollWidth <= window.innerWidth"), true
@@ -171,7 +171,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
     fill_in "Email address", with: email
     fill_in "Password", with: "secret123"
     fill_in "Confirm password", with: "secret123"
-    click_button "Create account"
+    click_button "Create an account"
     assert_selector "a[href='#{account_path}']", text: "My account", visible: :all
     User.find_by!(email_address: email)
   end
@@ -228,6 +228,6 @@ class WinePurchaseTest < ApplicationSystemTestCase
     fill_in "Email address", with: "ana-#{SecureRandom.hex(4)}@example.com"
     fill_in "Password", with: "secret123"
     fill_in "Confirm password", with: "secret123"
-    click_button "Create account"
+    click_button "Create an account"
   end
 end

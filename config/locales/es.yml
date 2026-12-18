@@ -178,6 +178,7 @@ es:
     pairs: "Marida con"
     price: "Precio por botella"
     quantity: Cantidad
+    quantity_for: "Cantidad de %{name}"
     add: "Añadir a la cesta"
     explore_available: "Ver vinos disponibles"
     unavailable_copy: "Esta botella no está disponible ahora. Explora la colección para encontrar otra."
