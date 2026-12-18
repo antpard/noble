@@ -4,6 +4,8 @@ require "rails/test_help"
 require_relative "test_helpers/session_test_helper"
 require_relative "test_helpers/payment_gateway_test_helper"
 
+I18n.default_locale = :en
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers

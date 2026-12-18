@@ -5,7 +5,7 @@ class StripeWebhooksControllerTest < ActionDispatch::IntegrationTest
     order, = pending_order("NBL-SIGNED-WEBHOOK", "cs_signed_1")
     payload = checkout_payload("evt_signed_1", order)
 
-    post "/stripe/webhooks", params: payload, headers: signed_headers(payload)
+    post "/stripe/webhooks", body: payload, headers: signed_headers(payload)
 
     assert_response :ok
     assert_equal "paid", order.reload.payment_status
@@ -16,7 +16,7 @@ class StripeWebhooksControllerTest < ActionDispatch::IntegrationTest
     payload = checkout_payload("evt_bad_signature_1", order)
     headers = { "CONTENT_TYPE" => "application/json", "Stripe-Signature" => "t=#{Time.now.to_i},v1=invalid" }
 
-    post "/stripe/webhooks", params: payload, headers: headers
+    post "/stripe/webhooks", body: payload, headers: headers
 
     assert_response :bad_request
     assert_equal "pending", order.reload.payment_status
@@ -26,7 +26,7 @@ class StripeWebhooksControllerTest < ActionDispatch::IntegrationTest
   test "a malformed body with a valid signature is rejected" do
     payload = "{"
 
-    post "/stripe/webhooks", params: payload, headers: signed_headers(payload)
+    post "/stripe/webhooks", body: payload, headers: signed_headers(payload)
 
     assert_response :bad_request
     assert_equal 0, StripeWebhookEvent.count
@@ -37,7 +37,7 @@ class StripeWebhooksControllerTest < ActionDispatch::IntegrationTest
     payload = checkout_payload("evt_duplicate_1", order)
     headers = signed_headers(payload)
 
-    2.times { post "/stripe/webhooks", params: payload, headers: headers }
+    2.times { post "/stripe/webhooks", body: payload, headers: headers }
 
     assert_response :ok
     assert_equal "paid", order.reload.payment_status
