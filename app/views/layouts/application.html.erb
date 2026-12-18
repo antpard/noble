@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="autumn">
+<html lang="<%= I18n.locale %>" data-theme="autumn">
   <head>
-    <title><%= content_for(:title) || "Noble — wines for the table" %></title>
-    <meta name="description" content="<%= content_for(:meta_description).presence || "A considered collection of expressive wines for long lunches, late dinners, and good company." %>">
+    <title><%= content_for(:title) || t("site.title") %></title>
+    <meta name="description" content="<%= content_for(:meta_description).presence || t("site.description") %>">
     <%= tag.meta name: "robots", content: seo_robots_content %>
     <%= tag.link rel: "canonical", href: canonical_url %>
-    <% social_title = content_for(:title).presence || "Noble — wines for the table" %>
-    <% social_description = content_for(:meta_description).presence || "A considered collection of expressive wines for long lunches, late dinners, and good company." %>
+    <% social_title = content_for(:title).presence || t("site.title") %>
+    <% social_description = content_for(:meta_description).presence || t("site.description") %>
     <% social_image = content_for(:og_image).presence || "#{request.base_url}/social-preview.png" %>
     <% social_image_type = content_for(:og_image_type).presence || (content_for(:og_image).blank? ? "image/png" : nil) %>
-    <% social_image_alt = content_for(:og_image_alt).presence || "Noble — independent wines for the table" %>
+    <% social_image_alt = content_for(:og_image_alt).presence || t("site.social_alt") %>
     <%= tag.meta property: "og:title", content: social_title %>
     <%= tag.meta property: "og:description", content: social_description %>
     <%= tag.meta property: "og:url", content: canonical_url %>
     <%= tag.meta property: "og:site_name", content: "Noble" %>
-    <%= tag.meta property: "og:locale", content: "en_US" %>
+    <%= tag.meta property: "og:locale", content: (I18n.locale == :es ? "es_ES" : "en_GB") %>
     <%= tag.meta property: "og:type", content: content_for(:og_type).presence || "website" %>
     <%= tag.meta property: "og:image", content: social_image %>
     <%= tag.meta property: "og:image:secure_url", content: social_image %>
@@ -52,7 +52,7 @@
   </head>
 
   <body data-theme="noble">
-    <a class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50" href="#main-content">Skip to content</a>
+    <a class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50" href="#main-content"><%= t("nav.skip") %></a>
     <%= render "shared/site_header" %>
     <div id="storefront_feedback" class="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8" aria-live="polite" aria-atomic="true">
       <% if flash[:alert] %>
@@ -64,11 +64,11 @@
     <main id="main-content" tabindex="-1"><%= yield %></main>
     <footer class="footer footer-horizontal mt-16 border-t border-base-300 px-4 py-8 sm:px-6 lg:px-8">
       <div class="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-        <%= link_to root_path, class: "flex items-center gap-3 font-serif text-2xl font-semibold tracking-tight", aria: { label: "Noble home" } do %>
+        <%= link_to root_path, class: "flex items-center gap-3 font-serif text-2xl font-semibold tracking-tight", aria: { label: t("nav.home_label") } do %>
           <span class="grid size-9 place-items-center rounded-full bg-primary text-primary-content" aria-hidden="true">N</span>
           <span>Noble</span>
         <% end %>
-        <p class="mb-0 text-sm text-base-content/70">Good bottles for good company.</p>
+        <p class="mb-0 text-sm text-base-content/70"><%= t("nav.footer") %></p>
       </div>
     </footer>
   </body>

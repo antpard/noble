@@ -1,28 +1,28 @@
-<% content_for :title, "Order confirmed — Noble" %>
+<% content_for :title, "#{t("orders.confirmed")} — Noble" %>
 <section class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14" data-order-confirmation>
   <div class="card bg-base-100 shadow"><div class="card-body p-5 sm:p-8">
-    <p class="badge <%= @order.payment_status == "paid" ? "badge-success" : "badge-warning" %> badge-outline"><%= @order.payment_status == "paid" ? "Order confirmed" : "Payment not confirmed" %></p>
-    <h1 class="mt-2 text-4xl font-semibold"><%= @order.payment_status == "paid" ? "Thank you for choosing well." : "Your order is almost there." %></h1>
-    <p><%= @order.payment_status == "paid" ? "Your bottles are being gathered with care." : "Your order is saved while Stripe confirms your payment." %></p>
+    <p class="badge <%= @order.payment_status == "paid" ? "badge-success" : "badge-warning" %> badge-outline"><%= @order.payment_status == "paid" ? t("orders.confirmed") : t("orders.payment_unconfirmed") %></p>
+    <h1 class="mt-2 text-4xl font-semibold"><%= @order.payment_status == "paid" ? t("orders.thank_you") : t("orders.almost_there") %></h1>
+    <p><%= @order.payment_status == "paid" ? t("orders.gathering") : t("orders.payment_saved") %></p>
     <p class="alert alert-info mt-2" data-order-payment-status role="status"><span class="font-semibold"><%= @order.payment_status_label %></span><span><%= @order.payment_status_message %></span></p>
     <% if @order.payment_status == "paid" %><p class="mt-2 text-sm text-base-content/70" data-order-status-message role="status"><%= @order.status_message %></p><% end %>
-    <div class="mt-4 flex flex-wrap justify-between gap-2 rounded-box bg-base-200 p-4" data-order-reference><span><strong class="block">Order reference</strong><small>Keep this reference to check your order later.</small></span><strong class="text-lg"><%= @order.reference %></strong></div>
-    <% if @order.payment_status == "paid" %><div class="mt-4 flex justify-between gap-4"><span>Fulfilment status</span><strong data-order-status><%= @order.status_label %></strong></div><% end %>
-    <% if @order.payment_status == "paid" %><ul class="steps steps-horizontal my-4 w-full" data-order-status-timeline aria-label="Order status">
+    <div class="mt-4 flex flex-wrap justify-between gap-2 rounded-box bg-base-200 p-4" data-order-reference><span><strong class="block"><%= t("orders.reference") %></strong><small><%= t("orders.keep_reference") %></small></span><strong class="text-lg"><%= @order.reference %></strong></div>
+    <% if @order.payment_status == "paid" %><div class="mt-4 flex justify-between gap-4"><span><%= t("orders.fulfillment") %></span><strong data-order-status><%= @order.status_label %></strong></div><% end %>
+    <% if @order.payment_status == "paid" %><ul class="steps steps-horizontal my-4 w-full" data-order-status-timeline aria-label="<%= t('orders.status') %>">
       <% current_index = Order::STATUSES.index(@order.status) || 0 %><% Order::STATUSES.each_with_index do |status, index| %>
-        <li class="step <%= "step-primary" if index <= current_index %> text-xs"<%= " aria-current=step" if index == current_index %>><%= Order::STATUS_LABELS.fetch(status) %></li>
+        <li class="step <%= "step-primary" if index <= current_index %> text-xs"<%= " aria-current=step" if index == current_index %>><%= t("order.status.#{status}", default: Order::STATUS_LABELS.fetch(status)) %></li>
       <% end %>
     </ul><% end %>
     <div class="divide-y divide-base-300 border-y border-base-300">
       <% @order.items.each do |item| %><div class="flex justify-between gap-4 py-3"><span><%= item.quantity %> × <%= item.name %><small class="block text-base-content/70"><%= item.producer %></small></span><strong><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div><% end %>
-      <div class="flex justify-between py-3"><span>Subtotal</span><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
-      <div class="flex justify-between py-3"><span>Delivery · <%= @order.delivery_label %></span><strong><%= number_to_currency(@order.shipping_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
-      <div class="flex justify-between py-3 text-lg font-semibold"><span>Total</span><strong><%= number_to_currency(@order.total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
-      <div class="flex justify-between py-3"><span>Delivery for</span><strong><%= @order.name %>, <%= @order.city %></strong></div>
+      <div class="flex justify-between py-3"><span><%= t("cart.subtotal") %></span><strong><%= number_to_currency(@order.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
+      <div class="flex justify-between py-3"><span><%= t("ui.delivery") %> · <%= @order.delivery_label %></span><strong><%= number_to_currency(@order.shipping_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
+      <div class="flex justify-between py-3 text-lg font-semibold"><span><%= t("orders.total") %></span><strong><%= number_to_currency(@order.total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></strong></div>
+      <div class="flex justify-between py-3"><span><%= t("orders.delivery_for") %></span><strong><%= @order.name %>, <%= @order.city %></strong></div>
     </div>
     <div class="card-actions mt-5 flex-col sm:flex-row">
-      <% if @order.payment_status.in?(%w[failed expired]) %><%= button_to "Try payment again", order_payment_attempt_path(@order), method: :post, class: "btn btn-primary" %><% end %>
-      <%= link_to "Return to the collection", wines_path, class: "btn btn-primary" %><%= link_to "Check your order later", order_lookup_path, class: "btn btn-outline" %>
+      <% if @order.payment_status.in?(%w[failed expired]) %><%= button_to t("orders.try_payment"), order_payment_attempt_path(@order), method: :post, class: "btn btn-primary" %><% end %>
+      <%= link_to t("orders.return_collection"), wines_path, class: "btn btn-primary" %><%= link_to t("orders.check_later"), order_lookup_path, class: "btn btn-outline" %>
     </div>
   </div></div>
 </section>

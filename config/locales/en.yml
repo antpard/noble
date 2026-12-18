@@ -29,3 +29,332 @@
 
 en:
   hello: "Hello world"
+  nav:
+    shop: "Shop wines"
+    table: "Our table"
+    journal: Journal
+    language: Language
+    spanish: Spanish
+    english: English
+    account: "My account"
+    sign_in: "Sign in"
+    create_account: "Create account"
+    home_label: "Noble home"
+    primary: "Primary navigation"
+    skip: "Skip to content"
+    footer: "Good bottles for good company."
+  wine:
+    unavailable: Unavailable
+    only_left: "Only %{count} left"
+    in_stock: "In stock"
+    out_of_stock: "Out of stock"
+    bottle: "Bottle of %{name}"
+    breadcrumb: Wines
+    point_of_view: "A bottle with a point of view"
+    by: By
+    style: Style
+    good_for: "Good for"
+    pairs: "Pairs well with"
+    price: "Price per bottle"
+    quantity: Quantity
+    add: "Add to cart"
+    explore_available: "Explore available wines"
+    unavailable_copy: "This bottle is currently unavailable. Browse the collection to find another."
+    recommendations: "You may also like"
+  wine_types:
+    red: Red
+    white: White
+    rose: Rosé
+    sparkling: Sparkling
+    orange: Orange
+  catalog:
+    bottle: bottle
+    bottles: bottles
+    explore_count: "to explore"
+    showing_all: "Showing all bottles"
+    showing_available: "Showing available bottles"
+    empty_title: "No bottles match those filters"
+    empty_copy: "Try another style, region, or price range to find your next bottle."
+    clear: "Clear filters"
+  storefront:
+    collection: "The collection"
+    journal_link: "Noble Journal · Stories for the table"
+    hero_title: "Independent Spanish wines, <em>chosen for the table.</em>"
+    hero_copy: "Independent Spanish wines with a sense of place. Pick a bottle, pull up a chair, and see where the evening goes."
+    explore: "Explore the collection"
+    small_producers: "Selected from small producers"
+    long_lunch: "The long lunch edit"
+    edit: "01 / The edit"
+    edit_title: "For tonight, or whenever it arrives."
+    choose: "02 / How we choose"
+    choose_title: "Honest bottles, made by people who care about the soil."
+    choose_copy: "We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle."
+    collection_title: "Good bottles, <em class=\"text-secondary\">no guesswork.</em>"
+    collection_copy: "Explore Spanish red, white, rosé, sparkling and orange wines from independent growers. Find something bright, grounding, or quietly surprising."
+    changing_selection: "A changing selection from growers who let the place speak."
+    under_price: "Under €%{price}"
+    name: Name
+    search_label: "Search and filter wines"
+    search: Search
+    search_hint: "Search wines, regions, and producers"
+    placeholder: "Wine, grape, or region"
+    filters: Filters
+    filter_sort: "Filter and sort"
+    type: "Wine type"
+    all_types: "All types"
+    region: Region
+    all_regions: "All regions"
+    max_price: "Maximum price"
+    any_price: "Any price"
+    availability: Availability
+    available_now: "Available now"
+    all_bottles: "Show all bottles"
+    sort_by: "Sort by"
+    low_high: "Price: low to high"
+    high_low: "Price: high to low"
+    apply: "Apply filters"
+    clear: "Clear all filters"
+    view_all: "View all wines"
+  common:
+    journal: "Noble Journal"
+    stories: "Stories for the table"
+    shop_wines: "Shop wines"
+    browse_all: "Browse all wines →"
+    view_all: "View all wines"
+  cart:
+    title: "Your cart"
+    nearly: "Nearly time to pour."
+    unavailable: "Some bottles in your cart are no longer available. Remove them before continuing to checkout."
+    unavailable_item: "is no longer available."
+    remove: Remove
+    waiting: "Your cart is waiting."
+    empty_copy: "Take a look around and find a bottle with a story."
+    browse: "Browse the collection"
+    update: Update
+    summary: "Order summary"
+    make_room: "Make room at the table."
+    subtotal: Subtotal
+    delivery_calc: "Delivery calculated at checkout."
+    unavailable_action: "Remove unavailable bottles before continuing."
+    checkout: "Continue to checkout"
+  checkout:
+    title: Checkout
+    almost: "Almost at the table."
+    details_copy: "We’ll use these details to confirm delivery. Payment is completed securely on Stripe."
+    errors_title: "Take another look"
+    review_cart: "Review your cart"
+    your_details: "Your details"
+    full_name: "Full name"
+    phone: Phone
+    send_where: "Where should we send it?"
+    address: Address
+    city: City
+    postal_code: "Postal code"
+    delivery: Delivery
+    secure_payment: "Continue to secure payment"
+    selection: "Your selection"
+    lineup: "A good little lineup."
+    email: Email
+    progress: "Checkout progress"
+    review: Review
+    standard_delivery: "Standard delivery · 2–4 days"
+    express_delivery: "Express delivery · Next working day"
+  orders:
+    confirmed: "Order confirmed"
+    payment_unconfirmed: "Payment not confirmed"
+    thank_you: "Thank you for choosing well."
+    almost_there: "Your order is almost there."
+    gathering: "Your bottles are being gathered with care."
+    payment_saved: "Your order is saved while Stripe confirms your payment."
+    reference: "Order reference"
+    keep_reference: "Keep this reference to check your order later."
+    fulfillment: "Fulfilment status"
+    try_payment: "Try payment again"
+    return_collection: "Return to the collection"
+    check_later: "Check your order later"
+    lookup: "Order lookup"
+    find: "Find your order."
+    lookup_copy: "Enter the reference from your Noble confirmation."
+    lookup_help: "References look like NBL-ABC123."
+    find_button: "Find order"
+    invalid_reference: "Enter a reference like NBL-ABC123."
+    missing: "We could not find that order reference."
+    total: Total
+    status: "Order status"
+    delivery_for: "Delivery for"
+  journal:
+    title: "Good wine has a story."
+    title_second: "Here are a few."
+    intro: "Meet the makers, places and small rituals that make opening a bottle feel like part of the meal."
+    from_journal: "From the journal"
+    read_pour: "Read, pour, enjoy."
+    read_story: "Read the story →"
+    no_stories: "New stories are on their way. In the meantime,"
+    explore_wines: "explore the wines"
+    back: "← The Journal"
+    bottle_for_table: "A bottle for the table"
+    keep_story: "Keep the story going."
+    story_wines: "Explore a few bottles selected for long lunches, relaxed dinners and good company."
+  errors:
+    checkout_unavailable: "We could not open secure checkout. Your cart is still available; please try again."
+    cart_bottle_unavailable: "That bottle is no longer available."
+    quantity_minimum: "Quantity must be at least 1."
+    bottle_added: "Bottle added to your table."
+    bottle_removed: "Bottle removed from your table."
+  order:
+    status:
+      awaiting_payment: "Awaiting payment"
+      received: Received
+      preparing: Preparing
+      shipped: Shipped
+      cancelled: Cancelled
+    status_message:
+      awaiting_payment: "Complete payment to confirm your order."
+      received: "We’ll begin preparing your order shortly."
+      preparing: "Your bottles are being prepared."
+      shipped: "Your order is on its way."
+      cancelled: "This order is no longer active."
+    payment_status:
+      pending: "Payment pending"
+      paid: Paid
+      failed: "Payment failed"
+      expired: "Payment expired"
+      refunded: Refunded
+    payment_message:
+      pending: "Payment has not been confirmed yet. This page will update after Stripe confirms it."
+      paid: "Payment received. We’ll begin preparing your order shortly."
+      failed: "Payment was not completed. You can try again securely."
+      expired: "This payment session expired. You can start a new secure payment."
+      refunded: "This order has been refunded. Contact Noble if you need help."
+  auth:
+    welcome: "Welcome back"
+    back_to_table: "Come back to the table"
+    sign_in_copy: "Sign in to keep your orders close and pick up where you left off."
+    email: "Email address"
+    password: Password
+    forgot: "Forgot password?"
+    password_placeholder: "Your password"
+    sign_in: "Sign in"
+    new_here: "New to Noble?"
+    create: "Create an account"
+    place: "A place for your bottles"
+    make_home: "Make yourself at home"
+    signup_copy: "Create an account to keep your orders together and return to the bottles you love."
+    errors_count: "%{count} errors prevented your account from being created"
+    error_count: "1 error prevented your account from being created"
+    name: Name
+    name_placeholder: "Your name"
+    password_minimum: "At least 8 characters"
+    confirm_password: "Confirm password"
+    repeat_password: "Repeat your password"
+    already_have_account: "Already have an account?"
+  account:
+    table: "Your table"
+    welcome: "Welcome, %{name}"
+    sign_out: "Sign out"
+    edit: "Edit account"
+    change_password: "Change password"
+    sessions: "Manage sessions"
+    orders: "Your orders"
+    view_order: "View order"
+    no_orders: "Your orders will appear here after your next bottle run."
+    shop: "Shop wines"
+    edit_details: "Edit your details"
+    details_copy: "Keep your contact details ready for your next order."
+    check_details: "Please check the details below."
+    phone: Phone
+    save: "Save changes"
+    back: "Back to account"
+    security: "Account security"
+    active_sessions: "Active sessions"
+    sessions_copy: "Review where your account is signed in and revoke anything you do not recognize."
+    this_device: "This device"
+    signed_in: "Signed in session"
+    unknown_ip: "Unknown IP address"
+    last_active: "Last active"
+    revoke: Revoke
+    revoke_others: "Sign out other sessions"
+  password:
+    help: "A little help"
+    find_way: "Find your way back"
+    reset_copy: "Enter your email and we’ll send reset instructions if we find an account."
+    email: "Email address"
+    send_instructions: "Email reset instructions"
+    back_sign_in: "Back to sign in"
+    fresh_start: "A fresh start"
+    choose_new: "Choose a new password"
+    fresh_copy: "Make it memorable, and keep it just for you."
+    new_password: "New password"
+    confirm: "Confirm password"
+    save: "Save password"
+    security: "Account security"
+    change: "Change your password"
+    change_copy: "Choose a new password of at least eight characters. Other signed-in devices will be signed out."
+    check_details: "Please check the details below."
+    current: "Current password"
+    confirm_new: "Confirm new password"
+    update: "Update password"
+    email_subject: "Reset your password"
+    email_intro: "You can reset your password on"
+    reset_link: "this password reset page"
+    expires: "This link will expire in %{duration}."
+  notices:
+    account_updated: "Account details updated."
+    session_revoked: "Session revoked."
+    other_sessions_revoked: "Other sessions revoked."
+    too_many_attempts: "Too many attempts. Try again later."
+    bad_credentials: "Try another email address or password."
+    reset_sent: "Password reset instructions sent (if user with that email address exists)."
+    password_reset: "Password has been reset."
+    password_mismatch: "Passwords did not match."
+    password_updated: "Password updated. Other sessions were signed out."
+    incorrect_password: "Current password is incorrect."
+    invalid_reset: "Password reset link is invalid or has expired."
+  ui:
+    admin: Admin
+    theme_label: "Toggle color theme"
+    theme_title: "Switch color theme"
+    dark_mode: "Dark mode"
+    light_mode: "Light mode"
+    switch_to_dark: "Switch to dark mode"
+    switch_to_light: "Switch to light mode"
+    open_menu: "Open navigation menu"
+    cart: Cart
+    item: item
+    items: items
+    no_matches: "No matches"
+    no_bottles: "No bottles found"
+    reset_selection: "Reset selection"
+    view_all: "View all wines"
+    more_bottles: "More bottles to explore."
+    subtotal: Subtotal
+    delivery: Delivery
+    search_filters: "Wine filters"
+    active_filters: "Wine filters, %{count} active"
+    unavailable_checkout: "We could not open secure checkout. Please try again."
+    stock_adjusted: "Only %{count} available; quantity adjusted."
+    table_updated: "Your table has been updated."
+  seo:
+    home_title: "Independent Spanish wines for the table | Noble"
+    home_description: "Shop expressive Spanish wines from independent small producers. Discover characterful bottles for long lunches, relaxed dinners and good company."
+    home_image_alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table"
+    catalog_title: "Shop Spanish wines — Noble"
+    catalog_description: "Explore Spanish red, white, rosé, sparkling and orange wines from independent small producers, chosen for good food and good company."
+    journal_title: "Spanish wine stories and food pairings | Noble Journal"
+    journal_description: "Notes on Spanish wine, the people behind each bottle, and what to pour with the food you love."
+    wine_suffix: Wine
+    wine_breadcrumb: Wines
+    journal_breadcrumb: Journal
+    more_bottles: "More bottles to explore."
+    find_order_title: "Find your order — Noble"
+  site:
+    title: "Noble — wines for the table"
+    description: "A considered collection of expressive wines for long lunches, late dinners, and good company."
+    social_alt: "Noble — independent wines for the table"
+  order_checkout_errors:
+    delivery_outside_coverage: "Delivery address is outside our coverage."
+    delivery_method_unavailable: "Delivery method is unavailable."
+    retry_unavailable: "This order cannot be retried."
+    bottles_unavailable: "One or more bottles are no longer available."
+    cart_invalid: "Your cart is empty or invalid."
+    contact_invalid: "Please check your contact details before placing the order."

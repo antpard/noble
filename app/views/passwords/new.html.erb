@@ -1,14 +1,14 @@
 <section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
   <div class="card card-body w-full max-w-lg bg-base-100 shadow">
-    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">A little help</p>
-    <h1>Find your way back</h1>
-    <p class="text-base-content/70">Enter your email and we’ll send reset instructions if we find an account.</p>
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("password.help") %></p>
+    <h1><%= t("password.find_way") %></h1>
+    <p class="text-base-content/70"><%= t("password.reset_copy") %></p>
 
     <%= form_with url: passwords_path, class: "space-y-4" do |form| %>
-      <fieldset class="fieldset"><%= form.label :email_address, "Email address", class: "fieldset-legend" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input input-bordered w-full" %></fieldset>
-      <%= form.submit "Email reset instructions", class: "btn btn-primary w-full" %>
+      <fieldset class="fieldset"><%= form.label :email_address, t("password.email"), class: "fieldset-legend" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input input-bordered w-full" %></fieldset>
+      <%= form.submit t("password.send_instructions"), class: "btn btn-primary w-full" %>
     <% end %>
 
-    <p class="mt-6 text-center text-sm text-base-content/70"><%= link_to "Back to sign in", new_session_path, class: "link link-primary" %>.</p>
+    <p class="mt-6 text-center text-sm text-base-content/70"><%= link_to t("password.back_sign_in"), new_session_path, class: "link link-primary" %>.</p>
   </div>
 </section>

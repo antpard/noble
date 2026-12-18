@@ -1,18 +1,18 @@
-<% content_for :title, "Spanish wine stories and food pairings | Noble Journal" %>
-<% content_for :meta_description, "Notes on Spanish wine, the people behind each bottle, and what to pour with the food you love." %>
+<% content_for :title, t("seo.journal_title") %>
+<% content_for :meta_description, t("seo.journal_description") %>
 
 <section class="bg-secondary px-5 py-14 text-secondary-content sm:px-8 sm:py-20">
   <div class="mx-auto max-w-7xl">
-    <p class="text-xs font-bold uppercase tracking-[.24em] text-accent">Noble Journal · Stories for the table</p>
-    <h1 class="mt-5 max-w-4xl font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-7xl">Good wine has a story.<br><em class="text-accent">Here are a few.</em></h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-secondary-content/80">Meet the makers, places and small rituals that make opening a bottle feel like part of the meal.</p>
+    <p class="text-xs font-bold uppercase tracking-[.24em] text-accent"><%= t("common.journal") %> · <%= t("common.stories") %></p>
+    <h1 class="mt-5 max-w-4xl font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-7xl"><%= t("journal.title") %><br><em class="text-accent"><%= t("journal.title_second") %></em></h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-secondary-content/80"><%= t("journal.intro") %></p>
   </div>
 </section>
 
 <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
   <div class="mb-8 flex items-end justify-between border-b border-base-300 pb-5">
-    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">From the journal</p><h2 class="mt-2 font-serif text-3xl font-medium sm:text-4xl">Read, pour, enjoy.</h2></div>
-    <%= link_to "Shop wines", wines_path, class: "link link-primary hidden font-semibold sm:inline" %>
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary"><%= t("journal.from_journal") %></p><h2 class="mt-2 font-serif text-3xl font-medium sm:text-4xl"><%= t("journal.read_pour") %></h2></div>
+    <%= link_to t("common.shop_wines"), wines_path, class: "link link-primary hidden font-semibold sm:inline" %>
   </div>
   <% if @articles.any? %>
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -20,15 +20,15 @@
         <article class="card overflow-hidden border border-base-300 bg-base-100 transition-shadow hover:shadow-lg">
           <div class="h-2 bg-primary" aria-hidden="true"></div>
           <div class="card-body p-6 sm:p-8">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-primary"><%= article.category %> <span class="px-1 text-base-content/30">/</span> <%= l(article.published_at.to_date, format: :long) %></p>
-            <h2 class="card-title mt-3 font-serif text-2xl font-medium leading-tight"><%= link_to article.title, journal_article_path(article), class: "hover:text-primary" %></h2>
-            <p class="mt-2 leading-relaxed text-base-content/70"><%= article.excerpt %></p>
-            <div class="card-actions mt-5"><%= link_to "Read the story →", journal_article_path(article), class: "link link-primary font-semibold" %></div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-primary"><%= article.localized_category %> <span class="px-1 text-base-content/30">/</span> <%= l(article.published_at.to_date, format: :long) %></p>
+            <h2 class="card-title mt-3 font-serif text-2xl font-medium leading-tight"><%= link_to article.localized_title, journal_article_path(article), class: "hover:text-primary" %></h2>
+            <p class="mt-2 leading-relaxed text-base-content/70"><%= article.localized_excerpt %></p>
+            <div class="card-actions mt-5"><%= link_to t("journal.read_story"), journal_article_path(article), class: "link link-primary font-semibold" %></div>
           </div>
         </article>
       <% end %>
     </div>
   <% else %>
-    <p class="py-16 text-center text-base-content/70">New stories are on their way. In the meantime, <%= link_to "explore the wines", wines_path, class: "link link-primary" %>.</p>
+    <p class="py-16 text-center text-base-content/70"><%= t("journal.no_stories") %> <%= link_to t("journal.explore_wines"), wines_path, class: "link link-primary" %>.</p>
   <% end %>
 </section>

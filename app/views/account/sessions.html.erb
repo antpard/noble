@@ -1,28 +1,28 @@
 <div class="mx-auto flex min-h-[32rem] items-center justify-center px-5 py-12">
   <section class="card card-body w-full max-w-2xl bg-base-100 shadow" aria-labelledby="sessions-heading">
-    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Account security</p>
-    <h1 id="sessions-heading">Active sessions</h1>
-    <p class="text-base-content/70">Review where your account is signed in and revoke anything you do not recognize.</p>
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("account.security") %></p>
+    <h1 id="sessions-heading"><%= t("account.active_sessions") %></h1>
+    <p class="text-base-content/70"><%= t("account.sessions_copy") %></p>
 
     <div class="space-y-3">
       <% @sessions.each do |session| %>
         <article class="card bg-base-200 sm:card-side">
           <div class="card-body gap-1 p-4">
-            <h2 class="card-title text-base"><%= session == Current.session ? "This device" : session.device_label %></h2>
-            <p class="text-sm text-base-content/70"><%= session == Current.session ? session.device_label : "Signed in session" %></p>
-            <p class="text-sm text-base-content/70"><%= session.ip_address.presence || "Unknown IP address" %> · Last active <%= l(session.last_seen_at || session.updated_at, format: :long) %></p>
+            <h2 class="card-title text-base"><%= session == Current.session ? t("account.this_device") : session.device_label %></h2>
+            <p class="text-sm text-base-content/70"><%= session == Current.session ? session.device_label : t("account.signed_in") %></p>
+            <p class="text-sm text-base-content/70"><%= session.ip_address.presence || t("account.unknown_ip") %> · <%= t("account.last_active") %> <%= l(session.last_seen_at || session.updated_at, format: :long) %></p>
           </div>
           <% unless session == Current.session %>
-            <%= button_to "Revoke", account_session_path(session), method: :delete, class: "btn btn-outline" %>
+            <%= button_to t("account.revoke"), account_session_path(session), method: :delete, class: "btn btn-outline" %>
           <% end %>
         </article>
       <% end %>
     </div>
 
     <% if @sessions.any? { |session| session != Current.session } %>
-      <%= button_to "Sign out other sessions", account_other_sessions_path, method: :delete, class: "btn btn-neutral mt-4 w-full" %>
+      <%= button_to t("account.revoke_others"), account_other_sessions_path, method: :delete, class: "btn btn-neutral mt-4 w-full" %>
     <% end %>
 
-    <p class="mt-6 text-center text-sm text-base-content/70"><%= link_to "Back to account", account_path, class: "link link-primary" %></p>
+    <p class="mt-6 text-center text-sm text-base-content/70"><%= link_to t("account.back"), account_path, class: "link link-primary" %></p>
   </section>
 </div>

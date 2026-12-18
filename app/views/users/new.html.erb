@@ -1,12 +1,12 @@
 <section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
   <div class="card card-body w-full max-w-2xl bg-base-100 shadow">
-    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">A place for your bottles</p>
-    <h1>Make yourself at home</h1>
-    <p class="text-base-content/70">Create an account to keep your orders together and return to the bottles you love.</p>
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("auth.place") %></p>
+    <h1><%= t("auth.make_home") %></h1>
+    <p class="text-base-content/70"><%= t("auth.signup_copy") %></p>
 
   <% if @user.errors.any? %>
     <div id="registration-errors" role="alert" class="alert alert-error" aria-labelledby="registration-errors-title">
-      <h2 id="registration-errors-title" class="font-medium"><%= pluralize(@user.errors.count, "error") %> prevented your account from being created</h2>
+      <h2 id="registration-errors-title" class="font-medium"><%= t(@user.errors.count == 1 ? "auth.error_count" : "auth.errors_count", count: @user.errors.count) %></h2>
       <ul class="mt-2 list-disc pl-5">
         <% @user.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -17,23 +17,23 @@
 
   <%= form_with model: @user, url: users_path, class: "space-y-4", aria: { describedby: ("registration-errors" if @user.errors.any?) } do |form| %>
     <fieldset class="fieldset">
-      <%= form.label :name, "Name", class: "fieldset-legend" %>
-      <%= form.text_field :name, required: true, autocomplete: "name", placeholder: "Your name", class: "input input-bordered w-full" %>
+      <%= form.label :name, t("auth.name"), class: "fieldset-legend" %>
+      <%= form.text_field :name, required: true, autocomplete: "name", placeholder: t("auth.name_placeholder"), class: "input input-bordered w-full" %>
     </fieldset>
 
     <fieldset class="fieldset">
-      <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
+      <%= form.label :email_address, t("auth.email"), class: "fieldset-legend" %>
       <%= form.email_field :email_address, required: true, autocomplete: "email", placeholder: "you@example.com", class: "input input-bordered w-full" %>
     </fieldset>
 
     <div class="grid gap-3 sm:grid-cols-2">
-      <fieldset class="fieldset"><%= form.label :password, "Password", class: "fieldset-legend" %><%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "At least 8 characters", class: "input input-bordered w-full" %></fieldset>
-      <fieldset class="fieldset"><%= form.label :password_confirmation, "Confirm password", class: "fieldset-legend" %><%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Repeat your password", class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :password, t("auth.password"), class: "fieldset-legend" %><%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: t("auth.password_minimum"), class: "input input-bordered w-full" %></fieldset>
+      <fieldset class="fieldset"><%= form.label :password_confirmation, t("auth.confirm_password"), class: "fieldset-legend" %><%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: t("auth.repeat_password"), class: "input input-bordered w-full" %></fieldset>
     </div>
 
-    <%= form.submit "Create account", class: "btn btn-primary w-full" %>
+    <%= form.submit t("auth.create"), class: "btn btn-primary w-full" %>
   <% end %>
 
-  <p class="mt-6 text-center text-sm text-base-content/70">Already have an account? <%= link_to "Sign in", new_session_path, class: "link link-primary" %>.</p>
+  <p class="mt-6 text-center text-sm text-base-content/70"><%= t("auth.already_have_account") %> <%= link_to t("auth.sign_in"), new_session_path, class: "link link-primary" %>.</p>
   </div>
 </section>

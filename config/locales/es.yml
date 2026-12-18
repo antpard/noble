@@ -1,0 +1,569 @@
+es:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d de %B de %Y"
+    day_names: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]
+    abbr_day_names: [dom, lun, mar, mié, jue, vie, sáb]
+    month_names: [~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+    abbr_month_names: [~, ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+  time:
+    formats:
+      default: "%A, %d de %B de %Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%d de %B de %Y %H:%M"
+  datetime:
+    distance_in_words:
+      less_than_x_seconds:
+        one: "menos de un segundo"
+        other: "menos de %{count} segundos"
+      x_seconds:
+        one: "1 segundo"
+        other: "%{count} segundos"
+      less_than_x_minutes:
+        one: "menos de un minuto"
+        other: "menos de %{count} minutos"
+      x_minutes:
+        one: "1 minuto"
+        other: "%{count} minutos"
+      about_x_hours:
+        one: "aproximadamente una hora"
+        other: "aproximadamente %{count} horas"
+      x_days:
+        one: "1 día"
+        other: "%{count} días"
+      about_x_months:
+        one: "aproximadamente un mes"
+        other: "aproximadamente %{count} meses"
+      x_months:
+        one: "1 mes"
+        other: "%{count} meses"
+      about_x_years:
+        one: "aproximadamente un año"
+        other: "aproximadamente %{count} años"
+      over_x_years:
+        one: "más de un año"
+        other: "más de %{count} años"
+      almost_x_years:
+        one: "casi un año"
+        other: "casi %{count} años"
+  nav:
+    shop: "Comprar vinos"
+    table: "Nuestra mesa"
+    journal: "Diario"
+    language: "Idioma"
+    spanish: "Español"
+    english: "Inglés"
+    account: "Mi cuenta"
+    sign_in: "Iniciar sesión"
+    create_account: "Crear cuenta"
+    home_label: "Inicio de Noble"
+    primary: "Navegación principal"
+    skip: "Saltar al contenido"
+    footer: "Buenos vinos para compartir."
+  storefront:
+    collection: "La colección"
+    search_hint: "Buscar vinos, regiones y productores"
+    under_price: "Menos de €%{price}"
+    name: Nombre
+    journal_link: "Diario Noble · Historias para la mesa"
+    hero_title: "Vinos españoles independientes, <em>elegidos para la mesa.</em>"
+    hero_copy: "Vinos españoles independientes con identidad propia. Elige una botella, acerca una silla y deja que la velada fluya."
+    explore: "Descubre la colección"
+    small_producers: "De pequeños productores"
+    long_lunch: "La selección para una larga sobremesa"
+    edit: "01 / La selección"
+    edit_title: "Para esta noche o para cuando llegue."
+    view_all: "Ver todos los vinos"
+    choose: "02 / Cómo elegimos"
+    choose_title: "Vinos honestos, hechos por personas que cuidan la tierra."
+    choose_copy: "Buscamos vinos expresivos, con identidad, a buen precio y con motivos para abrir otra botella."
+    collection_title: "Buenos vinos, <em class=\"text-secondary\">sin complicaciones.</em>"
+    collection_copy: "Descubre vinos tintos, blancos, rosados, espumosos y naranjas de viticultores independientes. Encuentra algo fresco, reconfortante o inesperado."
+    changing_selection: "Una selección cambiante de viticultores que dejan hablar al paisaje."
+    search_label: "Buscar y filtrar vinos"
+    search: "Buscar vinos, regiones y productores"
+    placeholder: "Vino, uva o región"
+    filters: "Filtros"
+    filter_sort: "Filtrar y ordenar"
+    type: "Tipo de vino"
+    all_types: "Todos los tipos"
+    region: "Región"
+    all_regions: "Todas las regiones"
+    max_price: "Precio máximo"
+    any_price: "Cualquier precio"
+    availability: "Disponibilidad"
+    available_now: "Disponibles ahora"
+    all_bottles: "Mostrar todas las botellas"
+    sort_by: "Ordenar por"
+    low_high: "Precio: menor a mayor"
+    high_low: "Precio: mayor a menor"
+    apply: "Aplicar filtros"
+    clear: "Borrar filtros"
+    bottle: "botella"
+    bottles: "botellas"
+    explore_count: "por descubrir"
+    showing_all: "Mostrando todas las botellas"
+    showing_available: "Mostrando botellas disponibles"
+    empty_title: "No hay botellas que coincidan"
+    empty_copy: "Prueba otro estilo, región o precio para encontrar tu próxima botella."
+    no_bottles: "No hay botellas"
+    clear_filters: "Borrar filtros"
+  wine_types:
+    red: Tinto
+    white: Blanco
+    rose: Rosado
+    sparkling: Espumoso
+    orange: Naranja
+  cart:
+    title: "Tu cesta"
+    nearly: "Ya casi es hora de brindar."
+    unavailable: "Algunas botellas de tu cesta ya no están disponibles. Retíralas antes de continuar con el pago."
+    unavailable_item: "ya no está disponible."
+    remove: "Quitar"
+    waiting: "Tu cesta te espera."
+    empty_copy: "Echa un vistazo y encuentra una botella con historia."
+    browse: "Explorar la colección"
+    update: "Actualizar"
+    summary: "Resumen del pedido"
+    make_room: "Haz sitio en la mesa."
+    subtotal: "Subtotal"
+    delivery_calc: "El envío se calcula al finalizar la compra."
+    unavailable_action: "Retira las botellas no disponibles para continuar."
+    checkout: "Continuar al pago"
+  checkout:
+    title: "Finalizar compra"
+    almost: "Ya estamos en la mesa."
+    details_copy: "Usaremos estos datos para confirmar la entrega. El pago se completa de forma segura en Stripe."
+    errors_title: "Revisa los datos"
+    review_cart: "Revisar la cesta"
+    your_details: "Tus datos"
+    full_name: "Nombre completo"
+    phone: "Teléfono"
+    send_where: "¿Dónde lo enviamos?"
+    address: "Dirección"
+    city: "Ciudad"
+    postal_code: "Código postal"
+    delivery: "Entrega"
+    secure_payment: "Continuar al pago seguro"
+    selection: "Tu selección"
+    lineup: "Una buena selección."
+    email: Correo electrónico
+    progress: "Progreso de compra"
+    review: Resumen
+    standard_delivery: "Entrega estándar · 2–4 días"
+    express_delivery: "Entrega urgente · Siguiente día laborable"
+  common:
+    shop_wines: "Comprar vinos"
+    journal: "Diario"
+    stories: "Historias para la mesa"
+    view_all: "Ver todos los vinos"
+    browse_all: "Ver todos los vinos →"
+    read_story: "Leer la historia →"
+    from_journal: "Del diario"
+    read_pour: "Lee, sirve y disfruta."
+    shop: "Comprar vinos"
+  wine:
+    unavailable: "No disponible"
+    only_left: "Solo quedan %{count}"
+    in_stock: "En stock"
+    out_of_stock: "Agotado"
+    bottle: "Botella de %{name}"
+    breadcrumb: Vinos
+    point_of_view: "Una botella con carácter"
+    by: De
+    style: Estilo
+    good_for: "Ideal para"
+    pairs: "Marida con"
+    price: "Precio por botella"
+    quantity: Cantidad
+    add: "Añadir a la cesta"
+    explore_available: "Ver vinos disponibles"
+    unavailable_copy: "Esta botella no está disponible ahora. Explora la colección para encontrar otra."
+    recommendations: "También te puede gustar"
+  catalog:
+    bottle: botella
+    bottles: botellas
+    explore_count: "por descubrir"
+    showing_all: "Mostrando todas las botellas"
+    showing_available: "Mostrando botellas disponibles"
+    empty_title: "No hay botellas que coincidan"
+    empty_copy: "Prueba otro estilo, región o precio para encontrar tu próxima botella."
+    clear: "Borrar filtros"
+  orders:
+    confirmed: "Pedido confirmado"
+    payment_unconfirmed: "Pago sin confirmar"
+    thank_you: "Gracias por elegir bien."
+    almost_there: "Tu pedido está casi listo."
+    gathering: "Estamos preparando tus botellas con cuidado."
+    payment_saved: "Tu pedido está guardado mientras Stripe confirma el pago."
+    reference: "Referencia del pedido"
+    keep_reference: "Guarda esta referencia para consultar tu pedido más adelante."
+    fulfillment: "Estado del pedido"
+    try_payment: "Volver a intentar el pago"
+    return_collection: "Volver a la colección"
+    check_later: "Consultar el pedido más adelante"
+    lookup: "Consulta de pedido"
+    find: "Encuentra tu pedido."
+    lookup_copy: "Introduce la referencia de la confirmación de Noble."
+    lookup_help: "Las referencias tienen este formato: NBL-ABC123."
+    find_button: "Buscar pedido"
+    invalid_reference: "Introduce una referencia como NBL-ABC123."
+    missing: "No encontramos esa referencia de pedido."
+    total: Total
+    status: "Estado del pedido"
+    delivery_for: "Entrega para"
+  journal:
+    title: "Todo buen vino tiene una historia."
+    title_second: "Aquí tienes algunas."
+    intro: "Conoce a quienes hacen el vino, los lugares y los pequeños rituales que convierten abrir una botella en parte de la comida."
+    from_journal: "Del diario"
+    read_pour: "Lee, sirve y disfruta."
+    read_story: "Leer la historia →"
+    no_stories: "Pronto llegarán nuevas historias. Mientras tanto,"
+    explore_wines: "descubre los vinos"
+    back: "← El diario"
+    bottle_for_table: "Un vino para la mesa"
+    keep_story: "Que siga la historia."
+    story_wines: "Descubre algunos vinos elegidos para largas sobremesas, cenas relajadas y buena compañía."
+  errors:
+    checkout_unavailable: "No pudimos abrir el pago seguro. Tu cesta sigue disponible; inténtalo de nuevo."
+    cart_bottle_unavailable: "Esa botella ya no está disponible."
+    quantity_minimum: "La cantidad debe ser al menos 1."
+    bottle_added: "Botella añadida a tu mesa."
+    bottle_removed: "Botella retirada de tu mesa."
+  order:
+    status:
+      awaiting_payment: "Pendiente de pago"
+      received: Recibido
+      preparing: En preparación
+      shipped: Enviado
+      cancelled: Cancelado
+    status_message:
+      awaiting_payment: "Completa el pago para confirmar tu pedido."
+      received: "Empezaremos a preparar tu pedido enseguida."
+      preparing: "Estamos preparando tus botellas."
+      shipped: "Tu pedido está en camino."
+      cancelled: "Este pedido ya no está activo."
+    payment_status:
+      pending: "Pago pendiente"
+      paid: Pagado
+      failed: "Pago fallido"
+      expired: "Pago caducado"
+      refunded: Reembolsado
+    payment_message:
+      pending: "El pago aún no se ha confirmado. Esta página se actualizará cuando Stripe lo confirme."
+      paid: "Pago recibido. Empezaremos a preparar tu pedido enseguida."
+      failed: "El pago no se completó. Puedes volver a intentarlo de forma segura."
+      expired: "La sesión de pago ha caducado. Puedes iniciar un nuevo pago seguro."
+      refunded: "Este pedido se ha reembolsado. Contacta con Noble si necesitas ayuda."
+  auth:
+    welcome: "Qué bueno verte de nuevo"
+    back_to_table: "Vuelve a la mesa"
+    sign_in_copy: "Inicia sesión para consultar tus pedidos y continuar donde lo dejaste."
+    email: "Correo electrónico"
+    password: Contraseña
+    forgot: "¿Has olvidado la contraseña?"
+    password_placeholder: "Tu contraseña"
+    sign_in: "Iniciar sesión"
+    new_here: "¿Primera vez en Noble?"
+    create: "Crear una cuenta"
+    place: "Un lugar para tus vinos"
+    make_home: "Ponte cómodo"
+    signup_copy: "Crea una cuenta para tener tus pedidos a mano y volver a los vinos que te gustan."
+    errors_count: "%{count} errores impidieron crear tu cuenta"
+    error_count: "1 error impidió crear tu cuenta"
+    name: Nombre
+    name_placeholder: "Tu nombre"
+    password_minimum: "Al menos 8 caracteres"
+    confirm_password: "Confirmar contraseña"
+    repeat_password: "Repite la contraseña"
+    already_have_account: "¿Ya tienes una cuenta?"
+  account:
+    table: "Tu mesa"
+    welcome: "Te damos la bienvenida, %{name}"
+    sign_out: "Cerrar sesión"
+    edit: "Editar cuenta"
+    change_password: "Cambiar contraseña"
+    sessions: "Gestionar sesiones"
+    orders: "Tus pedidos"
+    view_order: "Ver pedido"
+    no_orders: "Tus pedidos aparecerán aquí cuando hagas tu próxima compra."
+    shop: "Comprar vinos"
+    edit_details: "Editar tus datos"
+    details_copy: "Deja tus datos de contacto listos para tu próximo pedido."
+    check_details: "Revisa los datos, por favor."
+    phone: Teléfono
+    save: "Guardar cambios"
+    back: "Volver a la cuenta"
+    security: "Seguridad de la cuenta"
+    active_sessions: "Sesiones activas"
+    sessions_copy: "Consulta dónde has iniciado sesión y cierra las sesiones que no reconozcas."
+    this_device: "Este dispositivo"
+    signed_in: "Sesión iniciada"
+    unknown_ip: "Dirección IP desconocida"
+    last_active: "Última actividad"
+    revoke: "Cerrar sesión"
+    revoke_others: "Cerrar las demás sesiones"
+  password:
+    help: "Un poco de ayuda"
+    find_way: "Recupera el acceso a tu cuenta"
+    reset_copy: "Introduce tu correo y te enviaremos instrucciones si encontramos una cuenta."
+    email: "Correo electrónico"
+    send_instructions: "Enviar instrucciones"
+    back_sign_in: "Volver al inicio de sesión"
+    fresh_start: "Empezar de nuevo"
+    choose_new: "Elige una contraseña nueva"
+    fresh_copy: "Que sea fácil de recordar y solo tuya."
+    new_password: "Contraseña nueva"
+    confirm: "Confirmar contraseña"
+    save: "Guardar contraseña"
+    security: "Seguridad de la cuenta"
+    change: "Cambiar contraseña"
+    change_copy: "Elige una contraseña nueva de al menos ocho caracteres. Se cerrará la sesión en los demás dispositivos."
+    check_details: "Revisa los datos, por favor."
+    current: "Contraseña actual"
+    confirm_new: "Confirmar contraseña nueva"
+    update: "Actualizar contraseña"
+    email_subject: "Restablece tu contraseña"
+    email_intro: "Puedes restablecer tu contraseña en"
+    reset_link: "esta página para restablecer la contraseña"
+    expires: "Este enlace caducará en %{duration}."
+  notices:
+    account_updated: "Se actualizaron los datos de la cuenta."
+    session_revoked: "Se cerró la sesión."
+    other_sessions_revoked: "Se cerraron las demás sesiones."
+    too_many_attempts: "Demasiados intentos. Vuelve a probar más tarde."
+    bad_credentials: "Prueba con otro correo o contraseña."
+    reset_sent: "Enviamos las instrucciones si existe una cuenta con ese correo."
+    password_reset: "Se restableció la contraseña."
+    password_mismatch: "Las contraseñas no coinciden."
+    password_updated: "Se actualizó la contraseña y se cerró la sesión en los demás dispositivos."
+    incorrect_password: "La contraseña actual no es correcta."
+    invalid_reset: "El enlace para restablecer la contraseña no es válido o ha caducado."
+  ui:
+    admin: Administración
+    theme_label: "Cambiar tema de color"
+    theme_title: "Cambiar tema de color"
+    dark_mode: "Modo oscuro"
+    light_mode: "Modo claro"
+    switch_to_dark: "Cambiar a modo oscuro"
+    switch_to_light: "Cambiar a modo claro"
+    open_menu: "Abrir menú de navegación"
+    cart: Cesta
+    item: artículo
+    items: artículos
+    no_matches: "Sin coincidencias"
+    no_bottles: "No hay botellas"
+    reset_selection: "Restablecer selección"
+    view_all: "Ver todos los vinos"
+    more_bottles: "Más vinos por descubrir."
+    subtotal: Subtotal
+    delivery: Entrega
+    search_filters: "Filtros de vino"
+    active_filters: "Filtros de vino, %{count} activos"
+    unavailable_checkout: "No pudimos abrir el pago seguro. Inténtalo de nuevo."
+    stock_adjusted: "Solo hay %{count} disponibles; ajustamos la cantidad."
+    table_updated: "Tu cesta se ha actualizado."
+  seo:
+    home_title: "Vinos españoles independientes para la mesa | Noble"
+    home_description: "Compra vinos españoles expresivos de pequeños productores independientes. Descubre botellas con carácter para largas sobremesas, cenas relajadas y buena compañía."
+    home_image_alt: "Una botella de vino, copas, uvas e higos en una mesa otoñal"
+    catalog_title: "Comprar vinos españoles — Noble"
+    catalog_description: "Descubre vinos tintos, blancos, rosados, espumosos y naranjas de pequeños productores independientes, elegidos para acompañar la buena mesa."
+    journal_title: "Historias de vino español y maridajes | Diario Noble"
+    journal_description: "Apuntes sobre el vino español, quienes hacen cada botella y qué servir con tus platos favoritos."
+    wine_suffix: Vino
+    wine_breadcrumb: Vinos
+    journal_breadcrumb: Diario
+    more_bottles: "Más vinos por descubrir."
+    find_order_title: "Encuentra tu pedido — Noble"
+  site:
+    title: "Noble — vinos para compartir en la mesa"
+    description: "Una cuidada selección de vinos expresivos para largas sobremesas, cenas tardías y buena compañía."
+    social_alt: "Noble — vinos independientes para la mesa"
+  order_checkout_errors:
+    delivery_outside_coverage: "La dirección de entrega está fuera de nuestra zona de reparto."
+    delivery_method_unavailable: "El método de entrega no está disponible."
+    retry_unavailable: "No se puede volver a intentar este pedido."
+    bottles_unavailable: "Una o varias botellas ya no están disponibles."
+    cart_invalid: "La cesta está vacía o no es válida."
+    contact_invalid: "Revisa tus datos de contacto antes de realizar el pedido."
+  content:
+    wines:
+      crianza-de-la-tierra:
+        tasting_notes: "Cereza, cedro y un delicado final mineral."
+        pairing: "Arroz con setas y verduras a la parrilla"
+        occasion: "Para cualquier día de la semana"
+      limestone-current:
+        tasting_notes: "Cítricos, flores blancas y un final mineral fresco."
+        pairing: "Queso de cabra y hierbas frescas"
+        occasion: "Una larga sobremesa"
+      sunset-on-the-terrace:
+        tasting_notes: "Fresa silvestre, piel de melocotón y un final seco."
+        pairing: "Tarta de tomate y gambas a la parrilla"
+        occasion: "Una copa al atardecer"
+      midnight-petal:
+        tasting_notes: "Pera, brioche y burbujas finas y persistentes."
+        pairing: "Verduras fritas y postres cítricos"
+        occasion: "Una pequeña celebración"
+      nocturne-orange:
+        tasting_notes: "Piel de albaricoque, té y un matiz herbal seco."
+        pairing: "Calabaza asada y queso curado"
+        occasion: "Una comida tranquila de domingo"
+      granite-and-smoke:
+        tasting_notes: "Ciruela negra, grafito y especias de repostería."
+        pairing: "Berenjena a la brasa y alubias a fuego lento"
+        occasion: "Una cena con carácter"
+      alba-meadow:
+        tasting_notes: "Manzana verde, flor de almendro y una suave salinidad."
+        pairing: "Risotto e hinojo asado"
+        occasion: "Un primer plato fresco"
+      quiet-geometry:
+        tasting_notes: "Albaricoque seco, manzanilla y taninos delicados."
+        pairing: "Lentejas especiadas y queso curado"
+        occasion: "Una mesa aventurera"
+      valle-seco:
+        tasting_notes: "Color pajizo pálido, cítricos frescos, manzana verde y un final crujiente y mineral."
+        pairing: "Tapas, aceitunas y pescado blanco a la parrilla"
+        occasion: "Un aperitivo sencillo"
+      picos-altos:
+        tasting_notes: "Frutos negros, cedro, tabaco y taninos de grano fino."
+        pairing: "Cordero asado, setas silvestres y queso curado"
+        occasion: "Una cena especial"
+      flor-de-costa:
+        tasting_notes: "Fresa fresca, frambuesa y un final limpio y seco."
+        pairing: "Gazpacho, ensaladas de arroz y gambas a la brasa"
+        occasion: "Un almuerzo al sol"
+      bruma-brut:
+        tasting_notes: "Manzana verde, piel de limón, brioche y burbujas finas."
+        pairing: "Ostras, croquetas y dulces de almendra"
+        occasion: "Una celebración"
+      raices-naranjas:
+        tasting_notes: "Albaricoque seco, piel de naranja, manzanilla y taninos suaves."
+        pairing: "Verduras especiadas, tofu y quesos curados"
+        occasion: "Una mesa aventurera"
+      cote-sombre:
+        tasting_notes: "Cereza negra, hierbas provenzales, pimienta y taninos sedosos."
+        pairing: "Salchichas a la parrilla, ratatouille y lentejas"
+        occasion: "Una cena informal"
+      garten-weiss:
+        tasting_notes: "Pera madura, melocotón blanco, mineralidad de pizarra y acidez viva."
+        pairing: "Espárragos, trucha y quesos suaves"
+        occasion: "Una mesa primaveral"
+      rosa-di-collina:
+        tasting_notes: "Cereza silvestre, piel de cítrico y un final fresco y sabroso."
+        pairing: "Pasta marinera, bruschetta y pimientos asados"
+        occasion: "Comer al aire libre"
+      solstizio:
+        tasting_notes: "Manzana dorada, avellana, brioche y burbujas persistentes."
+        pairing: "Risotto, verduras fritas y tartas de fruta"
+        occasion: "Una pequeña celebración"
+      amanecer-dorado:
+        tasting_notes: "Lima, flores blancas, brisa marina y un final cítrico."
+        pairing: "Pulpo a la gallega, mejillones y ensaladas verdes"
+        occasion: "Un festín junto al mar"
+      ladera-de-niebla:
+        tasting_notes: "Cereza roja, hierbas silvestres y un final mineral fresco, con taninos finos y delicados."
+        pairing: "Pollo asado, lentejas y setas a la parrilla"
+        occasion: "Una comida relajada de domingo"
+      piedra-de-sal:
+        tasting_notes: "Mora madura, tomillo y especias cálidas con un final sabroso y redondo."
+        pairing: "Berenjena ahumada, brochetas de cordero y manchego"
+        occasion: "Una cena generosa"
+      brisa-de-arousa:
+        tasting_notes: "Ralladura de limón, pera verde y hierbas costeras, con una acidez crujiente."
+        pairing: "Almejas, mejillones y patatas con hierbas"
+        occasion: "Un luminoso almuerzo marinero"
+      lluvia-menuda:
+        tasting_notes: "Manzana verde, cítricos y un toque salino que dejan un trago vivo y refrescante."
+        pairing: "Anchoas, pescado frito y aperitivos salados"
+        occasion: "Un aperitivo sin complicaciones"
+      tarde-de-garnacha:
+        tasting_notes: "Fresa silvestre, pomelo rosa y un final seco con un toque de pimienta blanca."
+        pairing: "Ensalada de tomate, verduras a la parrilla y gambas"
+        occasion: "Una larga comida en la terraza"
+      canto-de-pizarra:
+        tasting_notes: "Ciruela negra, mora y romero seco, con un largo final de pizarra."
+        pairing: "Alubias a fuego lento, ternera estofada y queso curado"
+        occasion: "Una velada especial"
+    journal:
+      a-little-salt-air-in-every-glass:
+        title: "Un poco de brisa marina en cada copa"
+        category: "Lugares y personas"
+        excerpt: "En la costa atlántica española, los vinos frescos y salinos acompañan de forma natural un sencillo almuerzo marinero."
+        body: |-
+          Los mejores almuerzos junto al mar casi nunca necesitan mucha planificación. Un plato de buenas anchoas, un cuenco de almejas, patatas aún calientes de la sartén: el mar ya ha hecho casi todo el trabajo.
+
+          En Galicia, las viñas crecen bajo un cielo que parece cambiar de opinión cada hora. La lluvia, el viento y la luz atlántica dejan su huella en vinos de frescura viva y salina. Están hechos para servirse generosamente mientras siguen llegando platos a la mesa.
+
+          Pon la botella en una cubitera, saca lo mejor que haya en el mercado y deja que el almuerzo dure lo que tenga que durar. Un blanco vivo de Rías Baixas o Ribeiro acompaña de maravilla el marisco, aunque a menudo el mejor maridaje sea el siguiente bocado.
+
+          Así se disfruta el vino en su faceta más cercana: arraigado en un lugar, fácil en la mesa y mejor cuando se comparte.
+      the-generous-art-of-opening-the-right-bottle:
+        title: "El generoso arte de abrir la botella adecuada"
+        category: "En la mesa"
+        excerpt: "Una guía relajada para elegir vino para la cena, sin convertir una comida agradable en un examen."
+        body: |-
+          Elegir una botella puede parecer una pequeña actuación: recordar la uva, la región, la añada, las normas. En casa puedes olvidarte del espectáculo. Empieza por la comida y por el ambiente que quieres crear alrededor de la mesa.
+
+          Para un primer plato fresco y salino, elige un blanco joven o un espumoso. Las alubias cocinadas a fuego lento, las verduras asadas y las setas agradecen un tinto de taninos suaves. Un rosado seco es un magnífico punto medio cuando la cena tiene un poco de todo.
+
+          La temperatura importa más que el ritual. Un tinto ligero puede pasar un rato en la nevera; un blanco expresa mejor sus aromas fresco, no helado. Abre la botella cuando llegue la gente y deja que respire mientras terminas de cocinar.
+
+          Sobre todo, elige algo que te apetezca beber. La botella adecuada es la que invita a todos a quedarse para escuchar otra historia.
+      small-growers-big-sense-of-place:
+        title: "Pequeños viticultores, un gran sentido del lugar"
+        category: "Detrás de la botella"
+        excerpt: "Por qué quienes cuidan un viñedo pueden contarte tanto de un vino como el nombre de su región."
+        body: |-
+          Una región ofrece el telón de fondo de un vino: el clima, los suelos, las uvas locales y las costumbres heredadas. Pero quien cultiva la viña le da voz a ese lugar.
+
+          Los pequeños productores pasan el día observando detalles que se escapan en un mapa. ¿Qué ladera recibe el sol de la mañana? ¿Dónde tarda más en secarse la lluvia después de una tormenta? ¿Cuándo sabe la uva a sí misma? Sus respuestas dan forma al vino mucho antes de que llegue a la bodega.
+
+          Esa atención suele dar lugar a botellas singulares, en vez de vinos pulidos hasta parecerse entre sí. Una añada puede ser más fresca; otra, más profunda y sabrosa. Esa variación forma parte del placer: cuenta una estación y el trabajo de quienes la vivieron.
+
+          Cuando elegimos un vino, preguntamos quién lo hizo y qué le importa. La botella gana interés cuando puedes imaginar las manos, la ladera y las decisiones que hay detrás.
+  activemodel:
+    errors:
+      models:
+        order:
+          attributes:
+            name:
+              blank: "no puede estar vacío"
+            email:
+              blank: "no puede estar vacío"
+              invalid: "no tiene un formato válido"
+            phone:
+              blank: "no puede estar vacío"
+            address:
+              blank: "no puede estar vacía"
+            city:
+              blank: "no puede estar vacía"
+            postal_code:
+              blank: "no puede estar vacío"
+            delivery_method:
+              blank: "debes elegir una opción de entrega"
+  activerecord:
+    models:
+      user: cuenta
+    attributes:
+      user:
+        name: nombre
+        email_address: correo electrónico
+        password: contraseña
+        password_confirmation: confirmación de contraseña
+        phone: teléfono
+    errors:
+      models:
+        user:
+          attributes:
+            name:
+              blank: "no puede estar vacío"
+            email_address:
+              invalid: "no tiene un formato válido"
+              taken: "ya está en uso"
+            password:
+              too_short: "debe tener al menos %{count} caracteres"
+              confirmation: "no coincide con la confirmación"

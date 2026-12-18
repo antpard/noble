@@ -68,10 +68,18 @@ class Wine < ApplicationRecord
   end
 
   def availability_label
-    return "Unavailable" if stock.zero?
-    return "Only #{stock} left" if stock <= 2
+    return I18n.t("wine.unavailable") if stock.zero?
+    return I18n.t("wine.only_left", count: stock) if stock <= 2
 
-    "In stock"
+    I18n.t("wine.in_stock")
+  end
+
+  def wine_type_label
+    I18n.t("wine_types.#{wine_type.to_s.parameterize.underscore}", default: wine_type)
+  end
+
+  def localized(attribute)
+    I18n.t("content.wines.#{slug}.#{attribute}", default: public_send(attribute))
   end
 
   def related

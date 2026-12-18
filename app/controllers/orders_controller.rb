@@ -4,14 +4,14 @@ class OrdersController < ApplicationController
 
     @reference = params[:reference].to_s.strip.upcase
     unless @reference.match?(/\ANBL-[A-Z0-9]+\z/)
-      @lookup_error = "Enter a reference like NBL-ABC123."
+      @lookup_error = I18n.t("orders.invalid_reference")
       return render :lookup, status: :unprocessable_entity
     end
 
     order = Current.user.orders.find_by(reference: @reference)
     return redirect_to order_confirmation_path(order.reference) if order
 
-    @lookup_error = "We could not find that order reference."
+    @lookup_error = I18n.t("orders.missing")
     render :lookup, status: :unprocessable_entity
   end
 
@@ -32,7 +32,7 @@ class OrdersController < ApplicationController
     redirect_to order_confirmation_path(@order.reference), alert: error.message
   rescue Payments::Gateway::Error
     @order.fail_payment!
-    redirect_to order_confirmation_path(@order.reference), alert: "We could not open secure checkout. Please try again."
+    redirect_to order_confirmation_path(@order.reference), alert: I18n.t("ui.unavailable_checkout")
   end
 
   private

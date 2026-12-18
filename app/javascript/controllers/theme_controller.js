@@ -27,9 +27,9 @@ export default class extends Controller {
   syncToggle() {
     const darkModeEnabled = this.darkModeEnabled
     this.toggleTarget.setAttribute("aria-pressed", String(darkModeEnabled))
-    this.toggleTarget.title = darkModeEnabled ? "Switch to light mode" : "Switch to dark mode"
+    this.toggleTarget.title = darkModeEnabled ? this.toggleTarget.dataset.lightModeTitle : this.toggleTarget.dataset.darkModeTitle
     this.darkIconTarget.classList.toggle("hidden", darkModeEnabled)
     this.lightIconTarget.classList.toggle("hidden", !darkModeEnabled)
-    this.labelTarget.textContent = darkModeEnabled ? "Light mode" : "Dark mode"
+    this.labelTarget.textContent = darkModeEnabled ? this.toggleTarget.dataset.lightModeLabel : this.toggleTarget.dataset.darkModeLabel
   }
 }

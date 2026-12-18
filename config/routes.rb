@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  scope "(:locale)", locale: /en|es/ do
   resource :session
   resources :passwords, param: :token
   resources :users, only: %i[new create]
@@ -56,4 +57,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  end
 end

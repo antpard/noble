@@ -29,7 +29,7 @@ class CheckoutController < ApplicationController
     render :show, status: :unprocessable_entity
   rescue Payments::Gateway::Error
     order&.fail_payment!
-    @order.errors.add(:base, "We could not open secure checkout. Your cart is still available; please try again.")
+    @order.errors.add(:base, I18n.t("errors.checkout_unavailable"))
     render :show, status: :unprocessable_entity
   end
 

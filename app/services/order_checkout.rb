@@ -17,8 +17,8 @@ class OrderCheckout
   end
 
   def call!
-    raise Unavailable, "Delivery address is outside our coverage." unless SpainDeliveryCoverage.covers?(@attributes["postal_code"])
-    raise Unavailable, "Delivery method is unavailable." unless Order::DELIVERY_METHODS.key?(@attributes["delivery_method"])
+    raise Unavailable, I18n.t("order_checkout_errors.delivery_outside_coverage") unless SpainDeliveryCoverage.covers?(@attributes["postal_code"])
+    raise Unavailable, I18n.t("order_checkout_errors.delivery_method_unavailable") unless Order::DELIVERY_METHODS.key?(@attributes["delivery_method"])
 
     order = nil
     Order.transaction do
@@ -46,12 +46,12 @@ class OrderCheckout
     Order.transaction do
       order.lock!
       unless order.payment_status.in?(%w[failed expired]) && order.status == "cancelled"
-        raise Unavailable, "This order cannot be retried."
+        raise Unavailable, I18n.t("order_checkout_errors.retry_unavailable")
       end
 
       locked_lines = order.items.includes(:wine).order(:wine_id).map do |item|
         wine = Wine.lock.find(item.wine_id)
-        raise Unavailable, "One or more bottles are no longer available." if wine.stock < item.quantity
+        raise Unavailable, I18n.t("order_checkout_errors.bottles_unavailable") if wine.stock < item.quantity
 
         [ wine, item.quantity ]
       end
@@ -65,22 +65,22 @@ class OrderCheckout
   private
 
   def lock_cart_lines
-    raise Unavailable, "Your cart is empty or invalid." if @cart_state.empty?
+    raise Unavailable, I18n.t("order_checkout_errors.cart_invalid") if @cart_state.empty?
 
     parsed = @cart_state.map do |wine_id, raw_quantity|
       quantity = Integer(raw_quantity, exception: false)
-      raise Unavailable, "Your cart is empty or invalid." unless quantity&.positive?
+      raise Unavailable, I18n.t("order_checkout_errors.cart_invalid") unless quantity&.positive?
 
       [ Integer(wine_id, exception: false), quantity ]
     end
-    raise Unavailable, "Your cart is empty or invalid." if parsed.any? { |id, _| id.nil? }
+    raise Unavailable, I18n.t("order_checkout_errors.cart_invalid") if parsed.any? { |id, _| id.nil? }
 
     wines = Wine.where(id: parsed.map(&:first)).order(:id).lock.index_by(&:id)
-    raise Unavailable, "One or more bottles are no longer available." unless wines.size == parsed.size
+    raise Unavailable, I18n.t("order_checkout_errors.bottles_unavailable") unless wines.size == parsed.size
 
     parsed.map do |id, quantity|
       wine = wines.fetch(id)
-      raise Unavailable, "One or more bottles are no longer available." unless wine.active? && wine.stock >= quantity
+      raise Unavailable, I18n.t("order_checkout_errors.bottles_unavailable") unless wine.active? && wine.stock >= quantity
 
       [ wine, quantity ]
     end
@@ -98,7 +98,7 @@ class OrderCheckout
 
   def validate_user_details!
     details = { name: @attributes["name"], email_address: @attributes["email"], phone: @attributes["phone"] }
-    raise Unavailable, "Please check your contact details before placing the order." unless @user.update(details)
+    raise Unavailable, I18n.t("order_checkout_errors.contact_invalid") unless @user.update(details)
   end
 
   def delivery_price_cents(method)

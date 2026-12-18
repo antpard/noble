@@ -10,6 +10,8 @@ module Noble
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
+    config.i18n.default_locale = :es
+    config.i18n.available_locales = %i[es en]
     config.action_dispatch.cookies_serializer = :marshal
     config.active_support.message_serializer = :marshal
     config.active_support.use_message_serializer_for_metadata = true

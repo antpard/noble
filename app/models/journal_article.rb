@@ -9,6 +9,12 @@ class JournalArticle < ApplicationRecord
   end
 
   def paragraphs
-    body.split(/\n\s*\n/).map(&:strip).reject(&:blank?)
+    localized_body.split(/\n\s*\n/).map(&:strip).reject(&:blank?)
+  end
+
+  %i[title category excerpt body].each do |attribute|
+    define_method("localized_#{attribute}") do
+      I18n.t("content.journal.#{slug}.#{attribute}", default: public_send(attribute))
+    end
   end
 end

@@ -10,17 +10,17 @@ class CartController < ApplicationController
 
   def add
     wine = Wine.find_by(id: params[:wine_id])
-    return redirect_to wines_path, alert: "That bottle is no longer available." unless wine
+    return redirect_to wines_path, alert: I18n.t("errors.cart_bottle_unavailable") unless wine
 
     quantity = parse_quantity(params[:quantity])
-    return redirect_to wines_path, alert: "Quantity must be at least 1." unless quantity
+    return redirect_to wines_path, alert: I18n.t("errors.quantity_minimum") unless quantity
 
     @cart.add(wine, quantity)
     persist_cart
     FunnelEvent.track("cart_item_added")
     respond_to do |format|
-      format.html { redirect_to cart_path, notice: "Bottle added to your table." }
-      format.turbo_stream { flash.now[:notice] = "Bottle added to your table."; prepare_cart_stream; render :update }
+      format.html { redirect_to cart_path, notice: I18n.t("errors.bottle_added") }
+      format.turbo_stream { flash.now[:notice] = I18n.t("errors.bottle_added"); prepare_cart_stream; render :update }
     end
   end
 
@@ -29,11 +29,11 @@ class CartController < ApplicationController
     return redirect_to cart_path unless wine
 
     quantity = parse_quantity(params[:quantity])
-    return redirect_to cart_path, alert: "Quantity must be at least 1." unless quantity
+    return redirect_to cart_path, alert: I18n.t("errors.quantity_minimum") unless quantity
 
     @cart.update(wine, quantity)
     persist_cart
-    notice = quantity > wine.stock ? "Only #{wine.stock} available; quantity adjusted." : "Your table has been updated."
+    notice = quantity > wine.stock ? I18n.t("ui.stock_adjusted", count: wine.stock) : I18n.t("ui.table_updated")
     respond_to do |format|
       format.html { redirect_to cart_path, notice: }
       format.turbo_stream { flash.now[:notice] = notice; prepare_cart_stream; render :update }
@@ -45,8 +45,8 @@ class CartController < ApplicationController
     @cart.remove(wine) if wine
     persist_cart
     respond_to do |format|
-      format.html { redirect_to cart_path, notice: "Bottle removed from your table." }
-      format.turbo_stream { flash.now[:notice] = "Bottle removed from your table."; prepare_cart_stream; render :update }
+      format.html { redirect_to cart_path, notice: I18n.t("errors.bottle_removed") }
+      format.turbo_stream { flash.now[:notice] = I18n.t("errors.bottle_removed") ; prepare_cart_stream; render :update }
     end
   end
 

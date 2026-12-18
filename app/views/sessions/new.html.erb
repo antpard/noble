@@ -1,26 +1,26 @@
 <section class="mx-auto flex min-h-[32rem] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
   <div class="card card-body w-full max-w-lg bg-base-100 shadow">
-    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Welcome back</p>
-    <h1>Come back to the table</h1>
-    <p class="text-base-content/70">Sign in to keep your orders close and pick up where you left off.</p>
+    <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("auth.welcome") %></p>
+    <h1><%= t("auth.back_to_table") %></h1>
+    <p class="text-base-content/70"><%= t("auth.sign_in_copy") %></p>
 
     <%= form_with url: session_url, class: "space-y-4" do |form| %>
       <fieldset class="fieldset">
-        <%= form.label :email_address, "Email address", class: "fieldset-legend" %>
+        <%= form.label :email_address, t("auth.email"), class: "fieldset-legend" %>
         <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "you@example.com", value: params[:email_address], class: "input" %>
       </fieldset>
 
       <fieldset class="fieldset">
         <div class="flex items-center justify-between gap-3">
-          <%= form.label :password, "Password", class: "fieldset-legend" %>
-          <%= link_to "Forgot password?", new_password_path, class: "link link-primary text-sm" %>
+          <%= form.label :password, t("auth.password"), class: "fieldset-legend" %>
+          <%= link_to t("auth.forgot"), new_password_path, class: "link link-primary text-sm" %>
         </div>
-        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Your password", maxlength: 72, class: "input" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: t("auth.password_placeholder"), maxlength: 72, class: "input" %>
       </fieldset>
 
-      <%= form.submit "Sign in", class: "btn btn-primary w-full" %>
+      <%= form.submit t("auth.sign_in"), class: "btn btn-primary w-full" %>
     <% end %>
 
-    <p class="mt-6 text-center text-sm text-base-content/70">New to Noble? <%= link_to "Create an account", new_user_path, class: "link link-primary" %>.</p>
+    <p class="mt-6 text-center text-sm text-base-content/70"><%= t("auth.new_here") %> <%= link_to t("auth.create"), new_user_path, class: "link link-primary" %>.</p>
   </div>
 </section>

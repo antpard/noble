@@ -1,8 +1,8 @@
-<% content_for :title, "#{@wine.name} — #{@wine.region} #{@wine.wine_type} Wine | Noble" %>
-<% content_for :meta_description, "#{@wine.producer}'s #{@wine.vintage} #{@wine.wine_type.downcase} wine from #{@wine.region}, #{@wine.country}. #{@wine.tasting_notes}" %>
+<% content_for :title, "#{@wine.name} — #{@wine.region} #{@wine.wine_type_label} #{t('seo.wine_suffix')} | Noble" %>
+<% content_for :meta_description, "#{@wine.producer} · #{@wine.vintage} #{@wine.wine_type_label} de #{@wine.region}, #{@wine.country}. #{@wine.localized(:tasting_notes)}" %>
 <% content_for :og_image, (@wine.photo.attached? ? rails_representation_url(@wine.photo_or_fallback) : asset_url("wines/fallback.svg")) %>
 <% content_for :og_image_type, (@wine.photo.attached? ? "image/webp" : "image/svg+xml") %>
-<% content_for :og_image_alt, "Bottle of #{@wine.name} by #{@wine.producer}" %>
+<% content_for :og_image_alt, t("wine.bottle", name: @wine.name) %>
 <% content_for :head do %>
   <%= tag.script type: "application/ld+json" do %>
     <%= raw json_escape({
@@ -11,7 +11,7 @@
       "name" => @wine.name,
       "sku" => @wine.slug,
       "category" => @wine.wine_type,
-      "description" => @wine.tasting_notes,
+      "description" => @wine.localized(:tasting_notes),
       "image" => (@wine.photo.attached? ? rails_representation_url(@wine.photo_or_fallback) : asset_url("wines/fallback.svg")),
       "brand" => { "@type" => "Brand", "name" => @wine.producer },
       "offers" => {
@@ -26,17 +26,17 @@
     }.to_json) %>
   <% end %>
   <%= tag.script type: "application/ld+json" do %>
-    <%= raw json_escape(breadcrumb_json_ld([["Wines", wines_url], [@wine.name, wine_url(@wine)]]).to_json) %>
+      <%= raw json_escape(breadcrumb_json_ld([[t("seo.wine_breadcrumb"), wines_url], [@wine.name, wine_url(@wine)]]).to_json) %>
   <% end %>
 <% end %>
 
 <section class="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-10" aria-labelledby="wine-title">
-  <nav aria-label="Breadcrumb" class="mb-5 text-sm"><%= link_to "Wines", wines_path, class: "link link-primary" %><span class="px-2 text-base-content/50" aria-hidden="true">/</span><span aria-current="page"><%= @wine.name %></span></nav>
+  <nav aria-label="<%= t('seo.wine_breadcrumb') %>" class="mb-5 text-sm"><%= link_to t("seo.wine_breadcrumb"), wines_path, class: "link link-primary" %><span class="px-2 text-base-content/50" aria-hidden="true">/</span><span aria-current="page"><%= @wine.name %></span></nav>
   <div class="grid items-start gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
     <figure class="relative aspect-[2/3] overflow-hidden bg-secondary sm:aspect-[4/5]">
-      <%= image_tag @wine.photo_or_fallback, alt: "Bottle of #{@wine.name}", class: "h-full w-full object-cover" %>
-      <span class="absolute left-4 top-4 bg-accent px-3 py-2 text-xs font-bold uppercase tracking-[.16em] text-accent-content"><%= @wine.wine_type %></span>
-      <figcaption class="absolute bottom-4 left-4 bg-base-100/95 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content">A bottle with a point of view</figcaption>
+      <%= image_tag @wine.photo_or_fallback, alt: t("wine.bottle", name: @wine.name), class: "h-full w-full object-cover" %>
+      <span class="absolute left-4 top-4 bg-accent px-3 py-2 text-xs font-bold uppercase tracking-[.16em] text-accent-content"><%= @wine.wine_type_label %></span>
+      <figcaption class="absolute bottom-4 left-4 bg-base-100/95 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content"><%= t("wine.point_of_view") %></figcaption>
     </figure>
     <div class="flex min-w-0 flex-col justify-center lg:py-5">
       <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.16em]">
@@ -45,27 +45,27 @@
         <span class="text-xs font-medium normal-case tracking-normal <%= @wine.stock.positive? ? "text-success" : "text-error" %>"><%= @wine.availability_label %></span>
       </div>
       <h1 id="wine-title" class="mt-4 font-serif text-4xl font-medium leading-[1.02] tracking-tight sm:text-6xl"><%= @wine.name %></h1>
-      <p class="mt-2 text-lg text-base-content/70">By <%= @wine.producer %></p>
-      <p class="mt-7 max-w-xl border-l-4 border-primary pl-4 font-serif text-xl leading-relaxed sm:text-2xl"><%= @wine.tasting_notes %></p>
+      <p class="mt-2 text-lg text-base-content/70"><%= t("wine.by") %> <%= @wine.producer %></p>
+      <p class="mt-7 max-w-xl border-l-4 border-primary pl-4 font-serif text-xl leading-relaxed sm:text-2xl"><%= @wine.localized(:tasting_notes) %></p>
 
       <dl class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="border-t-2 border-accent bg-base-200 p-4"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60">Style</dt><dd class="mt-1 font-medium"><%= @wine.wine_type %></dd></div>
-        <div class="border-t-2 border-primary bg-base-200 p-4"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60">Good for</dt><dd class="mt-1 font-medium"><%= @wine.occasion %></dd></div>
-        <div class="border-t-2 border-secondary bg-base-200 p-4 sm:col-span-2"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60">Pairs well with</dt><dd class="mt-1 font-medium"><%= @wine.pairing %></dd></div>
+        <div class="border-t-2 border-accent bg-base-200 p-4"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60"><%= t("wine.style") %></dt><dd class="mt-1 font-medium"><%= @wine.wine_type_label %></dd></div>
+        <div class="border-t-2 border-primary bg-base-200 p-4"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60"><%= t("wine.good_for") %></dt><dd class="mt-1 font-medium"><%= @wine.localized(:occasion) %></dd></div>
+        <div class="border-t-2 border-secondary bg-base-200 p-4 sm:col-span-2"><dt class="text-xs font-bold uppercase tracking-[.14em] text-base-content/60"><%= t("wine.pairs") %></dt><dd class="mt-1 font-medium"><%= @wine.localized(:pairing) %></dd></div>
       </dl>
 
       <div class="card mt-6 border border-base-300 bg-base-100 shadow-none">
         <div class="card-body gap-4 p-4 sm:p-5">
-          <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-base-content/70">Price per bottle</span><strong class="text-3xl"><%= number_to_currency(@wine.price, unit: "€", format: "%n %u", precision: 2) %></strong></div>
+          <div class="flex items-baseline justify-between gap-3"><span class="text-sm text-base-content/70"><%= t("wine.price") %></span><strong class="text-3xl"><%= number_to_currency(@wine.price, unit: "€", format: "%n %u", precision: 2) %></strong></div>
           <% if @wine.stock.positive? %>
             <%= form_with url: cart_items_path, method: :post, class: "flex flex-wrap gap-2", local: true do |form| %>
               <%= form.hidden_field :wine_id, value: @wine.id %>
-              <fieldset class="fieldset"><%= form.label :quantity, "Quantity", class: "fieldset-legend sr-only" %><%= form.number_field :quantity, value: 1, min: 1, max: @wine.stock, class: "input input-bordered w-24", aria: { label: "Quantity" } %></fieldset>
-              <%= form.submit "Add to cart", class: "btn btn-primary min-w-0 flex-1", data: { add_to_cart: true } %>
+              <fieldset class="fieldset"><%= form.label :quantity, t("wine.quantity"), class: "fieldset-legend sr-only" %><%= form.number_field :quantity, value: 1, min: 1, max: @wine.stock, class: "input input-bordered w-24", aria: { label: t("wine.quantity") } %></fieldset>
+              <%= form.submit t("wine.add"), class: "btn btn-primary min-w-0 flex-1", data: { add_to_cart: true } %>
             <% end %>
           <% else %>
-            <p class="text-sm text-base-content/70">This bottle is currently unavailable. Browse the collection to find another.</p>
-            <%= link_to "Explore available wines", wines_path, class: "btn btn-outline" %>
+            <p class="text-sm text-base-content/70"><%= t("wine.unavailable_copy") %></p>
+            <%= link_to t("wine.explore_available"), wines_path, class: "btn btn-outline" %>
           <% end %>
         </div>
       </div>
@@ -77,10 +77,10 @@
   <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14" data-related-wines>
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">You may also like</p>
-        <h2 class="mt-2 text-3xl font-semibold">More bottles to explore.</h2>
+        <p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("wine.recommendations") %></p>
+        <h2 class="mt-2 text-3xl font-semibold"><%= t("ui.more_bottles") %></h2>
       </div>
-      <%= link_to "View all wines", wines_path, class: "link link-primary font-semibold" %>
+      <%= link_to t("common.view_all"), wines_path, class: "link link-primary font-semibold" %>
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       <%= render partial: "shared/wine_card", collection: @related_wines, as: :wine %>

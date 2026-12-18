@@ -1,29 +1,29 @@
-<% content_for :title, "Checkout — Noble" %>
+<% content_for :title, "#{t("checkout.title")} — Noble" %>
 <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
-  <div class="mb-8"><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Checkout</p><h1 class="mt-2 text-4xl font-semibold">Almost at the table.</h1><p class="mt-3 text-base-content/70">We’ll use these details to confirm delivery. Payment is completed securely on Stripe.</p></div>
+  <div class="mb-8"><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("checkout.title") %></p><h1 class="mt-2 text-4xl font-semibold"><%= t("checkout.almost") %></h1><p class="mt-3 text-base-content/70"><%= t("checkout.details_copy") %></p></div>
   <%= render "shared/checkout_steps" %>
   <div class="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
     <%= form_with model: @order, url: checkout_path, method: :post, class: "space-y-5", html: { aria: (@order.errors.any? ? { describedby: "checkout-errors" } : {}), data: { turbo: false } }, local: true do |form| %>
       <% if @order.errors.any? %>
-        <div id="checkout-errors" class="alert alert-error" data-checkout-error role="alert"><div><strong>Take another look</strong><ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul><%= link_to "Review your cart", cart_path, class: "link" %></div></div>
+        <div id="checkout-errors" class="alert alert-error" data-checkout-error role="alert"><div><strong><%= t("checkout.errors_title") %></strong><ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul><%= link_to t("checkout.review_cart"), cart_path, class: "link" %></div></div>
       <% end %>
-      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base">Your details</legend><div class="grid gap-3 sm:grid-cols-2">
-        <fieldset class="fieldset"><%= form.label :name, "Full name", class: "fieldset-legend" %><%= form.text_field :name, class: "input input-bordered w-full", autocomplete: "name" %></fieldset>
-        <fieldset class="fieldset"><%= form.label :email, "Email", class: "fieldset-legend" %><%= form.email_field :email, class: "input input-bordered w-full", autocomplete: "email" %></fieldset>
-        <fieldset class="fieldset"><%= form.label :phone, "Phone", class: "fieldset-legend" %><%= form.telephone_field :phone, class: "input input-bordered w-full", autocomplete: "tel" %></fieldset>
+      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base"><%= t("checkout.your_details") %></legend><div class="grid gap-3 sm:grid-cols-2">
+        <fieldset class="fieldset"><%= form.label :name, t("checkout.full_name"), class: "fieldset-legend" %><%= form.text_field :name, class: "input input-bordered w-full", autocomplete: "name" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :email, t("checkout.email"), class: "fieldset-legend" %><%= form.email_field :email, class: "input input-bordered w-full", autocomplete: "email" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :phone, t("checkout.phone"), class: "fieldset-legend" %><%= form.telephone_field :phone, class: "input input-bordered w-full", autocomplete: "tel" %></fieldset>
       </div></fieldset>
-      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base">Where should we send it?</legend><div class="grid gap-3 sm:grid-cols-2">
-        <fieldset class="fieldset sm:col-span-2"><%= form.label :address, "Address", class: "fieldset-legend" %><%= form.text_field :address, class: "input input-bordered w-full", autocomplete: "street-address" %></fieldset>
-        <fieldset class="fieldset"><%= form.label :city, "City", class: "fieldset-legend" %><%= form.text_field :city, class: "input input-bordered w-full", autocomplete: "address-level2" %></fieldset>
-        <fieldset class="fieldset"><%= form.label :postal_code, "Postal code", class: "fieldset-legend" %><%= form.text_field :postal_code, class: "input input-bordered w-full", autocomplete: "postal-code" %></fieldset>
+      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base"><%= t("checkout.send_where") %></legend><div class="grid gap-3 sm:grid-cols-2">
+        <fieldset class="fieldset sm:col-span-2"><%= form.label :address, t("checkout.address"), class: "fieldset-legend" %><%= form.text_field :address, class: "input input-bordered w-full", autocomplete: "street-address" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :city, t("checkout.city"), class: "fieldset-legend" %><%= form.text_field :city, class: "input input-bordered w-full", autocomplete: "address-level2" %></fieldset>
+        <fieldset class="fieldset"><%= form.label :postal_code, t("checkout.postal_code"), class: "fieldset-legend" %><%= form.text_field :postal_code, class: "input input-bordered w-full", autocomplete: "postal-code" %></fieldset>
       </div></fieldset>
-      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base">Delivery</legend><div class="grid gap-3 sm:grid-cols-2">
-        <% Order::DELIVERY_METHODS.each do |value, label| %><label class="label cursor-pointer justify-start gap-3 rounded-box border border-base-300 p-4"><%= form.radio_button :delivery_method, value, class: "radio radio-primary" %><span><strong class="block"><%= label.split(" · ").first %></strong><small class="text-base-content/70"><%= label.split(" · ").last %></small></span></label><% end %>
+      <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-5"><legend class="fieldset-legend text-base"><%= t("checkout.delivery") %></legend><div class="grid gap-3 sm:grid-cols-2">
+        <% Order::DELIVERY_METHODS.each do |value, _label| %><% label = t("checkout.#{value}_delivery") %><label class="label cursor-pointer justify-start gap-3 rounded-box border border-base-300 p-4"><%= form.radio_button :delivery_method, value, class: "radio radio-primary" %><span><strong class="block"><%= label.split(" · ").first %></strong><small class="text-base-content/70"><%= label.split(" · ").last %></small></span></label><% end %>
       </div></fieldset>
-      <%= form.submit "Continue to secure payment", class: "btn btn-primary w-full sm:w-auto" %>
+      <%= form.submit t("checkout.secure_payment"), class: "btn btn-primary w-full sm:w-auto" %>
     <% end %>
-    <aside class="card bg-base-200 lg:sticky lg:top-6" data-checkout-summary><div class="card-body"><p class="text-sm font-semibold uppercase tracking-wide text-secondary">Your selection</p><h2 class="card-title">A good little lineup.</h2>
-      <dl class="divide-y divide-base-300"><% @cart.items.each do |item| %><div class="flex justify-between gap-3 py-3" data-checkout-line><dt><%= item.quantity %> × <%= item.wine.name %></dt><dd class="font-semibold"><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div><% end %><div class="flex justify-between gap-3 py-3 text-lg font-semibold" data-checkout-total><dt>Subtotal</dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div></dl>
+    <aside class="card bg-base-200 lg:sticky lg:top-6" data-checkout-summary><div class="card-body"><p class="text-sm font-semibold uppercase tracking-wide text-secondary"><%= t("checkout.selection") %></p><h2 class="card-title"><%= t("checkout.lineup") %></h2>
+      <dl class="divide-y divide-base-300"><% @cart.items.each do |item| %><div class="flex justify-between gap-3 py-3" data-checkout-line><dt><%= item.quantity %> × <%= item.wine.name %></dt><dd class="font-semibold"><%= number_to_currency(item.line_total_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div><% end %><div class="flex justify-between gap-3 py-3 text-lg font-semibold" data-checkout-total><dt><%= t("ui.subtotal") %></dt><dd><%= number_to_currency(@cart.subtotal_cents / 100.0, unit: "€", format: "%n %u", precision: 2) %></dd></div></dl>
     </div></aside>
   </div>
 </section>

@@ -1,5 +1,5 @@
-<% content_for :title, "Independent Spanish wines for the table | Noble" %>
-<% content_for :meta_description, "Shop expressive Spanish wines from independent small producers. Discover characterful bottles for long lunches, relaxed dinners and good company." %>
+<% content_for :title, t("seo.home_title") %>
+<% content_for :meta_description, t("seo.home_description") %>
 <% content_for :head do %>
   <%= preload_link_tag "storefront/table.webp", as: "image", fetchpriority: "high" %>
   <%= tag.script type: "application/ld+json" do %>
@@ -11,26 +11,26 @@
   <div class="absolute -right-20 -top-32 -z-10 size-96 rounded-full bg-accent/70 blur-3xl" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:py-20">
     <div class="max-w-2xl py-3">
-      <p class="mb-5 text-xs font-bold uppercase tracking-[.24em] text-accent"><%= link_to "Noble Journal · Stories for the table", journal_path, class: "hover:underline" %></p>
-      <h1 class="font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl">Independent Spanish wines, <em class="text-accent">chosen for the table.</em></h1>
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-secondary-content/85">Independent Spanish wines with a sense of place. Pick a bottle, pull up a chair, and see where the evening goes.</p>
+      <p class="mb-5 text-xs font-bold uppercase tracking-[.24em] text-accent"><%= link_to t("storefront.journal_link"), journal_path, class: "hover:underline" %></p>
+      <h1 class="font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl"><%= t("storefront.hero_title").html_safe %></h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-secondary-content/85"><%= t("storefront.hero_copy") %></p>
       <div class="mt-8 flex flex-wrap items-center gap-4">
-        <%= link_to "Explore the collection", wines_path, class: "btn border-0 bg-accent text-accent-content hover:bg-accent/90" %>
-        <span class="text-sm font-medium text-secondary-content/75">Selected from small producers</span>
+        <%= link_to t("storefront.explore"), wines_path, class: "btn border-0 bg-accent text-accent-content hover:bg-accent/90" %>
+        <span class="text-sm font-medium text-secondary-content/75"><%= t("storefront.small_producers") %></span>
       </div>
     </div>
     <figure class="relative ml-auto w-full max-w-2xl">
       <div class="absolute -bottom-4 -left-4 -z-10 h-2/3 w-2/3 bg-primary sm:-bottom-6 sm:-left-6" aria-hidden="true"></div>
-      <%= image_tag "storefront/table.webp", alt: "A wine bottle, glasses, grapes and figs on an autumn dinner table", class: "aspect-[5/4] w-full object-cover shadow-xl", width: 1672, height: 941, fetchpriority: "high" %>
-      <figcaption class="absolute bottom-3 right-3 bg-base-100 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content sm:bottom-5 sm:right-5">The long lunch edit</figcaption>
+      <%= image_tag "storefront/table.webp", alt: t("seo.home_image_alt"), class: "aspect-[5/4] w-full object-cover shadow-xl", width: 1672, height: 941, fetchpriority: "high" %>
+      <figcaption class="absolute bottom-3 right-3 bg-base-100 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-base-content sm:bottom-5 sm:right-5"><%= t("storefront.long_lunch") %></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16" id="our-table">
   <div class="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-5">
-    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">01 / The edit</p><h2 class="mt-2 max-w-2xl font-serif text-3xl font-medium sm:text-4xl">For tonight, or whenever it arrives.</h2></div>
-    <%= link_to "View all wines", wines_path, class: "link link-primary font-semibold" %>
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary"><%= t("storefront.edit") %></p><h2 class="mt-2 max-w-2xl font-serif text-3xl font-medium sm:text-4xl"><%= t("storefront.edit_title") %></h2></div>
+    <%= link_to t("storefront.view_all"), wines_path, class: "link link-primary font-semibold" %>
   </div>
   <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
     <%= render partial: "shared/wine_card", collection: @featured_wines, as: :wine %>
@@ -39,8 +39,8 @@
 
 <section class="bg-accent px-5 py-12 text-accent-content sm:px-8 sm:py-16">
   <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-[.7fr_1.3fr] md:items-end">
-    <p class="text-xs font-bold uppercase tracking-[.2em]">02 / How we choose</p>
-    <div><h2 class="max-w-3xl font-serif text-3xl font-medium leading-tight sm:text-4xl">Honest bottles, made by people who care about the soil.</h2>
-      <p class="mt-4 max-w-2xl leading-relaxed text-accent-content/80">We look for expressive wines with a sense of place, a generous price, and a reason to open another bottle.</p></div>
+    <p class="text-xs font-bold uppercase tracking-[.2em]"><%= t("storefront.choose") %></p>
+    <div><h2 class="max-w-3xl font-serif text-3xl font-medium leading-tight sm:text-4xl"><%= t("storefront.choose_title") %></h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-accent-content/80"><%= t("storefront.choose_copy") %></p></div>
   </div>
 </section>

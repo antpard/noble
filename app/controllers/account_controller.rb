@@ -8,7 +8,7 @@ class AccountController < ApplicationController
 
   def update
     if Current.user.update(account_params)
-      redirect_to account_path, notice: "Account details updated."
+      redirect_to account_path, notice: I18n.t("notices.account_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -25,13 +25,13 @@ class AccountController < ApplicationController
       head :not_found
     else
       session.destroy
-      redirect_to account_sessions_path, notice: "Session revoked."
+      redirect_to account_sessions_path, notice: I18n.t("notices.session_revoked")
     end
   end
 
   def destroy_other_sessions
     Current.user.sessions.where.not(id: Current.session.id).destroy_all
-    redirect_to account_sessions_path, notice: "Other sessions revoked."
+    redirect_to account_sessions_path, notice: I18n.t("notices.other_sessions_revoked")
   end
 
   private

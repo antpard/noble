@@ -52,23 +52,23 @@ class Order < ApplicationRecord
   validate :total_matches_subtotal_and_shipping
 
   def delivery_label
-    DELIVERY_METHODS.fetch(delivery_method, delivery_method)
+    I18n.t("checkout.#{delivery_method}_delivery", default: DELIVERY_METHODS.fetch(delivery_method, delivery_method))
   end
 
   def status_label
-    STATUS_LABELS.fetch(status, status)
+    I18n.t("order.status.#{status}", default: STATUS_LABELS.fetch(status, status))
   end
 
   def status_message
-    STATUS_MESSAGES.fetch(status, STATUS_MESSAGES.fetch(STATUSES.first))
+    I18n.t("order.status_message.#{status}", default: STATUS_MESSAGES.fetch(status, STATUS_MESSAGES.fetch(STATUSES.first)))
   end
 
   def payment_status_label
-    PAYMENT_STATUS_LABELS.fetch(payment_status, payment_status)
+    I18n.t("order.payment_status.#{payment_status}", default: PAYMENT_STATUS_LABELS.fetch(payment_status, payment_status))
   end
 
   def payment_status_message
-    PAYMENT_STATUS_MESSAGES.fetch(payment_status, "Payment status is being checked.")
+    I18n.t("order.payment_message.#{payment_status}", default: PAYMENT_STATUS_MESSAGES.fetch(payment_status, "Payment status is being checked."))
   end
 
   def advance!

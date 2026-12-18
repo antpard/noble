@@ -1,5 +1,5 @@
-<% content_for :title, "Your cart — Noble" %>
+<% content_for :title, "#{t("cart.title")} — Noble" %>
 <section class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14" data-controller="cart-focus" data-action="turbo:submit-end->cart-focus#restoreAfterRemoval">
-  <div class="mb-8"><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary">Your table</p><h1 id="cart-title" tabindex="-1" class="mt-2 text-4xl font-semibold sm:text-5xl">Nearly time to pour.</h1></div>
+  <div class="mb-8"><p class="text-sm font-semibold uppercase tracking-[.14em] text-secondary"><%= t("account.table") %></p><h1 id="cart-title" tabindex="-1" class="mt-2 text-4xl font-semibold sm:text-5xl"><%= t("cart.nearly") %></h1></div>
   <div id="cart_contents"><%= render "items" %></div>
 </section>
