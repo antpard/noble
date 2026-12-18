@@ -4,7 +4,7 @@
     <h1><%= t("password.choose_new") %></h1>
     <p class="text-base-content/70"><%= t("password.fresh_copy") %></p>
 
-    <%= form_with url: password_path(params[:token]), method: :put, class: "space-y-4" do |form| %>
+    <%= form_with url: password_path(token: params[:token]), method: :put, class: "space-y-4" do |form| %>
       <fieldset class="fieldset"><%= form.label :password, t("password.new_password"), class: "fieldset-legend" %><%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", placeholder: t("auth.password_minimum"), maxlength: 72, class: "input input-bordered w-full" %></fieldset>
       <fieldset class="fieldset"><%= form.label :password_confirmation, t("password.confirm"), class: "fieldset-legend" %><%= form.password_field :password_confirmation, required: true, minlength: 8, autocomplete: "new-password", placeholder: t("auth.repeat_password"), maxlength: 72, class: "input input-bordered w-full" %></fieldset>
       <%= form.submit t("password.save"), class: "btn btn-primary w-full" %>

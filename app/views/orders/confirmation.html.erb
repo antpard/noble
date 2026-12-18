@@ -21,7 +21,7 @@
       <div class="flex justify-between py-3"><span><%= t("orders.delivery_for") %></span><strong><%= @order.name %>, <%= @order.city %></strong></div>
     </div>
     <div class="card-actions mt-5 flex-col sm:flex-row">
-      <% if @order.payment_status.in?(%w[failed expired]) %><%= button_to t("orders.try_payment"), order_payment_attempt_path(@order), method: :post, class: "btn btn-primary" %><% end %>
+      <% if @order.payment_status.in?(%w[failed expired]) %><%= button_to t("orders.try_payment"), order_payment_attempt_path(id: @order), method: :post, class: "btn btn-primary" %><% end %>
       <%= link_to t("orders.return_collection"), wines_path, class: "btn btn-primary" %><%= link_to t("orders.check_later"), order_lookup_path, class: "btn btn-outline" %>
     </div>
   </div></div>

@@ -151,13 +151,13 @@ class AccountControllerTest < ActionDispatch::IntegrationTest
     other_session = other_user.sessions.create!
     sign_in_as(user)
 
-    delete account_session_path(session_to_revoke)
+    delete account_session_path(id: session_to_revoke)
 
     assert_redirected_to account_sessions_path
     assert_not Session.exists?(session_to_revoke.id)
 
     sign_in_as(user)
-    delete account_session_path(other_session)
+    delete account_session_path(id: other_session)
 
     assert_response :not_found
     assert Session.exists?(other_session.id)
@@ -168,7 +168,7 @@ class AccountControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(user)
     current_session_id = Current.session.id
 
-    delete account_session_path(current_session_id)
+    delete account_session_path(id: current_session_id)
 
     assert_response :not_found
     assert Session.exists?(current_session_id)

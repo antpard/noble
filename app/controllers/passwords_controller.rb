@@ -24,7 +24,7 @@ class PasswordsController < ApplicationController
       @user.sessions.destroy_all
       redirect_to new_session_path, notice: I18n.t("notices.password_reset")
     else
-      redirect_to edit_password_path(params[:token]), alert: I18n.t("notices.password_mismatch")
+      redirect_to edit_password_path(token: params[:token]), alert: I18n.t("notices.password_mismatch")
     end
   end
 

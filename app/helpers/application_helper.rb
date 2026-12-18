@@ -4,10 +4,10 @@ module ApplicationHelper
   end
 
   def seo_robots_content
-    indexable = case [controller_name, action_name]
-    when ["storefront", "home"], ["wines", "show"], ["journal", "index"], ["journal", "show"]
+    indexable = case [ controller_name, action_name ]
+    when [ "storefront", "home" ], [ "wines", "show" ], [ "journal", "index" ], [ "journal", "show" ]
       true
-    when ["storefront", "index"]
+    when [ "storefront", "index" ]
       params.except(:controller, :action, :format).values.all?(&:blank?)
     else
       false

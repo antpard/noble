@@ -29,7 +29,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
 
     get order_lookup_path, params: { reference: order.reference.downcase }
 
-    assert_redirected_to order_confirmation_path(order.reference)
+    assert_redirected_to order_confirmation_path(id: order.reference)
   end
 
   test "order lookup does not reveal another customer's order" do
@@ -79,7 +79,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     )
 
     sign_in_as(user)
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :success
     assert_select "[data-order-confirmation]"
@@ -103,7 +103,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     )
     sign_in_as(users(:one))
 
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :not_found
     assert_no_match(/luis@example.com/, response.body)
@@ -119,7 +119,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     )
     sign_in_as(user)
 
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :success
     assert_equal "pending", order.reload.payment_status
@@ -138,7 +138,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
                         quantity: 1, unit_price_cents: 1850, line_total_cents: 1850)
     sign_in_as(user)
 
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :success
     assert_nil session["cart"]
@@ -156,7 +156,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
                         quantity: 1, unit_price_cents: 1850, line_total_cents: 1850)
     sign_in_as(user)
 
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :success
     assert_equal({ wines(:rioja).id.to_s => 2 }, session["cart"])
@@ -171,7 +171,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     )
 
     sign_in_as(users(:one))
-    get order_confirmation_path(order.reference)
+    get order_confirmation_path(id: order.reference)
 
     assert_response :success
     assert_select "[data-order-status]", /Shipped/
@@ -183,7 +183,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
 
   test "missing confirmation redirects to order lookup with recovery guidance" do
     sign_in_as(users(:one))
-    get order_confirmation_path("NOBODY")
+    get order_confirmation_path(id: "NOBODY")
 
     assert_response :not_found
   end
@@ -191,7 +191,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
   test "payment retry requires an authenticated customer" do
     order = failed_order_for(users(:one))
 
-    post order_payment_attempt_path(order)
+    post order_payment_attempt_path(id: order)
 
     assert_redirected_to new_session_path
     assert_equal "failed", order.reload.payment_status
@@ -204,7 +204,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(user)
 
     with_stripe_session do
-      post order_payment_attempt_path(order)
+      post order_payment_attempt_path(id: order)
     end
 
     assert_redirected_to "https://checkout.stripe.com/c/pay/cs_test_noble_123"
@@ -217,7 +217,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     order = failed_order_for(users(:one))
     sign_in_as(users(:two))
 
-    post order_payment_attempt_path(order)
+    post order_payment_attempt_path(id: order)
 
     assert_response :not_found
     assert_equal "failed", order.reload.payment_status

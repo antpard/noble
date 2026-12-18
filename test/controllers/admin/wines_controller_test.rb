@@ -70,7 +70,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     AdminAuditEvent.record!(actor: users(:admin), action: "wine.stock_changed", record: wine, before: { stock: 2 }, after: { stock: 3 })
     sign_in_as(users(:admin))
 
-    get edit_admin_wine_path(wine.id)
+    get edit_admin_wine_path(id: wine.id)
 
     assert_response :success
     assert_select "[data-admin-latest-audit-event]", text: /Wine stock changed/
@@ -103,7 +103,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(active: false, role: "admin") }
+    patch admin_wine_path(id: wine.id), params: { wine: valid_wine_params.merge(active: false, role: "admin") }
 
     assert_equal true, wine.reload.active
     assert_nil wine.attributes["role"]
@@ -113,7 +113,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch toggle_visibility_admin_wine_path(wine.id)
+    patch toggle_visibility_admin_wine_path(id: wine.id)
 
     assert_redirected_to admin_wines_path
     follow_redirect!
@@ -126,7 +126,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch toggle_visibility_admin_wine_path(wine.id), params: { q: "Crianza", status: "active" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch toggle_visibility_admin_wine_path(id: wine.id), params: { q: "Crianza", status: "active" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :success
     assert_equal "text/vnd.turbo-stream.html", response.media_type
@@ -164,7 +164,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch stock_admin_wine_path(wine.id), params: { stock: { stock: 0 }, q: "Crianza", status: "active" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch stock_admin_wine_path(id: wine.id), params: { stock: { stock: 0 }, q: "Crianza", status: "active" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :success
     assert_equal 0, wine.reload.stock
@@ -177,7 +177,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch stock_admin_wine_path(wine.id), params: { stock: { stock: -1 } }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch stock_admin_wine_path(id: wine.id), params: { stock: { stock: -1 } }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :unprocessable_entity
     assert_equal 3, wine.reload.stock
@@ -222,10 +222,10 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    get edit_admin_wine_path(wine.id)
+    get edit_admin_wine_path(id: wine.id)
     assert_select "input[name='wine[stock]'][value='3']", count: 1
 
-    patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(stock: 8) }
+    patch admin_wine_path(id: wine.id), params: { wine: valid_wine_params.merge(stock: 8) }
 
     assert_redirected_to admin_wines_path
     assert_equal 8, wine.reload.stock
@@ -235,7 +235,7 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
     wine = wines(:rioja)
 
-    patch admin_wine_path(wine.id), params: { wine: valid_wine_params.merge(producer: "Attempted Producer", price_cents: 0) }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch admin_wine_path(id: wine.id), params: { wine: valid_wine_params.merge(producer: "Attempted Producer", price_cents: 0) }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :unprocessable_entity
     assert_equal "text/vnd.turbo-stream.html", response.media_type
@@ -253,13 +253,13 @@ class AdminWinesControllerTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
     post admin_wines_path, params: { wine: valid_wine_params }
     assert_response :forbidden
-    patch toggle_visibility_admin_wine_path(wines(:rioja).id)
+    patch toggle_visibility_admin_wine_path(id: wines(:rioja).id)
     assert_response :forbidden
-    patch toggle_visibility_admin_wine_path(wines(:rioja).id), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch toggle_visibility_admin_wine_path(id: wines(:rioja).id), headers: { "Accept" => "text/vnd.turbo-stream.html" }
     assert_response :forbidden
     patch bulk_update_admin_wines_path, params: { wine_ids: [ wines(:rioja).id ], bulk_action: "hide" }
     assert_response :forbidden
-    patch stock_admin_wine_path(wines(:rioja).id), params: { stock: { stock: 4 } }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch stock_admin_wine_path(id: wines(:rioja).id), params: { stock: { stock: 4 } }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     assert_response :forbidden
   end
 

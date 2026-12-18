@@ -65,7 +65,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
 
   test "admin sees order detail and advances only to next status" do
     sign_in_as(users(:admin))
-    get admin_order_path(@order.id)
+    get admin_order_path(id: @order.id)
     assert_response :success
     assert_select "h1", /NBL-ADMIN/
     assert_select "[data-admin-order-detail] .card"
@@ -76,23 +76,23 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-admin-order-detail]", text: /Delivery/
     assert_select "[data-admin-order-detail] .badge", count: 3
 
-    patch update_status_admin_order_path(@order.id), params: { status: "preparing" }
-    assert_redirected_to admin_order_path(@order.id)
+    patch update_status_admin_order_path(id: @order.id), params: { status: "preparing" }
+    assert_redirected_to admin_order_path(id: @order.id)
     assert_equal "preparing", @order.reload.status
 
-    get admin_order_path(@order.id)
+    get admin_order_path(id: @order.id)
     assert_select "[data-admin-page-header] h1", text: /NBL-ADMIN/
     assert_select "[data-admin-latest-audit-event]", text: /Order status changed/
     assert_select "[data-admin-latest-audit-event] a[href*='auditable_type=Order']"
 
-    patch update_status_admin_order_path(@order.id), params: { status: "shipped" }
-    assert_redirected_to admin_order_path(@order.id)
+    patch update_status_admin_order_path(id: @order.id), params: { status: "shipped" }
+    assert_redirected_to admin_order_path(id: @order.id)
     assert_equal "shipped", @order.reload.status
   end
 
   test "invalid transition returns 422 unchanged" do
     sign_in_as(users(:admin))
-    patch update_status_admin_order_path(@order.id), params: { status: "shipped" }
+    patch update_status_admin_order_path(id: @order.id), params: { status: "shipped" }
     assert_response :unprocessable_entity
     assert_equal "received", @order.reload.status
   end
@@ -106,7 +106,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     )
     sign_in_as(users(:admin))
 
-    patch update_status_admin_order_path(unpaid.id), params: { status: "preparing" }
+    patch update_status_admin_order_path(id: unpaid.id), params: { status: "preparing" }
 
     assert_response :unprocessable_entity
     assert_equal "pending", unpaid.reload.payment_status
@@ -116,7 +116,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
   test "Turbo status update replaces the status panel, latest audit event and feedback" do
     sign_in_as(users(:admin))
 
-    patch update_status_admin_order_path(@order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch update_status_admin_order_path(id: @order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :success
     assert_equal "preparing", @order.reload.status
@@ -128,7 +128,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
   test "invalid Turbo status transition returns 422 with the current order unchanged" do
     sign_in_as(users(:admin))
 
-    patch update_status_admin_order_path(@order.id), params: { status: "shipped" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch update_status_admin_order_path(id: @order.id), params: { status: "shipped" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     assert_response :unprocessable_entity
     assert_equal "received", @order.reload.status
@@ -141,7 +141,7 @@ class AdminOrdersControllerTest < ActionDispatch::IntegrationTest
     get admin_orders_path, headers: { "Turbo-Frame" => "admin-orders-results" }
     assert_response :forbidden
 
-    patch update_status_admin_order_path(@order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    patch update_status_admin_order_path(id: @order.id), params: { status: "preparing" }, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     assert_response :forbidden
     assert_equal "received", @order.reload.status
   end

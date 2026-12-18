@@ -19,7 +19,7 @@ class MobileFormsTest < ApplicationSystemTestCase
     assert_mobile_form_fits
 
     user = users(:one)
-    visit edit_password_path(user.password_reset_token)
+    visit edit_password_path(token: user.password_reset_token)
     assert_mobile_form_fits
   end
 

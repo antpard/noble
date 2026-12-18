@@ -20,13 +20,13 @@
         "price" => format("%.2f", @wine.price),
         "itemCondition" => "https://schema.org/NewCondition",
         "availability" => "https://schema.org/#{@wine.stock.positive? ? "InStock" : "OutOfStock"}",
-        "url" => wine_url(@wine),
+        "url" => wine_url(id: @wine),
         "seller" => { "@type" => "Organization", "name" => "Noble" }
       }
     }.to_json) %>
   <% end %>
   <%= tag.script type: "application/ld+json" do %>
-      <%= raw json_escape(breadcrumb_json_ld([[t("seo.wine_breadcrumb"), wines_url], [@wine.name, wine_url(@wine)]]).to_json) %>
+      <%= raw json_escape(breadcrumb_json_ld([[t("seo.wine_breadcrumb"), wines_url], [@wine.name, wine_url(id: @wine)]]).to_json) %>
   <% end %>
 <% end %>
 

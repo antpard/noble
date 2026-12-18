@@ -7,7 +7,7 @@
         <ul class="list">
           <% @orders_needing_attention.each do |order| %>
             <li class="list-row flex flex-wrap items-center justify-between gap-3">
-              <div><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover" %><div><%= order.name %></div></div>
+              <div><%= link_to order.reference, admin_order_path(id: order.id), class: "link link-hover" %><div><%= order.name %></div></div>
               <%= render "admin/status_badge", label: order.payment_status_label, tone: payment_status_tone(order.payment_status) %>
               <% if order.payment_status == "paid" %><%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %><% end %>
             </li>
@@ -25,7 +25,7 @@
         <ul class="list">
           <% @stock_alert_wines.each do |wine| %>
             <li class="list-row flex flex-wrap items-center justify-between gap-3">
-              <%= link_to wine.name, edit_admin_wine_path(wine.id), class: "link link-hover" %>
+              <%= link_to wine.name, edit_admin_wine_path(id: wine.id), class: "link link-hover" %>
               <%= render "admin/status_badge", label: (wine.stock.zero? ? "Out of stock" : "#{wine.stock} left"), tone: (wine.stock.zero? ? "danger" : "warning") %>
             </li>
           <% end %>

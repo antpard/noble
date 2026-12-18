@@ -39,7 +39,7 @@ module Admin
       @order = Order.find(params[:id])
       Admin::AdvanceOrderStatus.call!(actor: Current.user, order: @order, target_status: status_params)
       respond_to do |format|
-        format.html { redirect_to admin_order_path(@order.id), notice: "Order status updated." }
+        format.html { redirect_to admin_order_path(id: @order.id), notice: "Order status updated." }
         format.turbo_stream do
           @latest_audit_event = latest_audit_event_for(@order)
           flash.now[:notice] = "Order status updated."

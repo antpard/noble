@@ -56,7 +56,7 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
       click_link "Edit"
     end
 
-    assert_current_path edit_admin_wine_path(wine.id)
+    assert_current_path edit_admin_wine_path(id: wine.id)
     fill_in "Producer", with: "Updated Noble Cellars"
     click_button "Update wine"
 
@@ -72,7 +72,7 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
     visit admin_orders_path
     find("[data-admin-order-row]").click_link order.reference
 
-    assert_current_path admin_order_path(order.id)
+    assert_current_path admin_order_path(id: order.id)
     assert_selector "[data-admin-order-detail]"
     assert_selector "[data-admin-page-header] h1", text: order.reference
   end
@@ -136,7 +136,7 @@ class AdminVisualSystemTest < ApplicationSystemTestCase
   test "admin pages share the shell and fit mobile tablet and desktop viewports" do
     sign_in_as_admin
     order = Order.create!(reference: "NBL-VISUAL", name: "Ada Lovelace", email: "ada@example.com", phone: "+34 600 000 001", address: "Calle 8", city: "Madrid", postal_code: "28002", delivery_method: "standard", subtotal_cents: 1850)
-    paths = [ admin_path, admin_wines_path, admin_orders_path, admin_audit_events_path, edit_admin_wine_path(wines(:rioja).id), admin_order_path(order.id) ]
+    paths = [ admin_path, admin_wines_path, admin_orders_path, admin_audit_events_path, edit_admin_wine_path(id: wines(:rioja).id), admin_order_path(id: order.id) ]
 
     [ 390, 768, 1400 ].each do |width|
       page.driver.browser.manage.window.resize_to(width, 1000)

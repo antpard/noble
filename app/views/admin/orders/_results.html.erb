@@ -9,7 +9,7 @@
         <% orders.each do |order| %>
           <li class="list-row items-center" data-admin-order-row>
             <div class="list-col-grow min-w-0">
-              <h2 class="card-title"><%= link_to order.reference, admin_order_path(order.id), class: "link link-hover", data: { turbo_frame: "_top" } %></h2>
+              <h2 class="card-title"><%= link_to order.reference, admin_order_path(id: order.id), class: "link link-hover", data: { turbo_frame: "_top" } %></h2>
               <p><%= order.name %> · <%= order.email %></p>
               <p><%= l(order.created_at, format: :short) %></p>
             </div>

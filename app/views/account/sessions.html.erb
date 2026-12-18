@@ -13,7 +13,7 @@
             <p class="text-sm text-base-content/70"><%= session.ip_address.presence || t("account.unknown_ip") %> · <%= t("account.last_active") %> <%= l(session.last_seen_at || session.updated_at, format: :long) %></p>
           </div>
           <% unless session == Current.session %>
-            <%= button_to t("account.revoke"), account_session_path(session), method: :delete, class: "btn btn-outline" %>
+            <%= button_to t("account.revoke"), account_session_path(id: session), method: :delete, class: "btn btn-outline" %>
           <% end %>
         </article>
       <% end %>

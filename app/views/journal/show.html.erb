@@ -7,7 +7,7 @@
     <%= raw json_escape({
       "@context" => "https://schema.org",
       "@type" => "BlogPosting",
-      "mainEntityOfPage" => journal_article_url(@article),
+      "mainEntityOfPage" => journal_article_url(id: @article),
       "headline" => @article.localized_title,
       "description" => @article.localized_excerpt,
       "datePublished" => @article.published_at.iso8601,
@@ -18,7 +18,7 @@
     }.to_json) %>
   <% end %>
   <%= tag.script type: "application/ld+json" do %>
-    <%= raw json_escape(breadcrumb_json_ld([[t("seo.journal_breadcrumb"), journal_url], [@article.localized_title, journal_article_url(@article)]]).to_json) %>
+    <%= raw json_escape(breadcrumb_json_ld([[t("seo.journal_breadcrumb"), journal_url], [@article.localized_title, journal_article_url(id: @article)]]).to_json) %>
   <% end %>
 <% end %>
 

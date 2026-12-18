@@ -13,7 +13,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
   test "mobile visitor can review the cart without horizontal overflow" do
     page.driver.browser.manage.window.resize_to(390, 844)
-    visit wine_path(wines(:rioja))
+    visit wine_path(id: wines(:rioja))
     click_button "Add to cart"
     find("#cart_count").click
 
@@ -23,7 +23,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
   test "mobile visitor can start checkout without horizontal overflow" do
     page.driver.browser.manage.window.resize_to(390, 844)
-    visit wine_path(wines(:rioja))
+    visit wine_path(id: wines(:rioja))
     click_button "Add to cart"
     find("#cart_count").click
     click_link "Continue to checkout"
@@ -33,7 +33,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
   end
 
   test "checkout sign-in page links to account creation" do
-    visit wine_path(wines(:rioja))
+    visit wine_path(id: wines(:rioja))
     click_button "Add to cart"
     find("#cart_count").click
     click_link "Continue to checkout"
@@ -48,7 +48,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
   test "desktop checkout keeps the order summary visible" do
     page.driver.browser.manage.window.resize_to(1400, 1400)
-    visit wine_path(wines(:rioja))
+    visit wine_path(id: wines(:rioja))
     click_button "Add to cart"
     find("#cart_count").click
     click_link "Continue to checkout"
@@ -120,7 +120,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
   end
 
   test "a registered customer can reach the Stripe checkout form" do
-    visit wine_path(wines(:rioja))
+    visit wine_path(id: wines(:rioja))
     click_button "Add to cart"
     find("#cart_count").click
     click_link "Continue to checkout"
@@ -135,7 +135,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
     Payments::ProcessWebhookEvent.call(event:)
     Payments::ProcessWebhookEvent.call(event:)
-    visit order_confirmation_path(order.reference)
+    visit order_confirmation_path(id: order.reference)
 
     assert_selector "[data-order-payment-status]", text: "Paid"
     assert_selector "[data-order-status]", text: "Received"
@@ -152,7 +152,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
     Payments::ProcessWebhookEvent.call(event:)
     Payments::ProcessWebhookEvent.call(event:)
-    visit order_confirmation_path(order.reference)
+    visit order_confirmation_path(id: order.reference)
 
     assert_selector "[data-order-payment-status]", text: "Payment expired"
     assert_equal 3, wines(:rioja).reload.stock
@@ -178,7 +178,7 @@ class WinePurchaseTest < ApplicationSystemTestCase
 
   def begin_checkout_through_stub
     with_stripe_checkout_stub do
-      visit wine_path(wines(:rioja))
+      visit wine_path(id: wines(:rioja))
       click_button "Add to cart"
       find("#cart_count").click
       click_link "Continue to checkout"

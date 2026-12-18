@@ -1,2 +1,2 @@
-<p><%= t("password.email_intro") %> <%= link_to t("password.reset_link"), edit_password_url(@user.password_reset_token, locale: (@locale == I18n.default_locale ? nil : @locale)) %>.</p>
+<p><%= t("password.email_intro") %> <%= link_to t("password.reset_link"), edit_password_url(token: @user.password_reset_token, locale: (@locale == I18n.default_locale ? nil : @locale)) %>.</p>
 <p><%= t("password.expires", duration: distance_of_time_in_words(0, @user.password_reset_token_expires_in)) %></p>

@@ -35,7 +35,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
 
   test "updating a cart line changes the quantity" do
     post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
-    patch cart_item_path(wines(:rioja)), params: { quantity: 3 }
+    patch cart_item_path(id: wines(:rioja)), params: { quantity: 3 }
 
     assert_redirected_to cart_path
     follow_redirect!
@@ -45,7 +45,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
   test "invalid cart quantity preserves the current line and explains the error" do
     post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 2 }
 
-    patch cart_item_path(wines(:rioja)), params: { quantity: 0 }
+    patch cart_item_path(id: wines(:rioja)), params: { quantity: 0 }
 
     assert_redirected_to cart_path
     follow_redirect!
@@ -56,7 +56,7 @@ class CartControllerTest < ActionDispatch::IntegrationTest
   test "cart explains when a requested quantity is capped by stock" do
     post cart_items_path, params: { wine_id: wines(:rioja).id, quantity: 1 }
 
-    patch cart_item_path(wines(:rioja)), params: { quantity: 99 }
+    patch cart_item_path(id: wines(:rioja)), params: { quantity: 99 }
 
     assert_redirected_to cart_path
     follow_redirect!
@@ -74,9 +74,9 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_select "[role='alert']", /no longer available/
     assert_select "a[aria-label='Cart, 1 item']"
     assert_select "body", /Crianza de la Tierra is no longer available/
-    assert_select "form[action='#{cart_item_path(wines(:rioja))}'][method='post']"
+    assert_select "form[action='#{cart_item_path(id: wines(:rioja))}'][method='post']"
 
-    delete cart_item_path(wines(:rioja))
+    delete cart_item_path(id: wines(:rioja))
 
     assert_redirected_to cart_path
     follow_redirect!

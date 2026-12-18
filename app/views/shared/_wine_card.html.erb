@@ -1,5 +1,5 @@
 <article class="group relative bg-base-100 transition-transform duration-200 hover:-translate-y-1">
-  <%= link_to wine_path(wine), class: "block", aria: { label: t("wine.bottle", name: wine.name) }, data: { turbo_frame: "_top" } do %>
+  <%= link_to wine_path(id: wine), class: "block", aria: { label: t("wine.bottle", name: wine.name) }, data: { turbo_frame: "_top" } do %>
     <figure class="relative aspect-[4/5] overflow-hidden bg-base-200">
     <%= image_tag wine.photo_or_fallback, alt: t("wine.bottle", name: wine.name), class: "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]", loading: "lazy" %>
       <span class="absolute left-3 top-3 bg-accent px-2.5 py-1 text-[.65rem] font-bold uppercase tracking-widest text-accent-content"><%= wine.wine_type_label %></span>
@@ -7,7 +7,7 @@
   <% end %>
   <div class="space-y-2 border-b border-base-300 px-1 pb-4 pt-3 sm:pb-5">
     <p class="text-[.68rem] font-bold uppercase tracking-[.16em] text-secondary"><%= wine.region %> · <%= wine.vintage %></p>
-    <h2 class="font-serif text-xl font-medium leading-tight sm:text-2xl"><%= link_to wine.name, wine_path(wine), class: "decoration-primary decoration-2 underline-offset-4 group-hover:underline", data: { turbo_frame: "_top" } %></h2>
+    <h2 class="font-serif text-xl font-medium leading-tight sm:text-2xl"><%= link_to wine.name, wine_path(id: wine), class: "decoration-primary decoration-2 underline-offset-4 group-hover:underline", data: { turbo_frame: "_top" } %></h2>
     <p class="text-sm text-base-content/70"><%= wine.producer %></p>
     <div class="flex items-center justify-between gap-2 pt-1">
       <strong class="text-lg"><%= number_to_currency(wine.price, unit: "€", format: "%n %u", precision: 2) %></strong>

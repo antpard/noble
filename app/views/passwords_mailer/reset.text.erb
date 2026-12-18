@@ -1,4 +1,4 @@
 <%= t("password.email_intro") %>
-<%= edit_password_url(@user.password_reset_token, locale: (@locale == I18n.default_locale ? nil : @locale)) %>
+<%= edit_password_url(token: @user.password_reset_token, locale: (@locale == I18n.default_locale ? nil : @locale)) %>
 
 <%= t("password.expires", duration: distance_of_time_in_words(0, @user.password_reset_token_expires_in)) %>

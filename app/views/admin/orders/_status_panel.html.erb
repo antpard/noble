@@ -2,5 +2,5 @@
   <div class="flex flex-wrap items-center gap-3"><%= render "admin/status_badge", label: order.payment_status_label, tone: payment_status_tone(order.payment_status) %><%= render "admin/status_badge", label: order.status_label, tone: order_status_tone(order.status) %></div>
   <% if order.errors.any? %><div class="alert alert-error" role="alert"><%= order.errors.full_messages.to_sentence %></div><% end %>
   <% next_status = Order::STATUSES[Order::STATUSES.index(order.status.to_s).to_i + 1] %>
-  <% if next_status && order.payment_status == "paid" %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(order.id), method: :patch, params: { status: next_status }, class: "btn btn-primary" %><% elsif order.payment_status == "pending" %><p class="text-sm text-base-content/70">Fulfilment actions unlock after payment is confirmed.</p><% end %>
+  <% if next_status && order.payment_status == "paid" %><%= button_to "Move to #{next_status.humanize}", update_status_admin_order_path(id: order.id), method: :patch, params: { status: next_status }, class: "btn btn-primary" %><% elsif order.payment_status == "pending" %><p class="text-sm text-base-content/70">Fulfilment actions unlock after payment is confirmed.</p><% end %>
 </div>

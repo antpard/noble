@@ -21,9 +21,9 @@
           <div class="h-2 bg-primary" aria-hidden="true"></div>
           <div class="card-body p-6 sm:p-8">
             <p class="text-xs font-bold uppercase tracking-[.18em] text-primary"><%= article.localized_category %> <span class="px-1 text-base-content/30">/</span> <%= l(article.published_at.to_date, format: :long) %></p>
-            <h2 class="card-title mt-3 font-serif text-2xl font-medium leading-tight"><%= link_to article.localized_title, journal_article_path(article), class: "hover:text-primary" %></h2>
+            <h2 class="card-title mt-3 font-serif text-2xl font-medium leading-tight"><%= link_to article.localized_title, journal_article_path(id: article), class: "hover:text-primary" %></h2>
             <p class="mt-2 leading-relaxed text-base-content/70"><%= article.localized_excerpt %></p>
-            <div class="card-actions mt-5"><%= link_to t("journal.read_story"), journal_article_path(article), class: "link link-primary font-semibold" %></div>
+            <div class="card-actions mt-5"><%= link_to t("journal.read_story"), journal_article_path(id: article), class: "link link-primary font-semibold" %></div>
           </div>
         </article>
       <% end %>

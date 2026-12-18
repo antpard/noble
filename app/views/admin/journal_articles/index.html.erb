@@ -10,11 +10,11 @@
               <% status = if article.published_at.blank? then "Draft" elsif article.published_at.future? then "Scheduled" else "Published" end %>
               <% tone = { "Draft" => "neutral", "Scheduled" => "warning", "Published" => "success" }.fetch(status) %>
               <tr>
-                <th><%= link_to article.title, edit_admin_journal_article_path(article), class: "link link-hover font-semibold" %><div class="text-sm font-normal text-base-content/60">/journal/<%= article.slug %></div></th>
+                <th><%= link_to article.title, edit_admin_journal_article_path(id: article), class: "link link-hover font-semibold" %><div class="text-sm font-normal text-base-content/60">/journal/<%= article.slug %></div></th>
                 <td><%= article.category %></td>
                 <td><%= render "admin/status_badge", label: status, tone: tone %></td>
                 <td><%= article.published_at ? l(article.published_at, format: :long) : "—" %></td>
-                <td class="text-right"><div class="flex justify-end gap-2"><%= link_to "Edit", edit_admin_journal_article_path(article), class: "btn btn-ghost btn-sm" %><%= button_to "Delete", admin_journal_article_path(article), method: :delete, class: "btn btn-ghost btn-sm text-error", form: { data: { turbo_confirm: "Delete this article permanently?" } } %></div></td>
+                <td class="text-right"><div class="flex justify-end gap-2"><%= link_to "Edit", edit_admin_journal_article_path(id: article), class: "btn btn-ghost btn-sm" %><%= button_to "Delete", admin_journal_article_path(id: article), method: :delete, class: "btn btn-ghost btn-sm text-error", form: { data: { turbo_confirm: "Delete this article permanently?" } } %></div></td>
               </tr>
             <% end %>
           </tbody>

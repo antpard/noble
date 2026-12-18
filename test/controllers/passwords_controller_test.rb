@@ -34,14 +34,14 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "edit" do
-    get edit_password_path(@user.password_reset_token)
+    get edit_password_path(token: @user.password_reset_token)
     assert_response :success
     assert_select "main .card"
     assert_select "main form input.input"
   end
 
   test "edit with invalid password reset token" do
-    get edit_password_path("invalid token")
+    get edit_password_path(token: "invalid token")
     assert_redirected_to new_password_path
 
     follow_redirect!
@@ -50,7 +50,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "update" do
     assert_changes -> { @user.reload.password_digest } do
-      put password_path(@user.password_reset_token), params: { password: "newpassword", password_confirmation: "newpassword" }
+      put password_path(token: @user.password_reset_token), params: { password: "newpassword", password_confirmation: "newpassword" }
       assert_redirected_to new_session_path
     end
 
@@ -61,8 +61,8 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "update with non matching passwords" do
     token = @user.password_reset_token
     assert_no_changes -> { @user.reload.password_digest } do
-      put password_path(token), params: { password: "no", password_confirmation: "match" }
-      assert_redirected_to edit_password_path(token)
+      put password_path(token: token), params: { password: "no", password_confirmation: "match" }
+      assert_redirected_to edit_password_path(token: token)
     end
 
     follow_redirect!

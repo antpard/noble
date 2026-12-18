@@ -9,7 +9,7 @@ class OrdersController < ApplicationController
     end
 
     order = Current.user.orders.find_by(reference: @reference)
-    return redirect_to order_confirmation_path(order.reference) if order
+    return redirect_to order_confirmation_path(id: order.reference) if order
 
     @lookup_error = I18n.t("orders.missing")
     render :lookup, status: :unprocessable_entity
@@ -29,10 +29,10 @@ class OrdersController < ApplicationController
 
     redirect_to payment_session.url, allow_other_host: true
   rescue OrderCheckout::Unavailable => error
-    redirect_to order_confirmation_path(@order.reference), alert: error.message
+    redirect_to order_confirmation_path(id: @order.reference), alert: error.message
   rescue Payments::Gateway::Error
     @order.fail_payment!
-    redirect_to order_confirmation_path(@order.reference), alert: I18n.t("ui.unavailable_checkout")
+    redirect_to order_confirmation_path(id: @order.reference), alert: I18n.t("ui.unavailable_checkout")
   end
 
   private
