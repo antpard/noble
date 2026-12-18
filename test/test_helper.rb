@@ -9,6 +9,8 @@ I18n.locale = :en
 
 module ActiveSupport
   class TestCase
+    setup { I18n.locale = :en }
+
     # Run tests in parallel with specified workers
     parallelize(workers: :number_of_processors)
 
