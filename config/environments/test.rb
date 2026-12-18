@@ -4,6 +4,7 @@
 # and recreated between test runs. Don't rely on the data there!
 
 Rails.application.configure do
+  config.i18n.default_locale = :en
   ENV["STRIPE_SECRET_KEY"] ||= "sk_test_noble_placeholder"
   ENV["STRIPE_WEBHOOK_SECRET"] ||= "whsec_test_noble_placeholder"
   ENV["NOBLE_BASE_URL"] ||= "https://noble.example.test"
