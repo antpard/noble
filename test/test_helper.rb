@@ -5,6 +5,7 @@ require_relative "test_helpers/session_test_helper"
 require_relative "test_helpers/payment_gateway_test_helper"
 
 I18n.default_locale = :en
+I18n.locale = :en
 
 module ActiveSupport
   class TestCase

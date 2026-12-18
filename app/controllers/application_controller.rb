@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
     locale = if controller_path.start_with?("admin/")
       :en
     else
-      params[:locale].presence_in(I18n.available_locales.map(&:to_s)) || I18n.default_locale
+      request.path_parameters[:locale].presence_in(I18n.available_locales.map(&:to_s)) || I18n.default_locale
     end
     I18n.with_locale(locale, &action)
   end
