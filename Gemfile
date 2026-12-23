@@ -45,7 +45,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.3"
 # ImageProcessing 2 no longer bundles an image adapter.
 gem "ruby-vips", "~> 2.0", require: false
-gem "stripe", "~> 20.0"
+gem "stripe", "~> 22.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
